@@ -6,6 +6,7 @@ on:
     - cron: "0 11 * * *"   # 14:00 TR
     - cron: "0 15 * * *"   # 18:00 TR
     - cron: "30 17 * * *"  # 20:30 TR
+    - cron: "0 19 * * *"   # 22:00 TR
   workflow_dispatch:
     inputs:
       force_send:
