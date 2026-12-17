@@ -26,7 +26,7 @@ from sklearn.preprocessing import StandardScaler
 GITHUB_JSON_URL     = os.getenv("GITHUB_JSON_URL", "https://raw.githubusercontent.com/teador612/sistem2/main/data/matches.json")
 TELEGRAM_BOT_TOKEN  = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID    = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-NUM_DAYS            = int(os.getenv("NUM_DAYS", "4"))
+NUM_DAYS            = int(os.getenv("NUM_DAYS", "2"))
 FORCE_SEND          = os.getenv("FORCE_SEND", "false").lower() == "true"
 EXCLUDE_YOUTH       = os.getenv("EXCLUDE_YOUTH", "false").lower() == "true"
 INCLUDE_WATCH_LIST  = os.getenv("INCLUDE_WATCH_LIST", "true").lower() == "true"
