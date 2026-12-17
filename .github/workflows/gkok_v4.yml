@@ -1,0 +1,57 @@
+name: GKOK v4 Telegram Tarayici
+
+on:
+  schedule:
+    - cron: "0 7 * * *"    # 10:00 TR
+    - cron: "0 11 * * *"   # 14:00 TR
+    - cron: "0 15 * * *"   # 18:00 TR
+    - cron: "30 17 * * *"  # 20:30 TR
+  workflow_dispatch:
+    inputs:
+      force_send:
+        description: "Tüm güncel adayları zorla gönder"
+        type: boolean
+        default: true
+      num_days:
+        description: "Taranacak gün sayısı"
+        type: string
+        default: "4"
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Paketleri kur
+        run: pip install -r requirements.txt
+
+      - name: GKOK v4 çalıştır
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE_SEND: ${{ github.event_name == 'workflow_dispatch' && inputs.force_send || 'false' }}
+          NUM_DAYS: ${{ github.event_name == 'workflow_dispatch' && inputs.num_days || '4' }}
+          INCLUDE_WATCH_LIST: "true"
+          INCLUDE_MASA1_NN: "false"
+        run: python scanner.py
+
+      - name: state.json kaydet
+        run: |
+          if [ -f state.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git diff --cached --quiet || git commit -m "Update GKOK v4 state [skip ci]"
+            git push
+          fi
