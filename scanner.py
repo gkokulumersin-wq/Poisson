@@ -1,339 +1,179 @@
-import sys
-if hasattr(sys, "set_int_max_str_digits"):
-    sys.set_int_max_str_digits(0)
-
-import difflib
 import html
 import json
 import math
 import os
 import re
 import time
-import unicodedata
-from datetime import datetime, timedelta
-from zoneinfo import ZoneInfo
-
-import numpy as np
-import pandas as pd
+from datetime import datetime, timedelta, timezone
+from difflib import SequenceMatcher
 import requests
-from scipy.stats import poisson
-from sklearn.neighbors import NearestNeighbors
-from sklearn.preprocessing import StandardScaler
 
-# ==============================================================================
-# 1. AYARLAR (Environment variable ile workflow'dan ezilebilir)
-# ==============================================================================
-GITHUB_JSON_URL     = os.getenv("GITHUB_JSON_URL", "https://raw.githubusercontent.com/teador612/sistem2/main/data/matches.json")
-TELEGRAM_BOT_TOKEN  = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-TELEGRAM_CHAT_ID    = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-NUM_DAYS            = int(os.getenv("NUM_DAYS", "2"))
-FORCE_SEND          = os.getenv("FORCE_SEND", "false").lower() == "true"
-EXCLUDE_YOUTH       = os.getenv("EXCLUDE_YOUTH", "false").lower() == "true"
-INCLUDE_WATCH_LIST  = os.getenv("INCLUDE_WATCH_LIST", "true").lower() == "true"
-INCLUDE_MASA1_NN    = os.getenv("INCLUDE_MASA1_NN", "false").lower() == "true"
-STATE_FILE          = os.getenv("STATE_FILE", "state.json")
+# ── AYARLAR (Environment variable ile workflow'dan ezilebilir) ────────────────
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+FORCE_SEND = os.getenv("FORCE_SEND", "false").lower() == "true"
 
-# Backtest ile sabitlenen eşikler (Sadece Poisson v2)
-POIS_MIN_SINGLE     = 3.5
-MIN_PLAY_ODD        = 19.00
-MIN_NESINE_NEAR     = 18.00  # iddaa.com farkıyla ~19.00'a çıkabilecek alt sınır
+TARIH_FILTRE = os.getenv("TARIH_FILTRE", "BUGUN").strip()
+TOLERANS_YUZDE = float(os.getenv("TOLERANS_YUZDE", "4"))
+MIN_BENZER_MAC = int(os.getenv("MIN_BENZER_MAC", "30"))
+MS_MIN_PCT = float(os.getenv("MS_MIN_PCT", "8"))
+SIRALA_BY = os.getenv("SIRALA_BY", "MS_AU_TOPLAM").strip().upper()  # MS_AU_TOPLAM | TOPLAM_YUZDE | MAX_FARK_PUAN
 
-# GKOK 2H-Surge + π-ASAL v2 sabitleri
-PI_DIGITS_COUNT     = 30000
-GOLD_SURGE_MIN      = 1.220
-SURGE_CORE_MAX      = 1.350
-SURGE_WIDE_MAX      = 1.405
-MAX_FAV_ODD         = 4.60
-MIN_REV_ODD         = 19.00
-SNIPER_MAX_UNDERDOG = 6.80
-SNIPER_MIN_REV_ODD  = 24.45
-PI_EARLY_LIMIT      = 12000
+# Arşiv karşılaştırma filtreleri (ana tablo/n ve detay kartı için)
+KULLAN_25_ALT = os.getenv("KULLAN_25_ALT", "false").lower() == "true"
+KULLAN_25_UST = os.getenv("KULLAN_25_UST", "false").lower() == "true"
+KULLAN_KG = os.getenv("KULLAN_KG", "false").lower() == "true"
+KULLAN_IY = os.getenv("KULLAN_IY", "false").lower() == "true"
+ALT_UST_TERS = os.getenv("ALT_UST_TERS", "false").lower() == "true"
+LIG_FILTRE = os.getenv("LIG_FILTRE", "").strip()
 
-TR_TZ    = ZoneInfo("Europe/Istanbul")
-ORDER_9  = ["1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2"]
-YOUTH_RE = re.compile(r"U18|U19|U20|U21|U23|GENÇ|YOUTH", re.IGNORECASE)
+# Önbellek (başlamış maçları son yakalanan oranıyla listede tutar)
+GECMIS_GOSTER_DK = int(os.getenv("GECMIS_GOSTER_DK", "150"))
+CACHE_SAKLAMA_SAAT = int(os.getenv("CACHE_SAKLAMA_SAAT", "36"))
+SENT_SAKLAMA_GUN = int(os.getenv("SENT_SAKLAMA_GUN", "7"))
+GITHUB_EKSIK_EKLE = os.getenv("GITHUB_EKSIK_EKLE", "true").lower() == "true"
+GITHUB_YEDEK = os.getenv("GITHUB_YEDEK", "true").lower() == "true"
+GITHUB_LIG_ESLE = os.getenv("GITHUB_LIG_ESLE", "false").lower() == "true"
 
-# ==============================================================================
-# 2. YARDIMCI FONKSİYONLAR
-# ==============================================================================
+# Doğrulanan Nesine pazar kodları
+MTID_25 = int(os.getenv("MTID_25", "12"))
+MTID_KG = int(os.getenv("MTID_KG", "38"))
+MTID_IY = int(os.getenv("MTID_IY", "7"))
+
+# GitHub arşiv ve çıktı dosyaları
+GITHUB_REPO = os.getenv("GITHUB_REPO", "strouch/Oran-analiz").strip()
+GITHUB_BRANCH = os.getenv("GITHUB_BRANCH", "main").strip()
+STATE_FILE = os.getenv("STATE_FILE", "state.json").strip()
+README_FILE = os.getenv("README_FILE", "README.md").strip()
+DETAY_SIRA = int(os.getenv("DETAY_SIRA", "1"))
+
+# ── SABİTLER & YARDIMCILAR ────────────────────────────────────────────────────
+TR_TZ = timezone(timedelta(hours=3))
+IYMS_KEYS = ["1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2"]
+IDX_12 = 2
+IDX_21 = 6
+
+_TR_MAP = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+SESSION = requests.Session()
+
+
+def js_round(x):
+    return int(math.floor(x + 0.5))
+
+
+def yz(a, n):
+    return js_round(100 * a / n) if n else 0
+
+
+def tr_f(v, dec=2):
+    if v is None or (isinstance(v, float) and math.isnan(v)) or v <= 0:
+        return "–"
+    return f"{v:.{dec}f}".replace(".", ",")
+
+
 def parse_odd(val):
-    if val is None or isinstance(val, bool):
-        return None
-    if isinstance(val, float) and not math.isfinite(val):
-        return None
-    if val in ("", 0, "0"):
+    if val is None or val == "":
         return None
     try:
-        n = float(str(val).replace(",", "."))
-        return n if (math.isfinite(n) and n > 1.0) else None
-    except Exception:
+        v = float(str(val).replace(",", "."))
+        return v if 1.01 < v < 1000.0 else None
+    except (TypeError, ValueError):
         return None
 
-def parse_int_score(val):
-    if val is None or isinstance(val, bool):
+
+def parse_float_or_none(val):
+    if val is None or val == "":
         return None
-    s = str(val).strip()
-    return int(s) if s.isdigit() else None
+    try:
+        return float(str(val).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
 
-def date_key(val):
-    if not val:
-        return ""
-    s = str(val).strip()
-    m = re.match(r"^(\d{4})[-/](\d{2})[-/](\d{2})", s)
-    if m:
-        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
-    m = re.match(r"^(\d{2})[./-](\d{2})[./-](\d{4})", s)
-    if m:
-        return f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
-    return s[:10]
 
-def fetch_fresh_matches(url):
-    sep = "&" if "?" in url else "?"
-    resp = requests.get(f"{url}{sep}t={int(time.time())}", headers={"Cache-Control": "no-cache"}, timeout=30)
-    resp.raise_for_status()
-    raw = resp.json()
-    return (raw["matches"] if isinstance(raw, dict) else raw), (raw.get("updatedAt", "-") if isinstance(raw, dict) else "-")
+def md_cell(val):
+    return str("" if val is None else val).replace("\r", " ").replace("\n", " ").replace("|", r"\|").strip()
 
-def batch_poisson_9_htft(ms1, msX, ms2, u25, a25, iy15u, iy15a, max_g=10):
-    ms1, msX, ms2 = np.asarray(ms1, float), np.asarray(msX, float), np.asarray(ms2, float)
-    u25, a25 = np.asarray(u25, float), np.asarray(a25, float)
-    iy15u, iy15a = np.asarray(iy15u, float), np.asarray(iy15a, float)
-    n = len(ms1)
-    if n == 0:
-        return np.zeros((0, 9))
 
-    p_u25 = (1.0 / u25) / ((1.0 / u25) + (1.0 / a25))
-    lo, hi = np.full(n, 0.4), np.full(n, 6.5)
-    for _ in range(30):
-        mid = 0.5 * (lo + hi)
-        cdf = 1.0 - np.exp(-mid) * (1.0 + mid + 0.5 * mid * mid)
-        lo, hi = np.where(cdf < p_u25, mid, lo), np.where(cdf < p_u25, hi, mid)
-    lam_tot = 0.5 * (lo + hi)
-
-    ms_sum = (1.0 / ms1) + (1.0 / msX) + (1.0 / ms2)
-    target_diff = ((1.0 / ms1) - (1.0 / ms2)) / ms_sum
-    lo_s, hi_s = np.full(n, 0.12), np.full(n, 0.88)
-    g12 = np.arange(12)
-    tril_m = np.tril(np.ones((12, 12), bool), -1)
-    triu_m = np.triu(np.ones((12, 12), bool), 1)
-    for _ in range(25):
-        s = 0.5 * (lo_s + hi_s)
-        diff = np.empty(n)
-        for st in range(0, n, 2500):
-            en = min(st + 2500, n)
-            ph = poisson.pmf(g12[None, :], (lam_tot[st:en] * s[st:en])[:, None])
-            pa = poisson.pmf(g12[None, :], (lam_tot[st:en] * (1.0 - s[st:en]))[:, None])
-            mat = ph[:, :, None] * pa[:, None, :]
-            diff[st:en] = mat[:, tril_m].sum(axis=1) - mat[:, triu_m].sum(axis=1)
-        lo_s, hi_s = np.where(diff < target_diff, s, lo_s), np.where(diff < target_diff, hi_s, s)
-    s = 0.5 * (lo_s + hi_s)
-    lam_h, lam_a = lam_tot * s, lam_tot * (1.0 - s)
-
-    has_iy = np.isfinite(iy15u) & np.isfinite(iy15a) & (iy15u > 1.0) & (iy15a > 1.0)
-    u_s, a_s = np.where(has_iy, iy15u, 2.0), np.where(has_iy, iy15a, 2.0)
-    p_iy = (1.0 / u_s) / ((1.0 / u_s) + (1.0 / a_s))
-    lo_h, hi_h = np.full(n, 0.25), np.full(n, 0.65)
-    for _ in range(25):
-        hs = 0.5 * (lo_h + hi_h)
-        lt1 = lam_tot * hs
-        cdf2 = 1.0 - np.exp(-lt1) * (1.0 + lt1)
-        lo_h, hi_h = np.where(cdf2 < p_iy, hs, lo_h), np.where(cdf2 < p_iy, hi_h, hs)
-    ht_share = np.where(has_iy, 0.5 * (lo_h + hi_h), 0.43)
-    lh1, la1, lh2, la2 = lam_h * ht_share, lam_a * ht_share, lam_h * (1.0 - ht_share), lam_a * (1.0 - ht_share)
-
-    g = np.arange(max_g + 1)
-    n_d = 2 * max_g + 1
-    d_vals = np.arange(-max_g, max_g + 1)
-    d1_g, d2_g = np.meshgrid(d_vals, d_vals, indexing="ij")
-    d_sum = d1_g + d2_g
-    masks = np.stack([
-        (d1_g > 0) & (d_sum > 0),  (d1_g > 0) & (d_sum == 0),  (d1_g > 0) & (d_sum < 0),
-        (d1_g == 0) & (d_sum > 0), (d1_g == 0) & (d_sum == 0), (d1_g == 0) & (d_sum < 0),
-        (d1_g < 0) & (d_sum > 0),  (d1_g < 0) & (d_sum == 0),  (d1_g < 0) & (d_sum < 0),
-    ], axis=0).reshape(9, -1).astype(float)
-
-    out = np.zeros((n, 9))
-    for st in range(0, n, 2000):
-        en = min(st + 2000, n)
-        m = en - st
-        m1 = poisson.pmf(g[None, :], lh1[st:en, None])[:, :, None] * poisson.pmf(g[None, :], la1[st:en, None])[:, None, :]
-        m2 = poisson.pmf(g[None, :], lh2[st:en, None])[:, :, None] * poisson.pmf(g[None, :], la2[st:en, None])[:, None, :]
-        pd1, pd2 = np.zeros((m, n_d)), np.zeros((m, n_d))
-        for d in range(-max_g, max_g + 1):
-            pd1[:, d + max_g] = np.diagonal(m1, offset=-d, axis1=1, axis2=2).sum(axis=1)
-            pd2[:, d + max_g] = np.diagonal(m2, offset=-d, axis1=1, axis2=2).sum(axis=1)
-        out[st:en] = (pd1[:, :, None] * pd2[:, None, :]).reshape(m, -1) @ masks.T
-
-    tot = out.sum(axis=1, keepdims=True)
-    return (out / np.where(tot > 0, tot, 1.0)) * 100.0
-
-def build_pi_and_primes(n_digits=30000):
-    scale = 10 ** (n_digits + 20)
-    def arccot(x):
-        x2, total, term, k = x * x, scale // x, scale // x, 1
-        while term > 0:
-            term //= x2
-            total += (-term // (2 * k + 1)) if (k & 1) else (term // (2 * k + 1))
-            k += 1
-        return total
-    pi_str = str(4 * (12 * arccot(18) + 8 * arccot(57) - 5 * arccot(239)))[1 : n_digits + 1]
-    sieve = np.ones(n_digits + 1, dtype=bool)
-    sieve[:2] = False
-    for i in range(2, int(n_digits ** 0.5) + 1):
-        if sieve[i]:
-            sieve[i * i :: i] = False
-    return pi_str, sieve
-
-def _team_flags(s):
-    raw = str(s or "").replace("İ", "i").replace("I", "i").replace("ı", "i")
-    raw = unicodedata.normalize("NFKD", raw).encode("ascii", "ignore").decode("ascii").lower()
-    is_fem = bool(re.search(r"\(\s*k\s*\)|\b(kadin|women|femenino|fem)\b", raw))
-    cleaned = re.sub(r"\bwillem\s+ii\b", "willem", raw)
-    is_res = bool(re.search(r"\(\s*[bc]\s*\)|\b(ii|iii|u18|u19|u20|u21|u23|jong|reserves?)\b|\s[bc]\s*$", cleaned))
-    return is_fem, is_res
-
-def _norm_team(s):
-    s = str(s or "").replace("İ", "i").replace("I", "i").replace("ı", "i")
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii").lower()
+def _norm_team(name):
+    s = str(name or "").translate(_TR_MAP).lower()
     s = re.sub(r"[^a-z0-9\s]", " ", s)
-    drop = {"fc","cf","sc","ac","as","us","fk","sk","rk","rkc","nac","afc","cd","ud","sd","ad","ss","cfr","rsc","rfc","sv","ts","bk","vv","v"}
-    rep = {"utd":"united","man":"manchester","ath":"athletic","atl":"atletico","st":"saint"}
-    return " ".join(rep.get(t, t) for t in s.split() if t not in drop).strip()
+    s = re.sub(
+        r"\b(fc|cf|sc|fk|sk|ac|as|cd|ca|rc|sv|vfl|vfb|tsv|afc|bk|ik|if|ifk|nk|hjk|ks|ss|us|ud|sd|ad|kv)\b",
+        " ",
+        s,
+    )
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _team_flags(name):
+    s = str(name or "").translate(_TR_MAP).lower()
+    flags = set()
+    if re.search(r"\b(u\d{2}|gencler|youth|akademi)\b", s):
+        flags.add("YOUTH")
+    if re.search(r"\b(kadin|women|ladies|\bw\b|\(k\)|\(w\)|femenino|feminin)\b", s):
+        flags.add("WOMEN")
+    if re.search(r"\b(res|rezerv|reserve|ii|b)\b", s):
+        flags.add("RES")
+    return frozenset(flags)
+
 
 def _name_sim(a, b):
     if not a or not b:
         return 0.0
-    r = difflib.SequenceMatcher(None, a, b).ratio()
-    return max(r, 0.85) if (min(len(a), len(b)) >= 4 and (a in b or b in a)) else r
+    if a == b:
+        return 1.0
+    return SequenceMatcher(None, a, b).ratio()
 
-def _pair_sim(match_str, nh, na):
-    parts = str(match_str).split(" - ")
-    jh, ja = parts[0].strip(), parts[-1].strip()
-    if _team_flags(jh) != _team_flags(nh) or _team_flags(ja) != _team_flags(na):
+
+def _pair_sim(match_str, home, away):
+    parts = re.split(r"\s+[-–]\s+", str(match_str), maxsplit=1)
+    if len(parts) != 2:
         return 0.0
-    return (_name_sim(_norm_team(jh), _norm_team(nh)) + _name_sim(_norm_team(ja), _norm_team(na))) / 2.0
+    sh = _name_sim(_norm_team(parts[0]), _norm_team(home))
+    sa = _name_sim(_norm_team(parts[1]), _norm_team(away))
+    return (sh + sa) / 2.0
 
-def fetch_nesine_htft_bulletin():
-    url = "https://cdnbulten.nesine.com/api/bulten/getprebultenfull"
-    headers = {"User-Agent": "Mozilla/5.0", "Referer": "https://www.nesine.com/iddaa/futbol"}
-    by_code, events, ea, last_err = {}, [], [], ""
-    for attempt in range(3):
-        try:
-            resp = requests.get(url, headers=headers, timeout=25)
-            if resp.status_code != 200:
-                last_err = f"HTTP {resp.status_code}"
-                time.sleep(2)
-                continue
-            ea = resp.json().get("sg", {}).get("EA", [])
-            if ea:
-                break
-            last_err = "Boş EA listesi"
-            time.sleep(2)
-        except Exception as e:
-            last_err = str(e)
-            time.sleep(2)
-    if not ea:
-        return by_code, events, (last_err or "Bilinmeyen hata")
-    for ev in ea:
-        if ev.get("TYPE") != 1:
-            continue
-        h, a = str(ev.get("HN", "")).strip(), str(ev.get("AN", "")).strip()
-        if not h or not a:
-            continue
-        code = str(ev.get("C", "")).strip()
-        esd = ev.get("ESD", 0)
-        ko = datetime.fromtimestamp(esd / 1000.0, tz=TR_TZ) if esd > 0 else None
-        odds9 = None
-        for m in ev.get("MA", []):
-            if m.get("MTID") == 5 or (m.get("MST") == 90 and len(m.get("OCA", [])) == 9):
-                oc = sorted(m.get("OCA", []), key=lambda x: x.get("N", 0))
-                if len(oc) == 9:
-                    vals = [parse_odd(x.get("O")) for x in oc]
-                    if all(vals):
-                        odds9 = vals
-                break
-        if odds9:
-            rec = {"code": code, "home": h, "away": a, "hn": _norm_team(h), "an": _norm_team(a),
-                   "fh": _team_flags(h), "fa": _team_flags(a), "ko": ko, "odds9": odds9}
-            if code:
-                by_code[code] = rec
-            events.append(rec)
-    return by_code, events, ""
 
-def match_nesine_event(code, match_str, j_date_str, by_code, events):
+def match_nesine_event(code, match_str, json_date_str, by_code, all_events):
     try:
-        j_dt = datetime.strptime(j_date_str, "%Y-%m-%d").date()
+        j_dt = datetime.strptime(json_date_str, "%Y-%m-%d").date()
     except Exception:
         j_dt = None
-    if code in by_code and _pair_sim(match_str, by_code[code]["home"], by_code[code]["away"]) >= 0.35:
-        return by_code[code]
-    parts = str(match_str).split(" - ")
-    jh, ja = parts[0].strip(), parts[-1].strip()
-    jhn, jan = _norm_team(jh), _norm_team(ja)
-    jhf, jaf = _team_flags(jh), _team_flags(ja)
-    best, best_sc = None, 0.0
-    for ev in events:
-        if ev["fh"] != jhf or ev["fa"] != jaf:
+
+    if code and code in by_code:
+        cand = by_code[code]
+        if _pair_sim(match_str, cand["home"], cand["away"]) >= 0.35:
+            return cand
+
+    parts = re.split(r"\s+[-–]\s+", str(match_str), maxsplit=1)
+    jh_raw, ja_raw = parts[0].strip(), parts[-1].strip()
+    jh_n, ja_n = _norm_team(jh_raw), _norm_team(ja_raw)
+    jh_f, ja_f = _team_flags(jh_raw), _team_flags(ja_raw)
+
+    best, best_score = None, 0.0
+    for ev in all_events:
+        if ev["flags_h"] != jh_f or ev["flags_a"] != ja_f:
             continue
-        bonus = 0.0
-        if j_dt and ev["ko"]:
-            dd = abs((ev["ko"].date() - j_dt).days)
-            if dd > 1:
+        day_bonus = 0.0
+        if j_dt and ev.get("ko_dt"):
+            diff_days = abs((ev["ko_dt"].date() - j_dt).days)
+            if diff_days > 1:
                 continue
-            if dd == 0:
-                bonus = 0.04
-        sh, sa = _name_sim(jhn, ev["hn"]), _name_sim(jan, ev["an"])
+            if diff_days == 0:
+                day_bonus = 0.04
+        sh = _name_sim(jh_n, ev["home_n"])
+        sa = _name_sim(ja_n, ev["away_n"])
         if sh < 0.50 or sa < 0.50:
             continue
-        sc = (sh + sa) / 2.0 + bonus
-        if sc > best_sc:
-            best_sc, best = sc, ev
-    return best if best_sc >= 0.62 else None
+        score = ((sh + sa) / 2.0) + day_bonus
+        if score > best_score:
+            best_score = score
+            best = ev
 
-def analyze_masa_kilit(odds9, pi_str, sieve):
-    if odds9 is None or len(odds9) != 9:
-        return None, "-", -1, "·", "-", 99
-    o11, _, o12, ox1, _, ox2, o21, _, o22 = odds9
-    min_surge = min(ox1 / o11, ox2 / o22)
-    surge_dir = "1/2" if o12 <= o21 else "2/1"
-    sig4 = f"{int(round(o12)) % 100:02d}{int(round(o21)) % 100:02d}"
-    idx = pi_str.find(sig4)
-    k_pi = (idx + 1) if idx != -1 else -1
-    is_prime = bool(sieve[k_pi]) if 0 < k_pi < len(sieve) else False
-    asal_lbl = "🔑" if is_prime else "·"
-    if min(o11, o22) > MAX_FAV_ODD or min(o12, o21) < MIN_REV_ODD or min_surge > SURGE_WIDE_MAX:
-        return round(min_surge, 3), surge_dir, k_pi, asal_lbl, "-", 99
-    is_core = min_surge <= SURGE_CORE_MAX
-    is_gold = GOLD_SURGE_MIN <= min_surge <= SURGE_CORE_MAX
-    is_snip = is_gold and max(o11, o22) <= SNIPER_MAX_UNDERDOG and min(o12, o21) >= SNIPER_MIN_REV_ODD
-    if is_prime:
-        star = "★" if k_pi <= PI_EARLY_LIMIT else ""
-        return (round(min_surge, 3), surge_dir, k_pi, asal_lbl,
-                f"MASA 0A{star}" if is_core else f"MASA 0B{star}",
-                0 if is_core else 1)
-    if is_snip:
-        return round(min_surge, 3), surge_dir, k_pi, asal_lbl, "MASA 1", 2
-    if is_gold:
-        return round(min_surge, 3), surge_dir, k_pi, asal_lbl, "MASA 2", 3
-    return round(min_surge, 3), surge_dir, k_pi, asal_lbl, "MASA 3", 4
+    return best if best_score >= 0.62 else None
 
-def load_state(path, today_str):
-    if not os.path.exists(path):
-        return {"sent": {}}
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        sent = data.get("sent", {}) if isinstance(data, dict) else {}
-    except Exception:
-        sent = {}
-    cutoff = (datetime.strptime(today_str, "%Y-%m-%d") - timedelta(days=3)).strftime("%Y-%m-%d")
-    cleaned = {k: v for k, v in sent.items() if k[:10] >= cutoff}
-    return {"sent": cleaned}
 
-def save_state(path, state):
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(state, f, ensure_ascii=False, indent=2, sort_keys=True)
-
+# ── TELEGRAM GÖNDERİM ─────────────────────────────────────────────────────────
 def send_telegram_html(text):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         print("⚠️ TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID eksik; mesaj sadece loga yazılıyor:\n")
@@ -364,232 +204,954 @@ def send_telegram_html(text):
             raise RuntimeError(f"Telegram hata ({resp.status_code}, parça {idx + 1}): {resp.text[:300]}")
         time.sleep(0.5)
 
-def format_row(r):
-    tag_masa = f" | {r['masa']}" if r["masa"] != "-" else ""
-    tag_pi   = f" | k_π={r['k_pi']}{r['asal']}" if r["k_pi"] > 0 and r["asal"] == "🔑" else (f" | k_π={r['k_pi']}" if r["k_pi"] > 0 else "")
-    tag_s    = f" | S:{r['surge']:.3f}" if r["surge"] is not None else ""
-    return (
-        f"• <b>{html.escape(r['match'])}</b> ({html.escape(r['day'])} {html.escape(r['time'])} · {html.escape(r['league'])})\n"
-        f"  {html.escape(r['hamle'])} | Pois: <b>%{r['y_pct']:.2f}</b> ({r['p_dir']}) | NN: <b>{r['nn']}</b> | N: <b>{r['y_odd']:.2f}</b>{html.escape(tag_s)}{html.escape(tag_pi)}{html.escape(tag_masa)}\n"
-        f"  {html.escape(r['uyum'])}"
-    )
 
-# ==============================================================================
-# 3. ANA AKIŞ
-# ==============================================================================
+# ── NESİNE ANLIK BÜLTEN ÇEKİMİ ────────────────────────────────────────────────
+def _resolve_target_date(tarih_str):
+    t = str(tarih_str or "").strip().upper()
+    now_tr = datetime.now(TR_TZ)
+    if t in ("TUMU", "ALL", ""):
+        return None
+    if t == "BUGUN":
+        return now_tr.date()
+    if t == "YARIN":
+        return (now_tr + timedelta(days=1)).date()
+    return datetime.strptime(t, "%Y-%m-%d").date()
+
+
+def fetch_nesine_bulletin(filter_date="BUGUN"):
+    url = "https://cdnbulten.nesine.com/api/bulten/getprebultenfull"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Referer": "https://www.nesine.com/iddaa/futbol",
+        "Cache-Control": "no-cache",
+    }
+    by_code, all_events = {}, []
+    target_date = _resolve_target_date(filter_date)
+
+    try:
+        resp = SESSION.get(url, headers=headers, params={"t": int(time.time())}, timeout=25)
+        if resp.status_code != 200:
+            print(f"⚠️ Nesine API HTTP {resp.status_code} döndü.")
+            return by_code, all_events
+        ea = resp.json().get("sg", {}).get("EA", [])
+    except Exception as e:
+        print(f"⚠️ Nesine API bağlantı hatası: {e}")
+        return by_code, all_events
+
+    for ev in ea:
+        if ev.get("TYPE") != 1:
+            continue
+        home = str(ev.get("HN", "")).strip()
+        away = str(ev.get("AN", "")).strip()
+        if not home or not away:
+            continue
+
+        code = str(ev.get("C", "")).strip()
+        esd = ev.get("ESD", 0) or 0
+        ko_dt = datetime.fromtimestamp(esd / 1000.0, tz=TR_TZ) if esd > 0 else None
+        if target_date and (not ko_dt or ko_dt.date() != target_date):
+            continue
+
+        ms1 = msx = ms2 = None
+        a25 = u25 = None
+        kgv = kgy = None
+        iy1 = iyx = iy2 = None
+        odds9 = None
+
+        for m in ev.get("MA", []):
+            mtid = m.get("MTID")
+            mst = m.get("MST")
+            oca = m.get("OCA", []) or []
+            if not oca:
+                continue
+            oc = sorted(oca, key=lambda x: x.get("N", 0))
+
+            if mtid == 1 and len(oc) == 3 and ms1 is None:
+                by_n = {int(x.get("N", 0)): parse_odd(x.get("O")) for x in oc}
+                v1, vx, v2 = by_n.get(1), by_n.get(2), by_n.get(3)
+                if v1 and vx and v2:
+                    ms1, msx, ms2 = v1, vx, v2
+
+            elif (mtid == MTID_25 or (MTID_25 == 12 and mst == 101)) and len(oc) == 2 and a25 is None:
+                sov_raw = m.get("SOV")
+                if sov_raw is None or sov_raw == "":
+                    sov_raw = oc[0].get("SOV")
+                sov = parse_float_or_none(sov_raw)
+                if sov is not None and abs(sov - 2.5) < 1e-6:
+                    by_n = {int(x.get("N", 0)): parse_odd(x.get("O")) for x in oc}
+                    v1, v2 = by_n.get(1), by_n.get(2)
+                    if v1 and v2:
+                        a25, u25 = (v2, v1) if ALT_UST_TERS else (v1, v2)
+
+            elif MTID_KG and (mtid == MTID_KG or (MTID_KG == 38 and mst == 89)) and len(oc) == 2 and kgv is None:
+                by_n = {int(x.get("N", 0)): parse_odd(x.get("O")) for x in oc}
+                v1, v2 = by_n.get(1), by_n.get(2)
+                if v1 and v2:
+                    kgv, kgy = v1, v2
+
+            elif MTID_IY and (mtid == MTID_IY or (MTID_IY == 7 and mst == 88)) and len(oc) == 3 and iy1 is None:
+                by_n = {int(x.get("N", 0)): parse_odd(x.get("O")) for x in oc}
+                v1, vx, v2 = by_n.get(1), by_n.get(2), by_n.get(3)
+                if v1 and vx and v2:
+                    iy1, iyx, iy2 = v1, vx, v2
+
+            elif (mtid == 5 or (mst == 90 and len(oc) == 9)) and len(oc) == 9 and odds9 is None:
+                vals = [parse_odd(x.get("O")) for x in oc]
+                if all(vals):
+                    odds9 = vals
+
+        if ms1 and msx and ms2:
+            rec = {
+                "code": code,
+                "home": home,
+                "away": away,
+                "title": f"{home} - {away}",
+                "home_n": _norm_team(home),
+                "away_n": _norm_team(away),
+                "flags_h": _team_flags(home),
+                "flags_a": _team_flags(away),
+                "date": ko_dt.strftime("%Y-%m-%d") if ko_dt else "",
+                "time": ko_dt.strftime("%H:%M") if ko_dt else "",
+                "ko_dt": ko_dt,
+                "lig": "",
+                "odds": {
+                    "ms1": ms1, "msx": msx, "ms2": ms2,
+                    "a25": a25, "u25": u25,
+                    "kgv": kgv, "kgy": kgy,
+                    "iy1": iy1, "iyx": iyx, "iy2": iy2,
+                },
+                "odds9": odds9,
+            }
+            if code:
+                by_code[code] = rec
+            all_events.append(rec)
+
+    return by_code, all_events
+
+
+# ── GITHUB ARŞİV & GÜNLÜK BÜLTEN ──────────────────────────────────────────────
+def github_get_text(path):
+    raw_url = f"https://raw.githubusercontent.com/{GITHUB_REPO}/{GITHUB_BRANCH}/{path}"
+    try:
+        r = SESSION.get(
+            raw_url,
+            params={"t": int(time.time())},
+            headers={"Cache-Control": "no-cache", "User-Agent": "Mozilla/5.0"},
+            timeout=30,
+        )
+        if r.ok:
+            return r.text
+    except requests.RequestException:
+        pass
+    api_url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{path}?ref={GITHUB_BRANCH}"
+    r = SESSION.get(
+        api_url,
+        headers={"Accept": "application/vnd.github.raw+json", "User-Agent": "Mozilla/5.0"},
+        timeout=30,
+    )
+    r.raise_for_status()
+    return r.text
+
+
+def github_get_json(path):
+    return json.loads(github_get_text(path))
+
+
+def load_archive():
+    print("Arşiv indiriliyor (GitHub arsiv/veri_1.js .. veri_15.js)...")
+    t1 = github_get_text("arsiv/veri_1.js")
+    m_meta = re.search(r"const\s+META\s*=\s*(\{.*?\});", t1, re.S)
+    meta = json.loads(m_meta.group(1)) if m_meta else {}
+
+    D = []
+    for i in range(2, 9):
+        txt = github_get_text(f"arsiv/veri_{i}.js").strip()
+        m = re.search(r"D\.push\((.*)\);\s*$", txt, re.S)
+        if not m:
+            raise ValueError(f"arsiv/veri_{i}.js formatı okunamadı.")
+        D.extend(json.loads("[" + m.group(1) + "]"))
+
+    IM, SKR = {}, {}
+    try:
+        t14 = github_get_text("arsiv/veri_14.js")
+        m_im = re.search(r"const\s+IM\s*=\s*(\{.*?\});", t14, re.S)
+        if m_im:
+            IM = json.loads(m_im.group(1))
+    except Exception:
+        pass
+    try:
+        t15 = github_get_text("arsiv/veri_15.js")
+        m_skr = re.search(r"const\s+SKR\s*=\s*(\[.*\]);", t15, re.S)
+        if m_skr:
+            SKR = {row[0]: row[1:] for row in json.loads(m_skr.group(1))}
+    except Exception:
+        pass
+
+    kapanis = []
+    for i, r in enumerate(D):
+        base = list(r) + [0] * max(0, 15 - len(r))
+        im_ext = IM.get(str(i), [0] * 11)
+        kapanis.append((base + im_ext, SKR.get(i)))
+
+    print(
+        f"Arşiv hazır: {len(kapanis):,} maç "
+        f"({meta.get('ilk', '?')} – {meta.get('son', '?')}) | {len(SKR):,} skor oranı kaydı."
+    )
+    return meta, kapanis
+
+
+def _parse_github_ko_dt(date_str, time_str):
+    try:
+        return datetime.strptime(f"{date_str} {time_str}", "%Y-%m-%d %H:%M").replace(tzinfo=TR_TZ)
+    except Exception:
+        return None
+
+
+def load_github_bulletin_events(filter_date="BUGUN"):
+    gunler_obj = github_get_json("veri/gunler.json")
+    gunler = gunler_obj.get("gunler", [])
+    bugun = gunler_obj.get("bugun") or (gunler[-1] if gunler else "")
+    t = str(filter_date or "").strip().upper()
+    if t in ("BUGUN", "TUMU", "ALL", ""):
+        secili = bugun
+    elif t == "YARIN":
+        if bugun in gunler and gunler.index(bugun) + 1 < len(gunler):
+            secili = gunler[gunler.index(bugun) + 1]
+        else:
+            secili = (datetime.strptime(bugun, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d")
+    else:
+        secili = str(filter_date).strip()
+
+    data = github_get_json(f"veri/{secili}.json")
+    events = []
+    for mx in data.get("maclar", []):
+        od = {}
+        for p in (mx.get("ek") or {}).get("oranlar", []):
+            pz = p.get("pazar")
+            cz = str(p.get("cizgi") or "")
+            for s in p.get("secenek", []):
+                val = parse_odd(s.get("son"))
+                if val:
+                    od[(pz, cz, s.get("ad"))] = val
+        ms1, msx, ms2 = od.get(("MS", "", "1")), od.get(("MS", "", "X")), od.get(("MS", "", "2"))
+        if not (ms1 and msx and ms2):
+            continue
+        home = mx.get("ev", "")
+        away = mx.get("dep", "")
+        saat = mx.get("saat", "")
+        events.append({
+            "code": str(mx.get("kod", "")).strip(),
+            "home": home,
+            "away": away,
+            "title": f"{home} - {away}",
+            "home_n": _norm_team(home),
+            "away_n": _norm_team(away),
+            "flags_h": _team_flags(home),
+            "flags_a": _team_flags(away),
+            "date": secili,
+            "time": saat,
+            "ko_dt": _parse_github_ko_dt(secili, saat),
+            "lig": mx.get("lig", ""),
+            "odds": {
+                "ms1": ms1, "msx": msx, "ms2": ms2,
+                "a25": od.get(("2,5", "", "Alt")),
+                "u25": od.get(("2,5", "", "Üst")),
+                "kgv": od.get(("KG", "", "Var")),
+                "kgy": od.get(("KG", "", "Yok")),
+                "iy1": od.get(("İY", "", "1")),
+                "iyx": od.get(("İY", "", "X")),
+                "iy2": od.get(("İY", "", "2")),
+            },
+            "odds9": None,
+            "kaynak": "GitHub",
+            "son_gorulme": "JSON son",
+        })
+    return secili, events
+
+
+def enrich_leagues_from_github(by_code, all_events):
+    dates = sorted({e["date"] for e in all_events if e["date"]})
+    if not dates:
+        return
+    gunler = set(github_get_json("veri/gunler.json").get("gunler", []))
+    matched_cnt = 0
+    for d_str in dates:
+        if gunler and d_str not in gunler:
+            continue
+        try:
+            data = github_get_json(f"veri/{d_str}.json")
+        except Exception:
+            continue
+        for mx in data.get("maclar", []):
+            ev = match_nesine_event(
+                str(mx.get("kod", "")).strip(),
+                f"{mx.get('ev', '')} - {mx.get('dep', '')}",
+                d_str,
+                by_code,
+                all_events,
+            )
+            if ev and mx.get("lig"):
+                ev["lig"] = mx.get("lig")
+                matched_cnt += 1
+    print(f"GitHub lig eşlemesi: {matched_cnt} maçına lig adı eklendi.")
+
+
+# ── STATE.JSON ÖNBELLEK & TEKRAR ENGELLEME ────────────────────────────────────
+def _event_to_dict(ev):
+    d = {k: v for k, v in ev.items() if k not in ("ko_dt", "flags_h", "flags_a", "durum")}
+    d["ko_iso"] = ev["ko_dt"].isoformat() if ev.get("ko_dt") else ""
+    d["flags_h"] = sorted(ev.get("flags_h", ()))
+    d["flags_a"] = sorted(ev.get("flags_a", ()))
+    return d
+
+
+def _dict_to_event(d):
+    ev = {k: v for k, v in d.items() if k not in ("ko_iso", "flags_h", "flags_a", "durum")}
+    ko_iso = d.get("ko_iso", "")
+    if ko_iso:
+        dt = datetime.fromisoformat(ko_iso)
+        ev["ko_dt"] = dt.astimezone(TR_TZ) if dt.tzinfo else dt.replace(tzinfo=TR_TZ)
+    else:
+        ev["ko_dt"] = None
+    ev["flags_h"] = frozenset(d.get("flags_h", ()))
+    ev["flags_a"] = frozenset(d.get("flags_a", ()))
+    if not ev.get("home_n"):
+        ev["home_n"] = _norm_team(ev.get("home", ""))
+    if not ev.get("away_n"):
+        ev["away_n"] = _norm_team(ev.get("away", ""))
+    return ev
+
+
+def load_state():
+    if not os.path.exists(STATE_FILE):
+        return {"cache": {}, "sent": {}, "last_run": ""}
+    try:
+        with open(STATE_FILE, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        if not isinstance(raw, dict):
+            return {"cache": {}, "sent": {}, "last_run": ""}
+        cache = raw.get("cache") if isinstance(raw.get("cache"), dict) else {}
+        sent = raw.get("sent") if isinstance(raw.get("sent"), dict) else {}
+        return {"cache": cache, "sent": sent, "last_run": str(raw.get("last_run", ""))}
+    except Exception as e:
+        print(f"⚠️ {STATE_FILE} okunamadı, sıfırdan oluşturulacak: {e}")
+        return {"cache": {}, "sent": {}, "last_run": ""}
+
+
+def save_state(state):
+    tmp_path = STATE_FILE + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_path, STATE_FILE)
+
+
+def _match_status_label(ko_dt, now_tr):
+    if not ko_dt:
+        return "Bilinmiyor"
+    diff_dk = int((now_tr - ko_dt).total_seconds() // 60)
+    if diff_dk < 0:
+        kalan = abs(diff_dk)
+        return f"⏳ {kalan // 60}s {kalan % 60}dk sonra" if kalan >= 60 else f"⏳ {kalan} dk sonra"
+    if diff_dk <= 47:
+        return f"🔴 1Y (+{diff_dk} dk)"
+    if diff_dk <= 65:
+        return f"⏸️ İY? (+{diff_dk} dk)"
+    if diff_dk <= 115:
+        return f"🔴 2Y (+{diff_dk} dk)"
+    return f"🏁 Bitti? (+{diff_dk} dk)"
+
+
+def merge_with_state_cache(nesine_events, state, filter_date="BUGUN"):
+    now_tr = datetime.now(TR_TZ)
+    now_lbl = now_tr.strftime("%d.%m %H:%M")
+    target_date = _resolve_target_date(filter_date)
+
+    cache = {}
+    for k, v in state.get("cache", {}).items():
+        if isinstance(v, dict):
+            try:
+                cache[str(k)] = _dict_to_event(v)
+            except Exception:
+                continue
+
+    for ev in nesine_events:
+        key = str(ev.get("code") or f"{ev.get('date', '')}_{ev.get('title', '')}").strip()
+        prev = cache.get(key)
+        if prev is None:
+            gh_items = [(k, v) for k, v in cache.items() if v.get("kaynak") == "GitHub"]
+            if gh_items:
+                gh_by_code = {str(v["code"]): v for _, v in gh_items if v.get("code")}
+                gh_list = [v for _, v in gh_items]
+                dup = match_nesine_event(
+                    ev.get("code", ""), ev.get("title", ""), ev.get("date", ""), gh_by_code, gh_list
+                )
+                if dup is not None:
+                    prev = dup
+                    for k, v in gh_items:
+                        if v is dup:
+                            cache.pop(k, None)
+                            break
+        if prev and not ev.get("lig") and prev.get("lig"):
+            ev["lig"] = prev["lig"]
+        ev["kaynak"] = "Nesine"
+        ev["son_gorulme"] = now_lbl
+        cache[key] = ev
+
+    used_github_fallback = False
+    if GITHUB_EKSIK_EKLE or (not nesine_events and GITHUB_YEDEK):
+        if target_date:
+            gh_dates = [target_date.strftime("%Y-%m-%d")]
+        else:
+            gh_dates = [now_tr.strftime("%Y-%m-%d")]
+        if now_tr.hour < 4 and (not target_date or target_date == now_tr.date()):
+            gh_dates.append((now_tr - timedelta(days=1)).strftime("%Y-%m-%d"))
+        cache_by_code = {str(e["code"]): e for e in cache.values() if e.get("code")}
+        cache_list = list(cache.values())
+        eklenen = 0
+        for d_str in sorted(set(gh_dates)):
+            try:
+                _, gh_events = load_github_bulletin_events(filter_date=d_str)
+            except Exception:
+                continue
+            if not nesine_events and gh_events:
+                used_github_fallback = True
+            for gev in gh_events:
+                gkey = str(gev.get("code") or f"{gev.get('date', '')}_{gev.get('title', '')}").strip()
+                existing = cache.get(gkey) or match_nesine_event(
+                    gkey, f"{gev.get('home', '')} - {gev.get('away', '')}", d_str, cache_by_code, cache_list
+                )
+                if existing is not None:
+                    if not existing.get("lig") and gev.get("lig"):
+                        existing["lig"] = gev["lig"]
+                    continue
+                cache[gkey] = gev
+                if gev.get("code"):
+                    cache_by_code[str(gev["code"])] = gev
+                cache_list.append(gev)
+                eklenen += 1
+        if eklenen:
+            print(f"GitHub eksik/yedek tamamlama: {eklenen} maç önbelleğe eklendi.")
+
+    max_age = timedelta(hours=CACHE_SAKLAMA_SAAT)
+    cache = {k: v for k, v in cache.items() if v.get("ko_dt") is None or (now_tr - v["ko_dt"]) <= max_age}
+    state["cache"] = {k: _event_to_dict(v) for k, v in cache.items()}
+
+    merged = []
+    for ev in cache.values():
+        ko = ev.get("ko_dt")
+        diff_dk = int((now_tr - ko).total_seconds() // 60) if ko else -1
+        if target_date:
+            tarih_uyumlu = bool(ko and ko.date() == target_date)
+            pencere_ici_dun = bool(ko and 0 <= diff_dk <= GECMIS_GOSTER_DK and target_date == now_tr.date())
+            if not (tarih_uyumlu or pencere_ici_dun):
+                continue
+        if diff_dk > GECMIS_GOSTER_DK:
+            continue
+        ev_copy = dict(ev)
+        ev_copy["durum"] = _match_status_label(ko, now_tr)
+        ev_copy.setdefault("kaynak", "Nesine")
+        ev_copy.setdefault("son_gorulme", "?")
+        merged.append(ev_copy)
+
+    merged.sort(key=lambda x: x["ko_dt"] if x.get("ko_dt") else datetime.max.replace(tzinfo=TR_TZ))
+    by_code_merged = {str(e["code"]): e for e in merged if e.get("code")}
+    print(
+        f"Önbellek hazır: Nesine anlık {len(nesine_events)} | "
+        f"Toplam gösterilen {len(merged)} (son {GECMIS_GOSTER_DK} dk başlamışlar dahil)"
+    )
+    return by_code_merged, merged, used_github_fallback
+
+
+# ── ARŞİV KARŞILAŞTIRMA & RAPOR ───────────────────────────────────────────────
+def filter_similar(pool, odds_dict, tol=0.04, lig=""):
+    checks = []
+    for idx, k in [
+        (0, "ms1"), (1, "msx"), (2, "ms2"),
+        (3, "u25"), (4, "a25"),
+        (10, "kgv"), (11, "kgy"),
+        (12, "iy1"), (13, "iyx"), (14, "iy2"),
+    ]:
+        v = odds_dict.get(k)
+        if v is not None and 1.0 < float(v) < 100.0:
+            checks.append((idx, float(v)))
+    if not checks:
+        return []
+
+    lig_q = lig.strip().casefold()
+    matched = []
+    for r, skr in pool:
+        if lig_q:
+            parts = (r[9] or "").split("|")
+            lg = parts[3].casefold() if len(parts) > 3 else ""
+            if lig_q not in lg:
+                continue
+        if all(len(r) > idx and r[idx] > 1.0 and abs(r[idx] - v) <= v * tol for idx, v in checks):
+            matched.append((r, skr))
+    return matched
+
+
+def expected_goals_from_25(u=None, a=None):
+    if not u and not a:
+        return None
+    if u and a:
+        p = min(0.95, (1 / u) / (1 / u + 1 / a))
+    elif u:
+        p = min(0.95, (1 / u) / 1.227)
+    else:
+        p = min(0.95, 1 - (1 / a) / 1.227)
+    lo, hi = 0.1, 8.0
+    for _ in range(40):
+        m = (lo + hi) / 2
+        pu = 1 - math.exp(-m) * (1 + m + m * m / 2)
+        if pu < p:
+            lo = m
+        else:
+            hi = m
+    return (lo + hi) / 2
+
+
+def calc_21_12(matched):
+    n = len(matched)
+    c21 = sum(1 for r, _ in matched if r[5] < r[6] and r[7] > r[8])
+    c12 = sum(1 for r, _ in matched if r[5] > r[6] and r[7] < r[8])
+    p21 = (100.0 * c21 / n) if n else 0.0
+    p12 = (100.0 * c12 / n) if n else 0.0
+    return n, c21, c12, p21, p12
+
+
+def build_detail_markdown(item, rank, tol_lbl):
+    matched = item["_matched"]
+    odds_dict = item["_odds"]
+    odds9 = item["_odds9"]
+    n = len(matched)
+    title = f"#{rank} {item['Maç']} ({item['Tarih/Saat']})"
+    if item.get("Lig"):
+        title += f" · {item['Lig']}"
+    if item.get("Durum"):
+        title += f" · {item['Durum']}"
+
+    lines = [f"## 🔍 Detay Kartı — {title}", ""]
+    if n == 0:
+        lines.append(f"Bu oranlara (±{tol_lbl}) yakın maç bulunamadı.")
+        return "\n".join(lines)
+
+    e = x = d = e2 = d2 = ue = u35 = a01 = a23 = a4 = kg = iyg = gt = 0
+    sk, im = {}, {}
+    for r, _ in matched:
+        ie, id_, ge, gd = r[5], r[6], r[7], r[8]
+        t = ge + gd
+        gt += t
+        if ge > gd:
+            e += 1
+        elif ge == gd:
+            x += 1
+        else:
+            d += 1
+        if ge > gd and t >= 2:
+            e2 += 1
+        if gd > ge and t >= 2:
+            d2 += 1
+        if t >= 3:
+            ue += 1
+        if t >= 4:
+            u35 += 1
+        if t <= 1:
+            a01 += 1
+        elif t <= 3:
+            a23 += 1
+        else:
+            a4 += 1
+        if ge > 0 and gd > 0:
+            kg += 1
+        if ie + id_ > 0:
+            iyg += 1
+        sk_k = f"{ge}-{gd}"
+        sk[sk_k] = sk.get(sk_k, 0) + 1
+        im_k = ("1" if ie > id_ else "X" if ie == id_ else "2") + "/" + ("1" if ge > gd else "X" if ge == gd else "2")
+        im[im_k] = im.get(im_k, 0) + 1
+
+    bg = expected_goals_from_25(odds_dict.get("u25"), odds_dict.get("a25"))
+    en_sk = sorted(sk.items(), key=lambda z: -z[1])[:6]
+    im_sorted = sorted([(k, im.get(k, 0)) for k in IYMS_KEYS], key=lambda z: -z[1])
+
+    imp_map = odd_map = None
+    if odds9 and len(odds9) == 9:
+        inv_s = sum(1.0 / v for v in odds9)
+        imp_map = {k: (1.0 / odds9[i]) / inv_s * 100.0 for i, k in enumerate(IYMS_KEYS)}
+        odd_map = {k: odds9[i] for i, k in enumerate(IYMS_KEYS)}
+
+    lines.append(f"- **Benzer maç:** `{n}` (±{tol_lbl})" + (" ⚠️ *50 altı örneklem*" if n < 50 else ""))
+    lines.append(
+        f"- **Oranlar:** MS `{item['MS']}` · 2,5 A/Ü `{item['2,5 A/Ü']}` · "
+        f"KG `{item['KG V/Y']}` · İY `{item['İY 1/X/2']}`"
+    )
+    extra_g = f"Beklenen gol (2,5): `{tr_f(bg, 1)}` · " if bg else ""
+    lines.append(f"- **Gol:** {extra_g}Ort. gol: `{tr_f(gt / n, 1)}`")
+    lines.append(
+        f"- **MS %:** Ev `%{yz(e, n)}` · Berabere `%{yz(x, n)}` · Dep `%{yz(d, n)}` · "
+        f"1X `%{yz(e + x, n)}` · X2 `%{yz(d + x, n)}` · Ev+2g `%{yz(e2, n)}` · Dep+2g `%{yz(d2, n)}`"
+    )
+    lines.append(
+        f"- **Goller %:** 0-1 `%{yz(a01, n)}` · 2-3 `%{yz(a23, n)}` · 4+ `%{yz(a4, n)}` · "
+        f"2,5 Üst `%{yz(ue, n)}` · 2,5 Alt `%{yz(n - ue, n)}` · 3,5 Alt `%{yz(n - u35, n)}` · "
+        f"KG Var `%{yz(kg, n)}` · İY Gol `%{yz(iyg, n)}`"
+    )
+    lines.append("- **En sık skorlar:** " + " · ".join(f"`{k}` (%{yz(v, n)})" for k, v in en_sk))
+    lines.append("")
+    lines.append("| İY/MS | Adet | Gerçekleşen % | Nesine Oran | Marj Arınd. % | Fark |")
+    lines.append("| :--- | :---: | :---: | :---: | :---: | :---: |")
+    for k, v in im_sorted:
+        name_k = f"**{k}**" if k in ("2/1", "1/2") else k
+        if imp_map:
+            q_pct = imp_map[k]
+            fark = (100.0 * v / n) - q_pct
+            flag = " ✅" if fark >= 3.0 and n >= 50 else ""
+            lines.append(
+                f"| {name_k} | {v} | %{yz(v, n)} | @{tr_f(odd_map[k])} | %{tr_f(q_pct, 1)} | {fark:+.1f}p{flag} |"
+            )
+        else:
+            lines.append(f"| {name_k} | {v} | %{yz(v, n)} | – | – | – |")
+
+    skrs = [skr for _, skr in matched if skr]
+    if len(skrs) >= 5:
+        tags = []
+        for j, ad in [(0, "1-0"), (1, "0-1"), (2, "0-0"), (3, "1-1"), (4, "2-0"), (5, "2-1"), (6, "0-2"), (7, "1-2")]:
+            xs = [s for s in skrs if s[2 * j] > 1 and s[2 * j + 1] > 1]
+            if len(xs) >= 5:
+                ao = sum(s[2 * j] for s in xs) / len(xs)
+                co = sum(s[2 * j + 1] for s in xs) / len(xs)
+                tags.append(f"`{ad}` {tr_f(ao)}→{tr_f(co)}")
+        if tags:
+            lines.append("")
+            lines.append(f"**Skor oranı hareketi ({len(skrs)} kayıt):** " + " · ".join(tags))
+
+    return "\n".join(lines)
+
+
+def build_readme_markdown(
+    now_tr, kaynak_adi, meta, archive_len, total_events, liste, alert_all,
+    tol_lbl, ms_col, au_col, show_lig, sent_count_new,
+):
+    lines = [
+        "# ⚽ İY/MS 2/1 & 1/2 — Canlı Oran Analiz Raporu",
+        "",
+        f"> **Son Güncelleme:** `{now_tr.strftime('%d.%m.%Y %H:%M')} TR`  ",
+        f"> **Kaynak:** {kaynak_adi}  ",
+        f"> **Arşiv:** `{archive_len:,}` maç ({meta.get('ilk', '?')} – {meta.get('son', '?')})  ",
+        f"> **Filtre:** Tarih `{TARIH_FILTRE}` · Tolerans `±{tol_lbl}` · Min `{MIN_BENZER_MAC}` maç · Alarm `MS {tol_lbl} ≥ %{MS_MIN_PCT:.1f}` · Sıralama `{SIRALA_BY}`  ",
+        f"> **Özet:** Taranan `{total_events}` maç · Gösterilen `{len(liste)}` maç · Alarm koşulu `{len(alert_all)}` maç · Yeni TG mesajı `{sent_count_new}`",
+        "",
+    ]
+
+    if alert_all:
+        lines.append(f"## 🚨 Alarm Adayları (MS {tol_lbl} ≥ %{MS_MIN_PCT:.1f}, min {MIN_BENZER_MAC} maç)")
+        lines.append("")
+        lines.append(f"| Sıra | Tarih/Saat | Durum | Kod | Maç | MS | 2,5 A/Ü | {md_cell(ms_col)} | {md_cell(au_col)} | Kıyas % | Top | 2/1 | 1/2 |")
+        lines.append("| :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |")
+        for idx, t in enumerate(alert_all, 1):
+            lines.append(
+                "| " + " | ".join(md_cell(x) for x in [
+                    idx,
+                    t["Tarih/Saat"],
+                    t["Durum"],
+                    t["Kod"],
+                    f"**{t['Maç']}**",
+                    t["MS"],
+                    t["2,5 A/Ü"],
+                    t[ms_col],
+                    t[au_col],
+                    t["Kıyas %"],
+                    f"{t['MS+AÜ Top']:.1f}",
+                    t["2/1 (Tuttu | Oran)"],
+                    t["1/2 (Tuttu | Oran)"],
+                ]) + " |"
+            )
+        lines.append("")
+    else:
+        lines.append(f"## 🚨 Alarm Adayları (MS {tol_lbl} ≥ %{MS_MIN_PCT:.1f})")
+        lines.append("")
+        lines.append(f"_Bu taramada koşulu sağlayan maç yok (min {MIN_BENZER_MAC} benzer maç)._")
+        lines.append("")
+
+    lines.append(f"## 📋 İY/MS 2/1 ve 1/2 Tablosu (±{tol_lbl}, sıralama: {SIRALA_BY})")
+    lines.append("")
+
+    if not liste:
+        lines.append("_Taranacak maç bulunamadı._")
+        return "\n".join(lines) + "\n"
+
+    headers = [
+        "Sıra", "Tarih/Saat", "Durum", "Kaynak", "Son Oran", "Kod", "Maç",
+        *(["Lig"] if show_lig else []),
+        "MS", "2,5 A/Ü", "KG V/Y", "İY 1/X/2", "n",
+        ms_col, au_col, "Kıyas %", "MS+AÜ Top",
+        "2/1 (Tuttu | Oran)", "1/2 (Tuttu | Oran)", "2/1+1/2 %",
+    ]
+    lines.append("| " + " | ".join(md_cell(h) for h in headers) + " |")
+    lines.append("| " + " | ".join(":---" for _ in headers) + " |")
+
+    for idx, t in enumerate(liste, 1):
+        mac_str = f"🚨 {t['Maç']}" if t["_is_alert"] else t["Maç"]
+        row_vals = [
+            idx,
+            t["Tarih/Saat"],
+            t["Durum"],
+            t["Kaynak"],
+            t["Son Oran"],
+            t["Kod"],
+            mac_str,
+            *([t.get("Lig", "")] if show_lig else []),
+            t["MS"],
+            t["2,5 A/Ü"],
+            t["KG V/Y"],
+            t["İY 1/X/2"],
+            t["n"],
+            t[ms_col],
+            t[au_col],
+            t["Kıyas %"],
+            f"{t['MS+AÜ Top']:.1f}",
+            t["2/1 (Tuttu | Oran)"],
+            t["1/2 (Tuttu | Oran)"],
+            f"{t['2/1+1/2 %']:.1f}",
+        ]
+        lines.append("| " + " | ".join(md_cell(v) for v in row_vals) + " |")
+
+    if 1 <= DETAY_SIRA <= len(liste):
+        lines.append("")
+        lines.append(build_detail_markdown(liste[DETAY_SIRA - 1], DETAY_SIRA, tol_lbl))
+
+    lines.append("")
+    lines.append("_Otomatik olarak `scanner.py` tarafından GitHub Actions ile üretilmiştir._")
+    return "\n".join(lines) + "\n"
+
+
+def build_telegram_message(candidates, now_tr, kaynak_adi, tol_lbl, is_forced):
+    baslik = (
+        f"🚨 <b>İY/MS 2/1-1/2 {'[ZORLA GÖNDERİM]' if is_forced else 'ALARM'} "
+        f"(MS {html.escape(tol_lbl)} ≥ %{MS_MIN_PCT:.1f})</b>\n"
+        f"<i>{now_tr.strftime('%d.%m.%Y %H:%M')} TR · {html.escape(kaynak_adi)} · min {MIN_BENZER_MAC} maç</i>"
+    )
+    blocks = [baslik]
+    ms_col = f"MS {tol_lbl} (n|2/1/1/2|%)"
+    au_col = f"MS+AÜ {tol_lbl} (n|2/1/1/2|%)"
+    for idx, t in enumerate(candidates, 1):
+        lig_part = f" · {html.escape(t['Lig'])}" if t.get("Lig") else ""
+        blocks.append(
+            f"\n<b>{idx}. {html.escape(t['Maç'])}</b> (<code>{html.escape(t['Kod'])}</code>)\n"
+            f"🕒 {html.escape(t['Tarih/Saat'])} · {html.escape(t['Durum'])} · {html.escape(t['Kaynak'])}{lig_part}\n"
+            f"📊 MS: {html.escape(t['MS'])} | 2,5 A/Ü: {html.escape(t['2,5 A/Ü'])}\n"
+            f"KG: {html.escape(t['KG V/Y'])} | İY: {html.escape(t['İY 1/X/2'])}\n"
+            f"• <b>MS {html.escape(tol_lbl)}:</b> {html.escape(t[ms_col])}\n"
+            f"• <b>MS+AÜ {html.escape(tol_lbl)}:</b> {html.escape(t[au_col])}\n"
+            f"• <b>Kıyas:</b> {html.escape(t['Kıyas %'])} | Top: <b>{t['MS+AÜ Top']:.1f}</b>\n"
+            f"• <b>2/1:</b> {html.escape(t['2/1 (Tuttu | Oran)'])}\n"
+            f"• <b>1/2:</b> {html.escape(t['1/2 (Tuttu | Oran)'])}"
+        )
+    return "\n".join(blocks)
+
+
+def prune_sent(sent_map, now_tr):
+    cutoff = now_tr - timedelta(days=SENT_SAKLAMA_GUN)
+    cleaned = {}
+    for k, v in sent_map.items():
+        if not isinstance(v, dict):
+            continue
+        ts_s = str(v.get("ts", ""))
+        keep = True
+        if ts_s:
+            try:
+                ts_dt = datetime.strptime(ts_s, "%Y-%m-%d %H:%M").replace(tzinfo=TR_TZ)
+                keep = ts_dt >= cutoff
+            except Exception:
+                keep = True
+        if keep:
+            cleaned[k] = v
+    return cleaned
+
+
+# ── ÇALIŞTIR ──────────────────────────────────────────────────────────────────
 def main():
     now_tr = datetime.now(TR_TZ)
-    today_str = now_tr.strftime("%Y-%m-%d")
-    print(f"⏳ Tarama başladı: {now_tr.strftime('%d.%m.%Y %H:%M')} TR")
+    now_str = now_tr.strftime("%Y-%m-%d %H:%M")
+    tol = float(TOLERANS_YUZDE) / 100.0
+    tol_pct = int(round(float(TOLERANS_YUZDE)))
+    tol_lbl = f"%{tol_pct}"
+    ms_col = f"MS {tol_lbl} (n|2/1/1/2|%)"
+    au_col = f"MS+AÜ {tol_lbl} (n|2/1/1/2|%)"
 
-    pi_str, prime_sieve = build_pi_and_primes(PI_DIGITS_COUNT)
-    raw_matches, updated_at = fetch_fresh_matches(GITHUB_JSON_URL)
-    nes_by_code, nes_events, nes_err = fetch_nesine_htft_bulletin()
-    print(f"🔗 Nesine aktif İY/MS maç sayısı: {len(nes_events)}" + (f" (hata: {nes_err})" if nes_err else ""))
+    state = load_state()
+    state["sent"] = prune_sent(state.get("sent", {}), now_tr)
 
-    if not nes_events:
-        if FORCE_SEND:
-            send_telegram_html(
-                f"⚠️ <b>GKOK v4 Uyarı</b> ({now_tr.strftime('%d.%m %H:%M')})\n"
-                f"Nesine İY/MS bülteni alınamadı: <code>{html.escape(nes_err)}</code>\n"
-                f"(GitHub Actions IP kısıtı olabilir.)"
-            )
-        return
+    meta, kapanis_pool = load_archive()
 
-    rows = []
-    for m in raw_matches:
-        oo, co = (m.get("openingOdds") or {}), (m.get("currentOdds") or (m.get("openingOdds") or {}))
-        ms1, msX, ms2 = parse_odd(oo.get("ms1")), parse_odd(oo.get("msX")), parse_odd(oo.get("ms2"))
-        u25, a25 = parse_odd(oo.get("au25Ust")), parse_odd(oo.get("au25Alt"))
-        kgv, kgy = parse_odd(oo.get("kgVar")), parse_odd(oo.get("kgYok"))
-        if not all([ms1, msX, ms2, u25, a25, kgv, kgy]):
-            continue
-        sc = m.get("score") if isinstance(m.get("score"), dict) else {}
-        ht = m.get("halfTimeScore") if isinstance(m.get("halfTimeScore"), dict) else {}
-        ft_h, ft_a = parse_int_score(sc.get("home")), parse_int_score(sc.get("away"))
-        ht_h, ht_a = parse_int_score(ht.get("home")), parse_int_score(ht.get("away"))
-        fin = (None not in (ft_h, ft_a, ht_h, ht_a) and ft_h >= ht_h and ft_a >= ht_a)
-        ht_ft_idx = -1
-        if fin:
-            ht_r = "1" if ht_h > ht_a else ("X" if ht_h == ht_a else "2")
-            ft_r = "1" if ft_h > ft_a else ("X" if ft_h == ft_a else "2")
-            ht_ft_idx = ORDER_9.index(f"{ht_r}/{ft_r}")
-        ms_sum = (1.0 / ms1) + (1.0 / msX) + (1.0 / ms2)
-        rows.append({
-            "code": str(m.get("code", "")).strip(),
-            "date": date_key(m.get("date")),
-            "time": str(m.get("time", "")),
-            "league": str(m.get("league", "")),
-            "match": f"{m.get('home')} - {m.get('away')}",
-            "fin": fin, "ht_ft_idx": ht_ft_idx,
-            "ms1": ms1, "msX": msX, "ms2": ms2, "u25": u25, "a25": a25,
-            "iy15u": parse_odd(oo.get("iy15Ust")), "iy15a": parse_odd(oo.get("iy15Alt")),
-            "odd_12": parse_odd(co.get("iyMs12")) or parse_odd(oo.get("iyMs12")),
-            "odd_21": parse_odd(co.get("iyMs21")) or parse_odd(oo.get("iyMs21")),
-            "f_ms1": (1.0 / ms1) / ms_sum, "f_msX": (1.0 / msX) / ms_sum,
-            "f_u25": (1.0 / u25) / ((1.0 / u25) + (1.0 / a25)),
-            "f_kgv": (1.0 / kgv) / ((1.0 / kgv) + (1.0 / kgy)),
-            "vig25": ((1.0 / u25) + (1.0 / a25) - 1.0) * 100.0,
-        })
+    print(f"Nesine bülteni çekiliyor ({TARIH_FILTRE})...")
+    by_code, nesine_events = fetch_nesine_bulletin(filter_date=TARIH_FILTRE)
+    by_code, events, used_fallback = merge_with_state_cache(nesine_events, state, filter_date=TARIH_FILTRE)
 
-    df_all = pd.DataFrame(rows)
-    hist = df_all[df_all["fin"]].sort_values(["date", "time", "code"]).reset_index(drop=True)
-    fcols = ["f_ms1", "f_msX", "f_u25", "f_kgv", "vig25"]
-
-    target_days = [(now_tr + timedelta(days=d)).strftime("%Y-%m-%d") for d in range(NUM_DAYS)]
-    day_lbl = {d: ("BUGÜN" if i == 0 else ("YARIN" if i == 1 else d[5:])) for i, d in enumerate(target_days)}
-    curr = df_all[(~df_all["fin"]) & (df_all["date"].isin(target_days))].copy().reset_index(drop=True)
-    print(f"GitHub: {updated_at} | Havuz: {len(hist):,} | Aday bülten: {len(curr)}")
-    if curr.empty:
-        return
-
-    scaler = StandardScaler()
-    nn_disp = NearestNeighbors(n_neighbors=min(120, len(hist)), metric="euclidean").fit(scaler.fit_transform(hist[fcols].values))
-    _, idxs = nn_disp.kneighbors(scaler.transform(curr[fcols].values))
-    y_h = hist["ht_ft_idx"].values
-    p_pois_c = batch_poisson_9_htft(curr["ms1"], curr["msX"], curr["ms2"], curr["u25"], curr["a25"], curr["iy15u"], curr["iy15a"])
-
-    candidates = []
-    for i, (_, r) in enumerate(curr.iterrows()):
-        if EXCLUDE_YOUTH and YOUTH_RE.search(r["league"]):
-            continue
-        ev_nes = match_nesine_event(r["code"], r["match"], r["date"], nes_by_code, nes_events)
-        if ev_nes is None:
-            continue  # Sadece Nesine'de İY/MS açık maçlar
-
-        # Başlamış maçları atla
-        if ev_nes["ko"] is not None and ev_nes["ko"] <= now_tr:
-            continue
-        if ev_nes["ko"] is None and r["time"]:
-            try:
-                ko_fb = datetime.strptime(f"{r['date']} {r['time'][:5]}", "%Y-%m-%d %H:%M").replace(tzinfo=TR_TZ)
-                if ko_fb <= now_tr:
-                    continue
-            except ValueError:
-                pass
-
-        c12, c21 = int((y_h[idxs[i]] == 2).sum()), int((y_h[idxs[i]] == 6).sum())
-        p12, p21 = float(p_pois_c[i, 2]), float(p_pois_c[i, 6])
-        p_dir = "1/2" if p12 >= p21 else "2/1"
-        y_pct = max(p12, p21)
-        y_nn, opp_nn = (c12, c21) if p_dir == "1/2" else (c21, c12)
-
-        o12, o21 = ev_nes["odds9"][2], ev_nes["odds9"][6]
-        y_odd = o12 if p_dir == "1/2" else o21
-        surge_val, surge_dir, k_pi, asal_lbl, masa_lbl, m_rk = analyze_masa_kilit(ev_nes["odds9"], pi_str, prime_sieve)
-
-        if not (y_pct >= POIS_MIN_SINGLE or m_rk <= 2):
-            continue
-
-        has_p_sig   = (y_pct >= POIS_MIN_SINGLE)
-        has_odd_ok  = (y_odd is not None and y_odd >= MIN_PLAY_ODD)
-        has_iddaa   = (y_odd is not None and MIN_NESINE_NEAR <= y_odd < MIN_PLAY_ODD)
-        has_nn_lean = (y_nn >= 7 and y_nn >= opp_nn * 2)
-        is_surge_ok = (surge_val is not None and surge_val <= SURGE_WIDE_MAX)
-        is_prime_k  = (asal_lbl == "🔑")
-        is_neutral  = (abs(p12 - p21) < 0.40)
-        same_dir    = (surge_dir != "-") and (p_dir == surge_dir)
-
-        if m_rk <= 2:
-            if is_neutral:
-                uyum = f"≈ NÖTR (S:{surge_dir})"
-            elif same_dir:
-                uyum = f"🎯 TAM UYUM ({surge_dir})" if (has_p_sig and has_odd_ok) else f"✅ YÖN UYUM ({surge_dir})"
-            else:
-                uyum = f"↔️ TERS (P:{p_dir}/S:{surge_dir})"
-        elif m_rk <= 4:
-            uyum = f"≈ NÖTR (S:{surge_dir})" if is_neutral else (f"○ Aynı ({surge_dir})" if same_dir else f"↔️ TERS (P:{p_dir}/S:{surge_dir})")
-        else:
-            uyum = "≈ NÖTR" if is_neutral else (f"· Aynı ({surge_dir})" if same_dir else f"· Ters (P:{p_dir}/S:{surge_dir})")
-
-        if m_rk <= 2 and has_p_sig and has_odd_ok and same_dir and not is_neutral:
-            hamle, sort_rk = f"★ OYNA {p_dir} (Tam)", 0
-        elif has_p_sig and has_odd_ok and has_nn_lean and m_rk <= 3 and same_dir:
-            hamle, sort_rk = f"★ OYNA {p_dir} (P+NN+Masa)", 1
-        elif has_p_sig and has_iddaa and has_nn_lean and same_dir and not is_neutral:
-            hamle, sort_rk = (f"★ İDDAA {p_dir} (P+NN+Geo)", 2) if (is_surge_ok or is_prime_k) else (f"★ İDDAA {p_dir} (P+NN)", 3)
-        elif has_p_sig and has_odd_ok:
-            hamle, sort_rk = (f"OYNA {p_dir} (P+NN)" if has_nn_lean else f"OYNA {p_dir} (P)"), 4
-        elif m_rk <= 1:
-            if same_dir and not is_neutral and has_nn_lean:
-                hamle, sort_rk = f"◆ {surge_dir} (Asal+NN)", 5
-            elif same_dir and not is_neutral:
-                hamle, sort_rk = f"◆ {surge_dir} (Asal Masa)", 5
-            elif is_neutral:
-                hamle, sort_rk = f"İzle {surge_dir} (Nötr)", 6
-            else:
-                continue
-        elif has_p_sig and has_iddaa and (is_surge_ok or is_prime_k):
-            hamle, sort_rk = (f"İzle {p_dir} (İddaa+Geo)" if is_surge_ok else f"İzle {p_dir} (İddaa+Asal)"), 6
-        elif m_rk == 2 and same_dir and not is_neutral and y_nn >= 5:
-            hamle, sort_rk = f"İzle {surge_dir} (Masa1+NN)", 7
-        else:
-            continue
-
-        # Bildirim filtreleri
-        if sort_rk == 6 and not INCLUDE_WATCH_LIST:
-            continue
-        if sort_rk == 7 and not INCLUDE_MASA1_NN:
-            continue
-
-        candidates.append({
-            "key": f"{r['date']}|{r['code'] or r['match']}|{p_dir}",
-            "sig": hamle,
-            "day": day_lbl.get(r["date"], r["date"]),
-            "time": r["time"],
-            "league": r["league"],
-            "match": r["match"],
-            "p_dir": p_dir,
-            "y_pct": y_pct,
-            "nn": f"{c12}|{c21}",
-            "y_odd": y_odd,
-            "surge": surge_val,
-            "k_pi": k_pi,
-            "asal": asal_lbl,
-            "masa": masa_lbl,
-            "uyum": uyum,
-            "hamle": hamle,
-            "sort_rk": sort_rk,
-            "m_rk": m_rk,
-        })
-
-    candidates.sort(key=lambda x: (x["sort_rk"], x["m_rk"], -x["y_pct"]))
-    state = load_state(STATE_FILE, today_str)
-    sent = state["sent"]
-
-    if FORCE_SEND:
-        to_send = candidates
-        header = f"🎯 <b>GKOK v4 Anlık Rapor</b> ({target_days[0][5:]} → {target_days[-1][5:]})"
+    if nesine_events:
+        kaynak_adi = "Nesine + state önbellek" + (" + GitHub" if GITHUB_EKSIK_EKLE else "")
+    elif used_fallback:
+        kaynak_adi = "GitHub yedek (strouch/Oran-analiz) + state önbellek"
     else:
-        to_send = [c for c in candidates if sent.get(c["key"]) != c["sig"]]
-        header = f"🚨 <b>GKOK v4 Yeni / Güncellenen Adaylar</b> ({now_tr.strftime('%d.%m %H:%M')})"
+        kaynak_adi = "state önbellek"
 
-    if not to_send:
-        print("ℹ️ Yeni / değişen aday yok, Telegram mesajı atılmadı.")
-        save_state(STATE_FILE, state)
-        return
+    if GITHUB_LIG_ESLE and not GITHUB_EKSIK_EKLE and events:
+        enrich_leagues_from_github(by_code, events)
 
-    tier_star = [c for c in to_send if c["sort_rk"] <= 4]
-    tier_asal = [c for c in to_send if c["sort_rk"] == 5]
-    tier_izle = [c for c in to_send if c["sort_rk"] >= 6]
+    print(f"Kaynak: {kaynak_adi} | Taranan maç: {len(events)}")
 
-    parts = [
-        f"{header}\n<i>Havuz: {len(hist):,} | Nesine İY/MS: {len(nes_events)} | {now_tr.strftime('%H:%M')} TR</i>"
-    ]
-    if tier_star:
-        parts.append("\n<b>🔥 ÖNCELİKLİ (★ OYNA / ★ İDDAA / OYNA)</b>\n" + "\n\n".join(format_row(c) for c in tier_star))
-    if tier_asal:
-        parts.append("\n<b>🔑 ASAL KİLİT (MASA 0A / 0B)</b>\n" + "\n\n".join(format_row(c) for c in tier_asal))
-    if tier_izle:
-        parts.append("\n<b>👀 İZLEME (İddaa Sınır / Masa1+NN)</b>\n" + "\n\n".join(format_row(c) for c in tier_izle))
+    tarama = []
+    for ev in events:
+        od_raw = ev["odds"]
+        active_odds = {"ms1": od_raw["ms1"], "msx": od_raw["msx"], "ms2": od_raw["ms2"]}
+        if KULLAN_25_ALT and od_raw.get("a25"):
+            active_odds["a25"] = od_raw["a25"]
+        if KULLAN_25_UST and od_raw.get("u25"):
+            active_odds["u25"] = od_raw["u25"]
+        if KULLAN_KG:
+            if od_raw.get("kgv"):
+                active_odds["kgv"] = od_raw["kgv"]
+            if od_raw.get("kgy"):
+                active_odds["kgy"] = od_raw["kgy"]
+        if KULLAN_IY:
+            if od_raw.get("iy1"):
+                active_odds["iy1"] = od_raw["iy1"]
+            if od_raw.get("iyx"):
+                active_odds["iyx"] = od_raw["iyx"]
+            if od_raw.get("iy2"):
+                active_odds["iy2"] = od_raw["iy2"]
 
-    msg = "\n".join(parts)
-    send_telegram_html(msg)
-    print(f"✅ Telegram'a {len(to_send)} maç gönderildi.")
+        matched = filter_similar(kapanis_pool, active_odds, tol=tol, lig=LIG_FILTRE)
+        n, c21, c12, p21, p12 = calc_21_12(matched)
 
-    for c in candidates:
-        sent[c["key"]] = c["sig"]
-    save_state(STATE_FILE, state)
+        # Tek MS havuzu
+        ms_only_odds = {"ms1": od_raw["ms1"], "msx": od_raw["msx"], "ms2": od_raw["ms2"]}
+        m_ms = matched if active_odds == ms_only_odds else filter_similar(kapanis_pool, ms_only_odds, tol=tol, lig=LIG_FILTRE)
+        n_ms, c21_ms, c12_ms, p21_ms, p12_ms = calc_21_12(m_ms)
+        p_ms = (100.0 * (c21_ms + c12_ms) / n_ms) if n_ms else 0.0
+        s_ms_kiyas = f"{n_ms} | {c21_ms}/{c12_ms} | %{p_ms:.1f}"
+
+        # MS + 2,5 A/Ü havuzu
+        has_au = bool(od_raw.get("a25") and od_raw.get("u25"))
+        if has_au:
+            ms_au_odds = {
+                "ms1": od_raw["ms1"], "msx": od_raw["msx"], "ms2": od_raw["ms2"],
+                "a25": od_raw["a25"], "u25": od_raw["u25"],
+            }
+            m_au = matched if active_odds == ms_au_odds else filter_similar(kapanis_pool, ms_au_odds, tol=tol, lig=LIG_FILTRE)
+            n_au, c21_au, c12_au, _, _ = calc_21_12(m_au)
+            p_au = (100.0 * (c21_au + c12_au) / n_au) if n_au else 0.0
+            s_au_kiyas = f"{n_au} | {c21_au}/{c12_au} | %{p_au:.1f}"
+            s_fark = f"%{p_ms:.1f} vs %{p_au:.1f} ({p_au - p_ms:+.1f}p)"
+            ms_au_sum = p_ms + p_au
+        else:
+            p_au = 0.0
+            s_au_kiyas = "–"
+            s_fark = f"%{p_ms:.1f} vs –"
+            ms_au_sum = p_ms
+
+        o9 = ev.get("odds9")
+        if o9 and len(o9) == 9 and all(v and v > 0 for v in o9):
+            inv_s = sum(1.0 / v for v in o9)
+            or21, or12 = o9[IDX_21], o9[IDX_12]
+            imp21 = (1.0 / or21) / inv_s * 100.0
+            imp12 = (1.0 / or12) / inv_s * 100.0
+            fark21 = p21 - imp21
+            fark12 = p12 - imp12
+            max_fark = max(fark21, fark12)
+            s_21 = f"{c21} (%{p21:.1f}) | @{tr_f(or21)} (%{imp21:.1f}, {fark21:+.1f}p)"
+            s_12 = f"{c12} (%{p12:.1f}) | @{tr_f(or12)} (%{imp12:.1f}, {fark12:+.1f}p)"
+        else:
+            max_fark = -999.0
+            s_21 = f"{c21} (%{p21:.1f})"
+            s_12 = f"{c12} (%{p12:.1f})"
+
+        is_alert = (n_ms >= MIN_BENZER_MAC) and (p_ms >= MS_MIN_PCT)
+        alert_key = f"{ev['date']}|{ev['code']}" if ev.get("code") else f"{ev['date']}|{_norm_team(ev['title'])}"
+
+        tarama.append({
+            "Tarih/Saat": f"{ev['date'][5:]} {ev['time']}" if ev["date"] else ev["time"],
+            "Durum": ev.get("durum", ""),
+            "Kaynak": ev.get("kaynak", "Nesine"),
+            "Son Oran": ev.get("son_gorulme", ""),
+            "Kod": ev["code"],
+            "Maç": ev["title"],
+            "Lig": ev.get("lig", ""),
+            "MS": f"{tr_f(od_raw['ms1'])} / {tr_f(od_raw['msx'])} / {tr_f(od_raw['ms2'])}",
+            "2,5 A/Ü": f"{tr_f(od_raw.get('a25'))} / {tr_f(od_raw.get('u25'))}",
+            "KG V/Y": f"{tr_f(od_raw.get('kgv'))} / {tr_f(od_raw.get('kgy'))}",
+            "İY 1/X/2": f"{tr_f(od_raw.get('iy1'))} / {tr_f(od_raw.get('iyx'))} / {tr_f(od_raw.get('iy2'))}",
+            "n": n,
+            ms_col: s_ms_kiyas,
+            au_col: s_au_kiyas,
+            "Kıyas %": s_fark,
+            "MS+AÜ Top": round(ms_au_sum, 1),
+            "2/1 (Tuttu | Oran)": s_21,
+            "1/2 (Tuttu | Oran)": s_12,
+            "2/1+1/2 %": round(p21 + p12, 1),
+            "_ms_au_sum": ms_au_sum,
+            "_max_fark": max_fark,
+            "_n_ms": n_ms,
+            "_p_ms": p_ms,
+            "_p_au": p_au if has_au else None,
+            "_is_alert": is_alert,
+            "_alert_key": alert_key,
+            "_odds": active_odds,
+            "_odds9": o9,
+            "_matched": matched,
+        })
+
+    def _sort_key(z):
+        if SIRALA_BY == "MAX_FARK_PUAN":
+            return (z["_max_fark"], z["_ms_au_sum"], z["2/1+1/2 %"], z["n"])
+        if SIRALA_BY == "TOPLAM_YUZDE":
+            return (z["2/1+1/2 %"], z["_max_fark"], z["n"])
+        return (z["_ms_au_sum"], z["2/1+1/2 %"], z["n"])
+
+    gecerli = [t for t in tarama if t["n"] >= MIN_BENZER_MAC]
+    liste = gecerli if gecerli else tarama
+    liste.sort(key=_sort_key, reverse=True)
+
+    alert_all = sorted([t for t in tarama if t["_is_alert"]], key=_sort_key, reverse=True)
+    to_send = alert_all if FORCE_SEND else [t for t in alert_all if t["_alert_key"] not in state["sent"]]
+
+    if to_send:
+        msg = build_telegram_message(to_send, now_tr, kaynak_adi, tol_lbl, FORCE_SEND)
+        send_telegram_html(msg)
+        for t in to_send:
+            state["sent"][t["_alert_key"]] = {
+                "ts": now_str,
+                "title": t["Maç"],
+                "p_ms": round(t["_p_ms"], 1),
+                "p_au": round(t["_p_au"], 1) if t["_p_au"] is not None else None,
+            }
+        print(f"✅ Telegram'a {len(to_send)} maç gönderildi.")
+    else:
+        print(f"ℹ️ Gönderilecek yeni alarm yok (toplam aday: {len(alert_all)}, min MS {tol_lbl}: %{MS_MIN_PCT:.1f}).")
+
+    show_lig = bool(GITHUB_LIG_ESLE or any(x.get("Lig") for x in liste))
+    readme_md = build_readme_markdown(
+        now_tr=now_tr,
+        kaynak_adi=kaynak_adi,
+        meta=meta,
+        archive_len=len(kapanis_pool),
+        total_events=len(events),
+        liste=liste,
+        alert_all=alert_all,
+        tol_lbl=tol_lbl,
+        ms_col=ms_col,
+        au_col=au_col,
+        show_lig=show_lig,
+        sent_count_new=len(to_send),
+    )
+    with open(README_FILE, "w", encoding="utf-8") as f:
+        f.write(readme_md)
+    print(f"📝 {README_FILE} güncellendi ({len(liste)} satır).")
+
+    state["last_run"] = now_str
+    save_state(state)
+
 
 if __name__ == "__main__":
     main()
