@@ -95,6 +95,31 @@ def _calc_iyms(iy_str, ms_str):
     return iyms, g21, g12, g_any
 
 
+def _extract_scores_from_mds(mx):
+    if not isinstance(mx, dict):
+        return "", ""
+    mds = mx.get("mds")
+    if not isinstance(mds, dict):
+        return "", ""
+
+    durum = str(mds.get("d") or "").strip().lower()
+    kutu = str(mds.get("kutu") or "").strip().upper()
+    if durum != "post":
+        return "", ""
+    if kutu and kutu != "MS":
+        return "", ""
+
+    iy_p = _parse_score_pair(mds.get("iy"))
+    ms_p = _parse_score_pair(mds.get("s"))
+
+    if not (iy_p and ms_p) and isinstance(mx.get("olay"), dict):
+        olay = mx["olay"]
+        iy_p = iy_p or _parse_score_pair(olay.get("iy"))
+        ms_p = ms_p or _parse_score_pair(olay.get("s"))
+
+    return _fmt_score(iy_p), _fmt_score(ms_p)
+
+
 def _extract_scores_from_dict(mx):
     if not isinstance(mx, dict):
         return "", ""
@@ -127,7 +152,10 @@ def _extract_scores_from_dict(mx):
         for d in pools:
             for k in ("skor", "score", "sonuc", "result", "ft", "ms"):
                 raw = str(d.get(k) or "").strip()
-                m = re.search(r"(\d{1,2}\s*[-:]\s*\d{1,2})\s*\(\s*(\d{1,2}\s*[-:]\s*\d{1,2})\s*\)", raw)
+                m = re.search(
+                    r"(\d{1,2}\s*[-:]\s*\d{1,2})\s*\(\s*(?:(?:[İIıi][Yy]|HT)\s*)?(\d{1,2}\s*[-:]\s*\d{1,2})\s*\)",
+                    raw,
+                )
                 if m:
                     ms_p = ms_p or _parse_score_pair(m.group(1))
                     iy_p = iy_p or _parse_score_pair(m.group(2))
@@ -198,7 +226,10 @@ def load_veri_results_for_date(date_str):
     for mx in rows:
         if not isinstance(mx, dict):
             continue
-        iy_s, ms_s = _extract_scores_from_dict(mx)
+        if isinstance(mx.get("mds"), dict) and mx["mds"]:
+            iy_s, ms_s = _extract_scores_from_mds(mx)
+        else:
+            iy_s, ms_s = _extract_scores_from_dict(mx)
         if not (iy_s and ms_s):
             continue
         kod = str(mx.get("kod") or mx.get("code") or "").strip()
@@ -291,9 +322,10 @@ def find_match_result(rec, candidates_by_date):
         ])
 
     if kod:
-        for cand in candidates_by_date.get(d_str, []):
-            if cand["code"] and cand["code"] == kod:
-                return cand
+        for c_date in date_order:
+            for cand in candidates_by_date.get(c_date, []):
+                if cand["code"] and cand["code"] == kod:
+                    return cand
 
     best, best_score = None, 0.0
     for c_date in date_order:
