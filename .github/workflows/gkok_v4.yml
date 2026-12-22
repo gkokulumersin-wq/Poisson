@@ -1,22 +1,30 @@
-name: GKOK v4 Telegram Tarayici
+name: IY/MS 2-1 1-2 Telegram Tarayici
 
 on:
   schedule:
-    - cron: "0 7 * * *"    # 10:00 TR
-    - cron: "0 11 * * *"   # 14:00 TR
-    - cron: "0 15 * * *"   # 18:00 TR
-    - cron: "30 17 * * *"  # 20:30 TR
-    - cron: "0 19 * * *"   # 22:00 TR
+    - cron: "*/10 * * * *"
   workflow_dispatch:
     inputs:
       force_send:
         description: "Tüm güncel adayları zorla gönder"
         type: boolean
         default: true
-      num_days:
-        description: "Taranacak gün sayısı"
+      tarih_filtre:
+        description: "BUGUN, YARIN, TUMU veya YYYY-MM-DD"
+        type: string
+        default: "BUGUN"
+      tolerans_yuzde:
+        description: "Tolerans yüzdesi (2, 4, 8, 15)"
         type: string
         default: "4"
+      ms_min_pct:
+        description: "Telegram alarm eşiği (MS % >=)"
+        type: string
+        default: "8"
+
+concurrency:
+  group: iyms-scanner
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -37,22 +45,24 @@ jobs:
       - name: Paketleri kur
         run: pip install -r requirements.txt
 
-      - name: GKOK v4 çalıştır
+      - name: IY/MS Tarayici calistir
         env:
+          PYTHONUNBUFFERED: "1"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FORCE_SEND: ${{ github.event_name == 'workflow_dispatch' && inputs.force_send || 'false' }}
-          NUM_DAYS: ${{ github.event_name == 'workflow_dispatch' && inputs.num_days || '4' }}
-          INCLUDE_WATCH_LIST: "true"
-          INCLUDE_MASA1_NN: "false"
+          TARIH_FILTRE: ${{ github.event_name == 'workflow_dispatch' && inputs.tarih_filtre || 'BUGUN' }}
+          TOLERANS_YUZDE: ${{ github.event_name == 'workflow_dispatch' && inputs.tolerans_yuzde || '4' }}
+          MS_MIN_PCT: ${{ github.event_name == 'workflow_dispatch' && inputs.ms_min_pct || '8' }}
+          MIN_BENZER_MAC: "30"
+          STATE_FILE: "state.json"
+          README_FILE: "README.md"
         run: python scanner.py
 
-      - name: state.json kaydet
+      - name: state.json ve README.md kaydet
         run: |
-          if [ -f state.json ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add state.json
-            git diff --cached --quiet || git commit -m "Update GKOK v4 state [skip ci]"
-            git push
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json README.md
+          git diff --cached --quiet || git commit -m "Update IY/MS scan & README [skip ci]"
+          git push
