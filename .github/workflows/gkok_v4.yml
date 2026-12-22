@@ -23,7 +23,7 @@ on:
         default: "8"
 
 concurrency:
-  group: iyms-scanner
+  group: poisson-repo-sync
   cancel-in-progress: false
 
 permissions:
@@ -58,13 +58,18 @@ jobs:
           STATE_FILE: "state.json"
           README_FILE: "README.md"
           PAGES_FILE: "docs/index.html"
+          SCAN_LOG_FILE: "data/tarama_kayit.json"
         run: python scanner.py
 
-      - name: state.json, README.md ve Pages kaydet
+      - name: state.json, README.md, Pages ve tarama kaydi kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state.json README.md
-          if [ -f docs/index.html ]; then git add docs/index.html; fi
-          git diff --cached --quiet || git commit -m "Update IY/MS scan, README & Pages"
-          git push
+          for f in state.json README.md docs/index.html data/tarama_kayit.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Update IY/MS scan, README & Pages"
+            git pull --rebase origin main
+            git push
+          fi
