@@ -1241,7 +1241,103 @@ render();
 </html>"""
 
     return template.replace("__META_JSON__", safe_meta).replace("__ROWS_JSON__", safe_rows)
+SCAN_LOG_FILE = os.getenv("SCAN_LOG_FILE", "data/tarama_kayit.json").strip()
 
+
+def save_scan_log(liste, now_tr, tol_pct, ms_col, au_col):
+    os.makedirs(os.path.dirname(SCAN_LOG_FILE) or ".", exist_ok=True)
+    existing = {}
+    if os.path.exists(SCAN_LOG_FILE):
+        try:
+            with open(SCAN_LOG_FILE, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+            if isinstance(raw, dict):
+                existing = raw
+        except Exception:
+            existing = {}
+
+    now_str = now_tr.strftime("%Y-%m-%d %H:%M")
+    for t in liste:
+        d_str = str(t.get("_date", "")).strip()
+        kod_s = str(t.get("Kod", "")).strip()
+        key = f"{d_str}|{kod_s}" if kod_s else f"{d_str}|{_norm_team(t.get('Maç', ''))}"
+        prev = existing.get(key, {})
+
+        ko_iso = str(t.get("_ko_iso", "")).strip()
+        started = False
+        if ko_iso:
+            try:
+                ko_dt = datetime.fromisoformat(ko_iso)
+                ko_dt = ko_dt.astimezone(TR_TZ) if ko_dt.tzinfo else ko_dt.replace(tzinfo=TR_TZ)
+                started = now_tr >= ko_dt
+            except Exception:
+                started = False
+
+        acilis_ms = prev.get("Acilis_MS") or t["MS"]
+        if not started or not prev.get("Kapanis_MS"):
+            kapanis_ms = t["MS"]
+            kapanis_au = t["2,5 A/Ü"]
+            kapanis_saat = now_str
+            ms_kiyas = t[ms_col]
+            au_kiyas = t[au_col]
+            ms_n = int(t.get("_n_ms", t["n"]))
+            ms_pct = round(float(t.get("_p_ms", 0.0)), 1)
+            au_n = _leading_int(t[au_col])
+            au_pct = round(float(t["_p_au"]), 1) if t.get("_p_au") is not None else ""
+            kiyas_pct = t["Kıyas %"]
+            ms_au_top = round(float(t["MS+AÜ Top"]), 1)
+            r21 = t["2/1 (Tuttu | Oran)"]
+            r12 = t["1/2 (Tuttu | Oran)"]
+            sum_pct = round(float(t["2/1+1/2 %"]), 1)
+            alarm = int(bool(t["_is_alert"]))
+        else:
+            kapanis_ms = prev["Kapanis_MS"]
+            kapanis_au = prev.get("Kapanis_AÜ", t["2,5 A/Ü"])
+            kapanis_saat = prev.get("Kapanis_Saat", now_str)
+            ms_kiyas = prev.get("MS_Kiyas", t[ms_col])
+            au_kiyas = prev.get("MS_AU_Kiyas", t[au_col])
+            ms_n = prev.get("MS_n", int(t.get("_n_ms", t["n"])))
+            ms_pct = prev.get("MS_Pct", round(float(t.get("_p_ms", 0.0)), 1))
+            au_n = prev.get("MS_AU_n", _leading_int(t[au_col]))
+            au_pct = prev.get("MS_AU_Pct", round(float(t["_p_au"]), 1) if t.get("_p_au") is not None else "")
+            kiyas_pct = prev.get("Kiyas_Pct", t["Kıyas %"])
+            ms_au_top = prev.get("MS_AU_Toplam", round(float(t["MS+AÜ Top"]), 1))
+            r21 = prev.get("2/1", t["2/1 (Tuttu | Oran)"])
+            r12 = prev.get("1/2", t["1/2 (Tuttu | Oran)"])
+            sum_pct = prev.get("2/1+1/2 %", round(float(t["2/1+1/2 %"]), 1))
+            alarm = prev.get("Alarm", int(bool(t["_is_alert"])))
+
+        existing[key] = {
+            "Tarih": d_str,
+            "Saat": str(t.get("_time", "")).strip(),
+            "Kod": kod_s,
+            "Maç": t["Maç"],
+            "Lig": t.get("Lig", "") or prev.get("Lig", ""),
+            "Tolerans": f"%{tol_pct}",
+            "Alarm": alarm,
+            "Acilis_MS": acilis_ms,
+            "Kapanis_MS": kapanis_ms,
+            "Kapanis_AÜ": kapanis_au,
+            "Kapanis_Saat": kapanis_saat,
+            "Son_Tarama": now_str,
+            "MS_Kiyas": ms_kiyas,
+            "MS_AU_Kiyas": au_kiyas,
+            "MS_n": ms_n,
+            "MS_Pct": ms_pct,
+            "MS_AU_n": au_n,
+            "MS_AU_Pct": au_pct,
+            "Kiyas_Pct": kiyas_pct,
+            "MS_AU_Toplam": ms_au_top,
+            "2/1": r21,
+            "1/2": r12,
+            "2/1+1/2 %": sum_pct,
+        }
+
+    tmp = SCAN_LOG_FILE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(existing, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, SCAN_LOG_FILE)
+    print(f"📦 {SCAN_LOG_FILE} güncellendi ({len(existing)} kayıt).")
 
 # ── ÇALIŞTIR ──────────────────────────────────────────────────────────────────
 def main():
@@ -1373,6 +1469,9 @@ def main():
             "_odds": active_odds,
             "_odds9": o9,
             "_matched": matched,
+            "_date": ev.get("date", ""),
+            "_time": ev.get("time", ""),
+            "_ko_iso": ev["ko_dt"].isoformat() if ev.get("ko_dt") else "",
         })
 
     def _sort_key(z):
@@ -1442,7 +1541,9 @@ def main():
     print(f"🌐 {PAGES_FILE} güncellendi ({len(liste)} satır).")
 
     state["last_run"] = now_str
+    save_scan_log(liste, now_tr, tol_pct, ms_col, au_col)
     save_state(state)
+  
 
 
 if __name__ == "__main__":
