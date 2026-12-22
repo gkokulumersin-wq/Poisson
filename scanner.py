@@ -969,6 +969,279 @@ def prune_sent(sent_map, now_tr):
             cleaned[k] = v
     return cleaned
 
+PAGES_FILE = os.getenv("PAGES_FILE", "docs/index.html").strip()
+
+
+def _leading_int(text):
+    m = re.match(r"^\s*(\d+)", str(text or ""))
+    return int(m.group(1)) if m else 0
+
+
+def build_pages_html(
+    now_tr, kaynak_adi, meta, archive_len, total_events, liste, alert_all,
+    tol_lbl, ms_col, au_col, sent_count_new,
+):
+    rows_data = []
+    for idx, t in enumerate(liste, 1):
+        rows_data.append({
+            "rank": idx,
+            "dt": t["Tarih/Saat"],
+            "status": t["Durum"],
+            "source": t["Kaynak"],
+            "lastSeen": t["Son Oran"],
+            "code": str(t["Kod"]),
+            "match": t["Maç"],
+            "lig": t.get("Lig", ""),
+            "ms": t["MS"],
+            "au": t["2,5 A/Ü"],
+            "kg": t["KG V/Y"],
+            "iy": t["İY 1/X/2"],
+            "n": int(t["n"]),
+            "nMs": int(t.get("_n_ms", t["n"])),
+            "pMs": round(float(t.get("_p_ms", 0.0)), 1),
+            "pAu": round(float(t["_p_au"]), 1) if t.get("_p_au") is not None else None,
+            "nAu": _leading_int(t[au_col]),
+            "msTxt": t[ms_col],
+            "auTxt": t[au_col],
+            "diffTxt": t["Kıyas %"],
+            "top": round(float(t["MS+AÜ Top"]), 1),
+            "r21": t["2/1 (Tuttu | Oran)"],
+            "r12": t["1/2 (Tuttu | Oran)"],
+            "sumPct": round(float(t["2/1+1/2 %"]), 1),
+            "isAlert": bool(t["_is_alert"]),
+        })
+
+    meta_data = {
+        "updated": now_tr.strftime("%d.%m.%Y %H:%M TR"),
+        "source": kaynak_adi,
+        "archive": f"{archive_len:,} ({meta.get('ilk', '?')} – {meta.get('son', '?')})",
+        "dateFilter": TARIH_FILTRE,
+        "tolLbl": tol_lbl,
+        "minMatch": MIN_BENZER_MAC,
+        "msMin": round(MS_MIN_PCT, 1),
+        "totalEvents": total_events,
+        "shown": len(liste),
+        "alerts": len(alert_all),
+        "sentNew": sent_count_new,
+        "msCol": ms_col,
+        "auCol": au_col,
+    }
+
+    safe_meta = (
+        json.dumps(meta_data, ensure_ascii=False)
+        .replace("</", "<\\/")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+    safe_rows = (
+        json.dumps(rows_data, ensure_ascii=False)
+        .replace("</", "<\\/")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+    template = """<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İY/MS 2/1 &amp; 1/2 — Canlı Oran Analiz</title>
+<style>
+:root{--bg:#f4f3ef;--card:#fff;--ink:#1d1d1b;--muted:#66645e;--line:#e2dfd7;--acc:#1f6f5c;--accbg:#e4f2ed;--warn:#b45309;--warnbg:#fdf2df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;line-height:1.4}
+.wrap{max-width:1520px;margin:0 auto;padding:14px}
+.hdr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.hdr h1{margin:0 0 8px;font-size:19px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted)}
+.pill{background:var(--bg);border:1px solid var(--line);padding:3px 8px;border-radius:999px}
+.pill b{color:var(--ink)}
+.pill.al{background:var(--warnbg);border-color:#f0c987;color:var(--warn)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;position:sticky;top:0;z-index:10;background:var(--bg);padding:6px 0}
+.ctrl input{flex:1 1 220px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+.ctrl select{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.count{font-size:12px;color:var(--muted);margin-bottom:8px}
+.tbl-box{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:78vh}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--acc);color:#fff;text-align:left;padding:9px 8px;white-space:nowrap;font-weight:600}
+td{padding:8px;border-top:1px solid var(--line);vertical-align:top;white-space:nowrap}
+tr.al{background:var(--warnbg)}
+tr:hover td{filter:brightness(.98)}
+.mcell{font-weight:700;white-space:normal;min-width:190px}
+.badge{display:inline-block;background:var(--warn);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-right:5px;vertical-align:middle}
+.cards{display:none;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.card.al{border-color:#e5a94c;background:#fffaf0}
+.c-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:4px}
+.c-title{font-size:15px;font-weight:700}
+.c-rank{background:var(--accbg);color:var(--acc);font-weight:700;font-size:12px;padding:2px 7px;border-radius:7px;white-space:nowrap}
+.c-meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+.kpis{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:8px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:10.5px;color:var(--muted)}
+.kpi b{font-size:12.5px}
+.kpi.top{background:var(--accbg);border-color:#bddfd3;text-align:center;min-width:62px}
+.kpi.top b{color:var(--acc);font-size:14px}
+.c-odds{font-size:12px;display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.c-sub{font-size:12px;color:var(--ink);border-top:1px dashed var(--line);padding-top:6px;display:grid;gap:2px;font-variant-numeric:tabular-nums}
+.empty{padding:28px;text-align:center;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px}
+@media(max-width:959px){.tbl-box{display:none}.cards{display:flex}.wrap{padding:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <h1>⚽ İY/MS 2/1 &amp; 1/2 — Canlı Oran Analiz</h1>
+    <div class="pills" id="metaPills"></div>
+  </div>
+  <div class="ctrl">
+    <input id="q" type="search" placeholder="Takım, lig veya kod ara...">
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">Tümü</button>
+      <button class="chip" data-f="alert" id="btnAlert">Alarmlar</button>
+      <button class="chip" data-f="au20">MS+AÜ n≥20</button>
+      <button class="chip" data-f="upcoming">Başlamamış</button>
+    </div>
+    <select id="sortSel">
+      <option value="top">Sırala: MS+AÜ Top</option>
+      <option value="pMs">Sırala: MS %</option>
+      <option value="pAu">Sırala: MS+AÜ %</option>
+      <option value="sumPct">Sırala: 2/1+1/2 %</option>
+      <option value="n">Sırala: Benzer Maç (n)</option>
+      <option value="dt">Sırala: Maç Saati</option>
+    </select>
+  </div>
+  <div class="count" id="cnt"></div>
+  <div class="tbl-box"><table id="tbl"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+  <div class="cards" id="cards"></div>
+</div>
+<script>
+const META = __META_JSON__;
+const ROWS = __ROWS_JSON__;
+let mode = "all";
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+document.getElementById("btnAlert").textContent = "Alarmlar (MS ≥ %" + META.msMin + ")";
+document.getElementById("metaPills").innerHTML = [
+  ["Güncelleme", META.updated],
+  ["Kaynak", META.source],
+  ["Arşiv", META.archive],
+  ["Tarih / Tol", META.dateFilter + " · ±" + META.tolLbl],
+  ["Min maç", META.minMatch],
+  ["Taranan", META.totalEvents],
+  ["Gösterilen", META.shown],
+  ["Yeni TG", META.sentNew],
+].map(function(p){ return '<span class="pill">' + esc(p[0]) + ': <b>' + esc(p[1]) + '</b></span>'; }).join("") +
+'<span class="pill al">Alarm: <b>' + esc(META.alerts) + '</b></span>';
+
+document.getElementById("thead").innerHTML = "<tr>" + [
+  "#","Tarih/Saat","Durum","Kod","Maç","Lig","MS","2,5 A/Ü","KG V/Y","İY 1/X/2","n",
+  META.msCol, META.auCol, "Kıyas %","Top","2/1 (Tuttu | Oran)","1/2 (Tuttu | Oran)","2/1+1/2 %","Kaynak / Son"
+].map(function(h){ return "<th>" + esc(h) + "</th>"; }).join("") + "</tr>";
+
+function render(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const s = document.getElementById("sortSel").value;
+  let data = ROWS.filter(function(r){
+    if (mode === "alert" && !r.isAlert) return false;
+    if (mode === "au20" && r.nAu < 20) return false;
+    if (mode === "upcoming" && r.status.indexOf("⏳") === -1) return false;
+    if (q) {
+      const hay = (r.match + " " + r.lig + " " + r.code).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+  data.sort(function(a, b){
+    if (s === "dt") return a.dt.localeCompare(b.dt);
+    if (s === "pAu") return ((b.pAu == null ? -1 : b.pAu) - (a.pAu == null ? -1 : a.pAu)) || (b.top - a.top);
+    return (b[s] - a[s]) || (b.n - a.n);
+  });
+
+  document.getElementById("cnt").textContent = data.length + " / " + ROWS.length + " maç gösteriliyor";
+
+  if (!data.length) {
+    document.getElementById("tbody").innerHTML = '<tr><td colspan="19" style="text-align:center;padding:24px;color:#666">Bu filtreye uyan maç yok.</td></tr>';
+    document.getElementById("cards").innerHTML = '<div class="empty">Bu filtreye uyan maç yok.</div>';
+    return;
+  }
+
+  document.getElementById("tbody").innerHTML = data.map(function(r){
+    const badge = r.isAlert ? '<span class="badge">ALARM</span>' : "";
+    return '<tr class="' + (r.isAlert ? "al" : "") + '">' +
+      '<td>' + r.rank + '</td>' +
+      '<td>' + esc(r.dt) + '</td>' +
+      '<td>' + esc(r.status) + '</td>' +
+      '<td>' + esc(r.code) + '</td>' +
+      '<td class="mcell">' + badge + esc(r.match) + '</td>' +
+      '<td>' + esc(r.lig || "–") + '</td>' +
+      '<td>' + esc(r.ms) + '</td>' +
+      '<td>' + esc(r.au) + '</td>' +
+      '<td>' + esc(r.kg) + '</td>' +
+      '<td>' + esc(r.iy) + '</td>' +
+      '<td><b>' + r.n + '</b></td>' +
+      '<td><b>' + esc(r.msTxt) + '</b></td>' +
+      '<td><b>' + esc(r.auTxt) + '</b></td>' +
+      '<td>' + esc(r.diffTxt) + '</td>' +
+      '<td><b>' + r.top.toFixed(1) + '</b></td>' +
+      '<td>' + esc(r.r21) + '</td>' +
+      '<td>' + esc(r.r12) + '</td>' +
+      '<td>' + r.sumPct.toFixed(1) + '</td>' +
+      '<td>' + esc(r.source + " · " + r.lastSeen) + '</td>' +
+    '</tr>';
+  }).join("");
+
+  document.getElementById("cards").innerHTML = data.map(function(r){
+    const badge = r.isAlert ? '<span class="badge">ALARM</span>' : "";
+    const ligPart = r.lig ? " · " + esc(r.lig) : "";
+    return '<div class="card ' + (r.isAlert ? "al" : "") + '">' +
+      '<div class="c-top"><div class="c-title">' + badge + esc(r.match) + '</div><div class="c-rank">#' + r.rank + '</div></div>' +
+      '<div class="c-meta">🕒 ' + esc(r.dt) + ' · ' + esc(r.status) + ' · Kod ' + esc(r.code) + ligPart + '<br>' + esc(r.source) + ' · Son: ' + esc(r.lastSeen) + ' · n=' + r.n + '</div>' +
+      '<div class="kpis">' +
+        '<div class="kpi"><span>MS ' + esc(META.tolLbl) + ' (n|2/1/1/2|%)</span><b>' + esc(r.msTxt) + '</b></div>' +
+        '<div class="kpi"><span>MS+AÜ ' + esc(META.tolLbl) + ' (n|2/1/1/2|%)</span><b>' + esc(r.auTxt) + '</b></div>' +
+        '<div class="kpi top"><span>Top</span><b>' + r.top.toFixed(1) + '</b></div>' +
+      '</div>' +
+      '<div class="c-odds">' +
+        '<span><b>MS:</b> ' + esc(r.ms) + '</span>' +
+        '<span><b>2,5:</b> ' + esc(r.au) + '</span>' +
+        '<span><b>KG:</b> ' + esc(r.kg) + '</span>' +
+        '<span><b>İY:</b> ' + esc(r.iy) + '</span>' +
+      '</div>' +
+      '<div class="c-sub">' +
+        '<div><b>Kıyas:</b> ' + esc(r.diffTxt) + ' · <b>2/1+1/2:</b> %' + r.sumPct.toFixed(1) + '</div>' +
+        '<div><b>2/1:</b> ' + esc(r.r21) + '</div>' +
+        '<div><b>1/2:</b> ' + esc(r.r12) + '</div>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+}
+
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("sortSel").addEventListener("change", render);
+document.querySelectorAll("#chips .chip").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("#chips .chip").forEach(function(b){ b.classList.remove("on"); });
+    btn.classList.add("on");
+    mode = btn.dataset.f;
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>"""
+
+    return template.replace("__META_JSON__", safe_meta).replace("__ROWS_JSON__", safe_rows)
+
 
 # ── ÇALIŞTIR ──────────────────────────────────────────────────────────────────
 def main():
@@ -1148,6 +1421,25 @@ def main():
     with open(README_FILE, "w", encoding="utf-8") as f:
         f.write(readme_md)
     print(f"📝 {README_FILE} güncellendi ({len(liste)} satır).")
+    pages_html = build_pages_html(
+        now_tr=now_tr,
+        kaynak_adi=kaynak_adi,
+        meta=meta,
+        archive_len=len(kapanis_pool),
+        total_events=len(events),
+        liste=liste,
+        alert_all=alert_all,
+        tol_lbl=tol_lbl,
+        ms_col=ms_col,
+        au_col=au_col,
+        sent_count_new=len(to_send),
+    )
+    pages_dir = os.path.dirname(PAGES_FILE)
+    if pages_dir:
+        os.makedirs(pages_dir, exist_ok=True)
+    with open(PAGES_FILE, "w", encoding="utf-8") as f:
+        f.write(pages_html)
+    print(f"🌐 {PAGES_FILE} güncellendi ({len(liste)} satır).")
 
     state["last_run"] = now_str
     save_state(state)
