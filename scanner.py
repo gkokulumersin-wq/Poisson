@@ -1508,8 +1508,9 @@ def main():
             return (z["2/1+1/2 %"], z["_max_fark"], z["n"])
         return (z["_ms_au_sum"], z["2/1+1/2 %"], z["n"])
 
-    gecerli = [t for t in tarama if t["n"] >= MIN_BENZER_MAC]
-    liste = gecerli if gecerli else tarama
+    # Bütün bülten maçlarını göster.
+    # Minimum örneklem şartı yalnızca alarm üretiminde kullanılır.
+    liste = list(tarama)
     liste.sort(key=_sort_key, reverse=True)
 
     alert_all = sorted([t for t in tarama if t["_is_alert"]], key=_sort_key, reverse=True)
