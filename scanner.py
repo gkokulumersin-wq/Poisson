@@ -614,7 +614,7 @@ def merge_with_state_cache(nesine_events, state, filter_date="BUGUN"):
             except Exception:
                 continue
 
-        for ev in nesine_events:
+    for ev in nesine_events:
         key = str(ev.get("code") or f"{ev.get('date', '')}_{ev.get('title', '')}").strip()
         prev = cache.get(key)
 
