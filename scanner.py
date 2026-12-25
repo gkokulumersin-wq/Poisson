@@ -301,31 +301,43 @@ def fetch_nesine_bulletin(filter_date="BUGUN"):
                 if all(vals):
                     odds9 = vals
 
-        if ms1 and msx and ms2:
-            rec = {
-                "code": code,
-                "home": home,
-                "away": away,
-                "title": f"{home} - {away}",
-                "home_n": _norm_team(home),
-                "away_n": _norm_team(away),
-                "flags_h": _team_flags(home),
-                "flags_a": _team_flags(away),
-                "date": ko_dt.strftime("%Y-%m-%d") if ko_dt else "",
-                "time": ko_dt.strftime("%H:%M") if ko_dt else "",
-                "ko_dt": ko_dt,
-                "lig": "",
-                "odds": {
-                    "ms1": ms1, "msx": msx, "ms2": ms2,
-                    "a25": a25, "u25": u25,
-                    "kgv": kgv, "kgy": kgy,
-                    "iy1": iy1, "iyx": iyx, "iy2": iy2,
-                },
-                "odds9": odds9,
-            }
-            if code:
-                by_code[code] = rec
-            all_events.append(rec)
+        rec = {
+            "code": code,
+            "home": home,
+            "away": away,
+            "title": f"{home} - {away}",
+            "home_n": _norm_team(home),
+            "away_n": _norm_team(away),
+            "flags_h": _team_flags(home),
+            "flags_a": _team_flags(away),
+            "date": ko_dt.strftime("%Y-%m-%d") if ko_dt else "",
+            "time": ko_dt.strftime("%H:%M") if ko_dt else "",
+            "ko_dt": ko_dt,
+            "lig": "",
+            "odds": {
+                "ms1": ms1, "msx": msx, "ms2": ms2,
+                "a25": a25, "u25": u25,
+                "kgv": kgv, "kgy": kgy,
+                "iy1": iy1, "iyx": iyx, "iy2": iy2,
+            },
+            "odds9": odds9,
+            "ms_ready": bool(ms1 and msx and ms2),
+        }
+
+        if code:
+            by_code[code] = rec
+
+        all_events.append(rec)
+
+    ready = sum(1 for e in all_events if e["ms_ready"])
+
+    print(
+        f"📡 Nesine bülten: {len(all_events)} maç | "
+        f"MS oranı tam: {ready} | "
+        f"MS oranı eksik: {len(all_events) - ready}"
+    )
+
+    return by_code, all_events
 
     return by_code, all_events
 
