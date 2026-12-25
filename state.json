@@ -10227,7 +10227,7 @@
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "25.12 19:05",
+      "son_gorulme": "25.12 19:46",
       "ko_iso": "2026-12-25T20:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -12257,5 +12257,5 @@
       "p_au": 6.7
     }
   },
-  "last_run": "2026-12-25 19:05"
+  "last_run": "2026-12-25 19:46"
 }
