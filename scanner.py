@@ -359,47 +359,74 @@ def github_get_json(path):
 
 
 def load_archive():
-    print("Arşiv indiriliyor (GitHub arsiv/veri_1.js .. veri_15.js)...")
+    print("Arşiv indiriliyor (veri_2.js .. veri_9.js)...")
+
     t1 = github_get_text("arsiv/veri_1.js")
     m_meta = re.search(r"const\s+META\s*=\s*(\{.*?\});", t1, re.S)
     meta = json.loads(m_meta.group(1)) if m_meta else {}
 
     D = []
-    for i in range(2, 9):
+
+    # 7 değil, 8 parça: veri_2.js - veri_9.js
+    for i in range(2, 10):
         txt = github_get_text(f"arsiv/veri_{i}.js").strip()
         m = re.search(r"D\.push\((.*)\);\s*$", txt, re.S)
+
         if not m:
             raise ValueError(f"arsiv/veri_{i}.js formatı okunamadı.")
+
         D.extend(json.loads("[" + m.group(1) + "]"))
 
-    IM, SKR = {}, {}
-    try:
-        t14 = github_get_text("arsiv/veri_14.js")
-        m_im = re.search(r"const\s+IM\s*=\s*(\{.*?\});", t14, re.S)
-        if m_im:
-            IM = json.loads(m_im.group(1))
-    except Exception:
-        pass
+    # Sessizce eksik arşivle analiz yapılmasını engelle
+    expected = int(meta.get("n", 0))
+    if expected and len(D) != expected:
+        raise ValueError(
+            f"ARŞİV EKSİK! META={expected}, yüklenen={len(D)}"
+        )
+
+    # İY/MS oranları: veri_15.js
+    IM = {}
     try:
         t15 = github_get_text("arsiv/veri_15.js")
-        m_skr = re.search(r"const\s+SKR\s*=\s*(\[.*\]);", t15, re.S)
+        m_im = re.search(r"const\s+IM\s*=\s*(\{.*?\});", t15, re.S)
+
+        if m_im:
+            IM = json.loads(m_im.group(1))
+
+    except Exception as e:
+        print(f"⚠️ IM oranları yüklenemedi: {e}")
+
+    # Skor oranları: veri_16.js
+    SKR = {}
+    try:
+        t16 = github_get_text("arsiv/veri_16.js")
+        m_skr = re.search(r"const\s+SKR\s*=\s*(\[.*\]);", t16, re.S)
+
         if m_skr:
-            SKR = {row[0]: row[1:] for row in json.loads(m_skr.group(1))}
-    except Exception:
-        pass
+            SKR = {
+                int(row[0]): row[1:]
+                for row in json.loads(m_skr.group(1))
+            }
+
+    except Exception as e:
+        print(f"⚠️ SKR oranları yüklenemedi: {e}")
 
     kapanis = []
+
     for i, r in enumerate(D):
         base = list(r) + [0] * max(0, 15 - len(r))
         im_ext = IM.get(str(i), [0] * 11)
+
         kapanis.append((base + im_ext, SKR.get(i)))
 
     print(
-        f"Arşiv hazır: {len(kapanis):,} maç "
-        f"({meta.get('ilk', '?')} – {meta.get('son', '?')}) | {len(SKR):,} skor oranı kaydı."
+        f"✅ Arşiv hazır: {len(kapanis):,} maç "
+        f"({meta.get('ilk', '?')} – {meta.get('son', '?')}) | "
+        f"İY/MS kayıtları: {len(IM):,} | "
+        f"Skor oranları: {len(SKR):,}"
     )
-    return meta, kapanis
 
+    return meta, kapanis
 
 def _parse_github_ko_dt(date_str, time_str):
     try:
