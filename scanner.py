@@ -632,25 +632,25 @@ def merge_with_state_cache(nesine_events, state, filter_date="BUGUN"):
                             cache.pop(k, None)
                             break
 
-        if prev:
-    old_odds = prev.get("odds") or {}
-    new_odds = ev.setdefault("odds", {})
+               if prev:
+            old_odds = prev.get("odds") or {}
+            new_odds = ev.setdefault("odds", {})
 
-    for k in (
-        "ms1", "msx", "ms2",
-        "a25", "u25",
-        "kgv", "kgy",
-        "iy1", "iyx", "iy2"
-    ):
-        if new_odds.get(k) is None and old_odds.get(k) is not None:
-            new_odds[k] = old_odds[k]
+            for k in (
+                "ms1", "msx", "ms2",
+                "a25", "u25",
+                "kgv", "kgy",
+                "iy1", "iyx", "iy2"
+            ):
+                if new_odds.get(k) is None and old_odds.get(k) is not None:
+                    new_odds[k] = old_odds[k]
 
-    if not ev.get("odds9") and prev.get("odds9"):
-        ev["odds9"] = prev["odds9"]
+            if not ev.get("odds9") and prev.get("odds9"):
+                ev["odds9"] = prev["odds9"]
 
-    if not ev.get("lig") and prev.get("lig"):
-        ev["lig"] = prev["lig"]
-        
+            if not ev.get("lig") and prev.get("lig"):
+                ev["lig"] = prev["lig"]
+
         ev["kaynak"] = "Nesine"
         ev["son_gorulme"] = now_lbl
         cache[key] = ev
