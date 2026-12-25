@@ -1,6 +1,6 @@
 # ⚽ İY/MS 2/1 & 1/2 — Canlı Oran Analiz Raporu
 
-> **Son Güncelleme:** `25.12.2026 23:06 TR`  
+> **Son Güncelleme:** `25.12.2026 23:42 TR`  
 > **Kaynak:** GitHub yedek (strouch/Oran-analiz) + state önbellek  
 > **Arşiv:** `49,975` maç (2026-01-30 – 2026-12-24)  
 > **Filtre:** Tarih `BUGUN` · Tolerans `±%4` · Min `30` maç · Alarm `MS %4 ≥ %8.0` · Sıralama `MS_AU_TOPLAM`  
