@@ -3295,13 +3295,13 @@
       "time": "19:20",
       "lig": "",
       "odds": {
-        "ms1": 1.62,
-        "msx": 3.2,
-        "ms2": 3.13,
+        "ms1": 1.69,
+        "msx": 3.15,
+        "ms2": 2.95,
         "a25": 1.67,
         "u25": 1.54,
-        "kgv": 1.48,
-        "kgy": 1.74,
+        "kgv": 1.47,
+        "kgy": 1.77,
         "iy1": null,
         "iyx": null,
         "iy2": null
@@ -3309,7 +3309,7 @@
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "25.12 18:21",
+      "son_gorulme": "25.12 19:05",
       "ko_iso": "2026-12-25T19:20:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -10227,7 +10227,7 @@
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "25.12 18:21",
+      "son_gorulme": "25.12 19:05",
       "ko_iso": "2026-12-25T20:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -11263,13 +11263,13 @@
       "time": "19:30",
       "lig": "",
       "odds": {
-        "ms1": 7.13,
-        "msx": 4.67,
-        "ms2": 1.12,
+        "ms1": 8.46,
+        "msx": 5.12,
+        "ms2": 1.07,
         "a25": 1.99,
         "u25": 1.35,
-        "kgv": 1.66,
-        "kgy": 1.54,
+        "kgv": 1.7,
+        "kgy": 1.52,
         "iy1": null,
         "iyx": null,
         "iy2": null
@@ -11277,7 +11277,7 @@
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "25.12 18:21",
+      "son_gorulme": "25.12 19:05",
       "ko_iso": "2026-12-25T19:30:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -12257,5 +12257,5 @@
       "p_au": 6.7
     }
   },
-  "last_run": "2026-12-25 18:21"
+  "last_run": "2026-12-25 19:05"
 }
