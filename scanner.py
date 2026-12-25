@@ -614,17 +614,24 @@ def merge_with_state_cache(nesine_events, state, filter_date="BUGUN"):
             except Exception:
                 continue
 
-    for ev in nesine_events:
+        for ev in nesine_events:
         key = str(ev.get("code") or f"{ev.get('date', '')}_{ev.get('title', '')}").strip()
         prev = cache.get(key)
+
         if prev is None:
             gh_items = [(k, v) for k, v in cache.items() if v.get("kaynak") == "GitHub"]
             if gh_items:
                 gh_by_code = {str(v["code"]): v for _, v in gh_items if v.get("code")}
                 gh_list = [v for _, v in gh_items]
+
                 dup = match_nesine_event(
-                    ev.get("code", ""), ev.get("title", ""), ev.get("date", ""), gh_by_code, gh_list
+                    ev.get("code", ""),
+                    ev.get("title", ""),
+                    ev.get("date", ""),
+                    gh_by_code,
+                    gh_list
                 )
+
                 if dup is not None:
                     prev = dup
                     for k, v in gh_items:
@@ -632,7 +639,7 @@ def merge_with_state_cache(nesine_events, state, filter_date="BUGUN"):
                             cache.pop(k, None)
                             break
 
-               if prev:
+        if prev:
             old_odds = prev.get("odds") or {}
             new_odds = ev.setdefault("odds", {})
 
