@@ -873,7 +873,6 @@ def build_detail_markdown(item, rank, tol_lbl):
         f"- **Oranlar:** MS `{item['MS']}` · 2,5 A/Ü `{item['2,5 A/Ü']}` · "
         f"KG `{item['KG V/Y']}` · İY `{item['İY 1/X/2']}`"
     )
-    lines.append(f"- **MS+AÜ+KG+İY tam havuz:** `{item.get('_combo_txt', '–')}`")
     extra_g = f"Beklenen gol (2,5): `{tr_f(bg, 1)}` · " if bg else ""
     lines.append(f"- **Gol:** {extra_g}Ort. gol: `{tr_f(gt / n, 1)}`")
     lines.append(
@@ -935,9 +934,8 @@ def build_readme_markdown(
     if alert_all:
         lines.append(f"## 🚨 Alarm Adayları (MS {tol_lbl} ≥ %{MS_MIN_PCT:.1f}, min {MIN_BENZER_MAC} maç)")
         lines.append("")
-        combo_col = f"MS+AÜ+KG+İY {tol_lbl} (n|2/1/1/2|%)"
-        lines.append(f"| Sıra | Tarih/Saat | Durum | Kod | Maç | MS | 2,5 A/Ü | {md_cell(ms_col)} | {md_cell(au_col)} | {md_cell(combo_col)} | Kıyas % | Top | 2/1 | 1/2 |")
-        lines.append("| :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |")
+        lines.append(f"| Sıra | Tarih/Saat | Durum | Kod | Maç | MS | 2,5 A/Ü | {md_cell(ms_col)} | {md_cell(au_col)} | Kıyas % | Top | 2/1 | 1/2 |")
+        lines.append("| :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |")
         for idx, t in enumerate(alert_all, 1):
             lines.append(
                 "| " + " | ".join(md_cell(x) for x in [
@@ -950,7 +948,6 @@ def build_readme_markdown(
                     t["2,5 A/Ü"],
                     t[ms_col],
                     t[au_col],
-                    t.get(combo_col, "–"),
                     t["Kıyas %"],
                     f"{t['MS+AÜ Top']:.1f}",
                     t["2/1 (Tuttu | Oran)"],
@@ -971,12 +968,11 @@ def build_readme_markdown(
         lines.append("_Taranacak maç bulunamadı._")
         return "\n".join(lines) + "\n"
 
-    combo_col = f"MS+AÜ+KG+İY {tol_lbl} (n|2/1/1/2|%)"
     headers = [
         "Sıra", "Tarih/Saat", "Durum", "Kaynak", "Son Oran", "Kod", "Maç",
         *(["Lig"] if show_lig else []),
         "MS", "2,5 A/Ü", "KG V/Y", "İY 1/X/2", "n",
-        ms_col, au_col, combo_col, "Kıyas %", "MS+AÜ Top",
+        ms_col, au_col, "Kıyas %", "MS+AÜ Top",
         "2/1 (Tuttu | Oran)", "1/2 (Tuttu | Oran)", "2/1+1/2 %",
     ]
     lines.append("| " + " | ".join(md_cell(h) for h in headers) + " |")
@@ -1000,7 +996,6 @@ def build_readme_markdown(
             t["n"],
             t[ms_col],
             t[au_col],
-            t.get(combo_col, "–"),
             t["Kıyas %"],
             f"{t['MS+AÜ Top']:.1f}",
             t["2/1 (Tuttu | Oran)"],
@@ -1027,7 +1022,6 @@ def build_telegram_message(candidates, now_tr, kaynak_adi, tol_lbl, is_forced):
     blocks = [baslik]
     ms_col = f"MS {tol_lbl} (n|2/1/1/2|%)"
     au_col = f"MS+AÜ {tol_lbl} (n|2/1/1/2|%)"
-    combo_col = f"MS+AÜ+KG+İY {tol_lbl} (n|2/1/1/2|%)"
     for idx, t in enumerate(candidates, 1):
         lig_part = f" · {html.escape(t['Lig'])}" if t.get("Lig") else ""
         blocks.append(
@@ -1037,7 +1031,6 @@ def build_telegram_message(candidates, now_tr, kaynak_adi, tol_lbl, is_forced):
             f"KG: {html.escape(t['KG V/Y'])} | İY: {html.escape(t['İY 1/X/2'])}\n"
             f"• <b>MS {html.escape(tol_lbl)}:</b> {html.escape(t[ms_col])}\n"
             f"• <b>MS+AÜ {html.escape(tol_lbl)}:</b> {html.escape(t[au_col])}\n"
-            f"• <b>MS+AÜ+KG+İY {html.escape(tol_lbl)}:</b> {html.escape(t.get(combo_col, '–'))}\n"
             f"• <b>Kıyas:</b> {html.escape(t['Kıyas %'])} | Top: <b>{t['MS+AÜ Top']:.1f}</b>\n"
             f"• <b>2/1:</b> {html.escape(t['2/1 (Tuttu | Oran)'])}\n"
             f"• <b>1/2:</b> {html.escape(t['1/2 (Tuttu | Oran)'])}"
@@ -1095,7 +1088,6 @@ def build_pages_html(
             "nAu": _leading_int(t[au_col]),
             "msTxt": t[ms_col],
             "auTxt": t[au_col],
-            "comboTxt": t.get(f"MS+AÜ+KG+İY {tol_lbl} (n|2/1/1/2|%)", "–"),
             "diffTxt": t["Kıyas %"],
             "top": round(float(t["MS+AÜ Top"]), 1),
             "r21": t["2/1 (Tuttu | Oran)"],
@@ -1118,7 +1110,6 @@ def build_pages_html(
         "sentNew": sent_count_new,
         "msCol": ms_col,
         "auCol": au_col,
-        "comboCol": f"MS+AÜ+KG+İY {tol_lbl} (n|2/1/1/2|%)",
     }
 
     safe_meta = (
@@ -1238,7 +1229,7 @@ document.getElementById("metaPills").innerHTML = [
 
 document.getElementById("thead").innerHTML = "<tr>" + [
   "#","Tarih/Saat","Durum","Kod","Maç","Lig","MS","2,5 A/Ü","KG V/Y","İY 1/X/2","n",
-  META.msCol, META.auCol, META.comboCol, "Kıyas %","Top","2/1 (Tuttu | Oran)","1/2 (Tuttu | Oran)","2/1+1/2 %","Kaynak / Son"
+  META.msCol, META.auCol, "Kıyas %","Top","2/1 (Tuttu | Oran)","1/2 (Tuttu | Oran)","2/1+1/2 %","Kaynak / Son"
 ].map(function(h){ return "<th>" + esc(h) + "</th>"; }).join("") + "</tr>";
 
 function render(){
@@ -1263,7 +1254,7 @@ function render(){
   document.getElementById("cnt").textContent = data.length + " / " + ROWS.length + " maç gösteriliyor";
 
   if (!data.length) {
-    document.getElementById("tbody").innerHTML = '<tr><td colspan="20" style="text-align:center;padding:24px;color:#666">Bu filtreye uyan maç yok.</td></tr>';
+    document.getElementById("tbody").innerHTML = '<tr><td colspan="19" style="text-align:center;padding:24px;color:#666">Bu filtreye uyan maç yok.</td></tr>';
     document.getElementById("cards").innerHTML = '<div class="empty">Bu filtreye uyan maç yok.</div>';
     return;
   }
@@ -1284,7 +1275,6 @@ function render(){
       '<td><b>' + r.n + '</b></td>' +
       '<td><b>' + esc(r.msTxt) + '</b></td>' +
       '<td><b>' + esc(r.auTxt) + '</b></td>' +
-      '<td><b>' + esc(r.comboTxt) + '</b></td>' +
       '<td>' + esc(r.diffTxt) + '</td>' +
       '<td><b>' + r.top.toFixed(1) + '</b></td>' +
       '<td>' + esc(r.r21) + '</td>' +
@@ -1312,7 +1302,6 @@ function render(){
         '<span><b>İY:</b> ' + esc(r.iy) + '</span>' +
       '</div>' +
       '<div class="c-sub">' +
-        '<div><b>MS+AÜ+KG+İY ' + esc(META.tolLbl) + ':</b> ' + esc(r.comboTxt) + '</div>' +
         '<div><b>Kıyas:</b> ' + esc(r.diffTxt) + ' · <b>2/1+1/2:</b> %' + r.sumPct.toFixed(1) + '</div>' +
         '<div><b>2/1:</b> ' + esc(r.r21) + '</div>' +
         '<div><b>1/2:</b> ' + esc(r.r12) + '</div>' +
@@ -1379,9 +1368,6 @@ def save_scan_log(liste, now_tr, tol_pct, ms_col, au_col):
             ms_pct = round(float(t.get("_p_ms", 0.0)), 1)
             au_n = _leading_int(t[au_col])
             au_pct = round(float(t["_p_au"]), 1) if t.get("_p_au") is not None else ""
-            combo_txt = t.get("_combo_txt", "–")
-            combo_n = int(t.get("_n_combo", 0))
-            combo_pct = round(float(t.get("_p_combo", 0.0)), 1) if t.get("_p_combo") is not None else ""
             kiyas_pct = t["Kıyas %"]
             ms_au_top = round(float(t["MS+AÜ Top"]), 1)
             r21 = t["2/1 (Tuttu | Oran)"]
@@ -1398,9 +1384,6 @@ def save_scan_log(liste, now_tr, tol_pct, ms_col, au_col):
             ms_pct = prev.get("MS_Pct", round(float(t.get("_p_ms", 0.0)), 1))
             au_n = prev.get("MS_AU_n", _leading_int(t[au_col]))
             au_pct = prev.get("MS_AU_Pct", round(float(t["_p_au"]), 1) if t.get("_p_au") is not None else "")
-            combo_txt = prev.get("MS_AU_KG_IY_Kiyas", t.get("_combo_txt", "–"))
-            combo_n = prev.get("MS_AU_KG_IY_n", int(t.get("_n_combo", 0)))
-            combo_pct = prev.get("MS_AU_KG_IY_Pct", round(float(t.get("_p_combo", 0.0)), 1) if t.get("_p_combo") is not None else "")
             kiyas_pct = prev.get("Kiyas_Pct", t["Kıyas %"])
             ms_au_top = prev.get("MS_AU_Toplam", round(float(t["MS+AÜ Top"]), 1))
             r21 = prev.get("2/1", t["2/1 (Tuttu | Oran)"])
@@ -1427,9 +1410,6 @@ def save_scan_log(liste, now_tr, tol_pct, ms_col, au_col):
             "MS_Pct": ms_pct,
             "MS_AU_n": au_n,
             "MS_AU_Pct": au_pct,
-            "MS_AU_KG_IY_Kiyas": combo_txt,
-            "MS_AU_KG_IY_n": combo_n,
-            "MS_AU_KG_IY_Pct": combo_pct,
             "Kiyas_Pct": kiyas_pct,
             "MS_AU_Toplam": ms_au_top,
             "2/1": r21,
@@ -1453,7 +1433,6 @@ def main():
     tol_lbl = f"%{tol_pct}"
     ms_col = f"MS {tol_lbl} (n|2/1/1/2|%)"
     au_col = f"MS+AÜ {tol_lbl} (n|2/1/1/2|%)"
-    combo_col = f"MS+AÜ+KG+İY {tol_lbl} (n|2/1/1/2|%)"
 
     state = load_state()
     state["sent"] = prune_sent(state.get("sent", {}), now_tr)
@@ -1529,34 +1508,6 @@ def main():
             s_fark = f"%{p_ms:.1f} vs –"
             ms_au_sum = p_ms
 
-        # MS + 2,5 A/Ü + KG + İY 1/X/2: bu ayrı havuzda 10 oranın tamamı zorunludur.
-        combo_keys = (
-            "ms1", "msx", "ms2",
-            "a25", "u25",
-            "kgv", "kgy",
-            "iy1", "iyx", "iy2",
-        )
-        combo_odds = {k: od_raw.get(k) for k in combo_keys}
-        has_combo = all(
-            combo_odds.get(k) is not None and 1.0 < float(combo_odds[k]) < 100.0
-            for k in combo_keys
-        )
-        if has_combo:
-            m_combo = filter_similar(kapanis_pool, combo_odds, tol=tol, lig=LIG_FILTRE)
-            n_combo, c21_combo, c12_combo, p21_combo, p12_combo = calc_21_12(m_combo)
-            p_combo = p21_combo + p12_combo
-            s_combo_kiyas = f"{n_combo} | {c21_combo}/{c12_combo} | %{p_combo:.1f}"
-            if p_au is not None:
-                s_fark = (
-                    f"%{p_ms:.1f} vs %{p_au:.1f} vs %{p_combo:.1f} "
-                    f"(tam-MS {p_combo - p_ms:+.1f}p)"
-                )
-        else:
-            m_combo = []
-            n_combo = c21_combo = c12_combo = 0
-            p21_combo = p12_combo = p_combo = None
-            s_combo_kiyas = "–"
-
         o9 = ev.get("odds9")
         if o9 and len(o9) == 9 and all(v and v > 0 for v in o9):
             inv_s = sum(1.0 / v for v in o9)
@@ -1591,7 +1542,6 @@ def main():
             "n": n,
             ms_col: s_ms_kiyas,
             au_col: s_au_kiyas,
-            combo_col: s_combo_kiyas,
             "Kıyas %": s_fark,
             "MS+AÜ Top": round(ms_au_sum, 1),
             "2/1 (Tuttu | Oran)": s_21,
@@ -1602,10 +1552,6 @@ def main():
             "_n_ms": n_ms,
             "_p_ms": p_ms,
             "_p_au": p_au,
-            "_n_combo": n_combo,
-            "_p_combo": p_combo,
-            "_combo_txt": s_combo_kiyas,
-            "_matched_combo": m_combo,
             "_is_alert": is_alert,
             "_alert_key": alert_key,
             "_odds": active_odds,
