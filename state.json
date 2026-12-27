@@ -7291,7 +7291,7 @@
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "27.12 21:51",
+      "son_gorulme": "27.12 22:29",
       "ko_iso": "2026-12-27T23:30:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -8785,7 +8785,7 @@
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "27.12 21:51",
+      "son_gorulme": "27.12 22:29",
       "ko_iso": "2026-12-27T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -10388,16 +10388,16 @@
         "ms2": 8.92,
         "a25": 1.98,
         "u25": 1.35,
-        "kgv": 1.78,
-        "kgy": 1.46,
-        "iy1": 1.36,
-        "iyx": 2.54,
-        "iy2": 8.26
+        "kgv": 1.84,
+        "kgy": 1.42,
+        "iy1": 1.33,
+        "iyx": 2.61,
+        "iy2": 8.96
       },
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "27.12 21:51",
+      "son_gorulme": "27.12 22:29",
       "ko_iso": "2026-12-27T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -10540,14 +10540,14 @@
         "u25": null,
         "kgv": 2.42,
         "kgy": 1.2,
-        "iy1": 16.7,
-        "iyx": 3.4,
+        "iy1": 14.8,
+        "iyx": 3.64,
         "iy2": 1.11
       },
       "odds9": null,
       "ms_ready": false,
       "kaynak": "Nesine",
-      "son_gorulme": "27.12 21:51",
+      "son_gorulme": "27.12 22:29",
       "ko_iso": "2026-12-27T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -10563,21 +10563,21 @@
       "time": "23:00",
       "lig": "",
       "odds": {
-        "ms1": 3.37,
-        "msx": 3.49,
-        "ms2": 1.5,
+        "ms1": 3.45,
+        "msx": 3.55,
+        "ms2": 1.47,
         "a25": 2.01,
         "u25": 1.33,
-        "kgv": 1.32,
-        "kgy": 2.04,
-        "iy1": 3.71,
-        "iyx": 2.15,
-        "iy2": 1.95
+        "kgv": 1.27,
+        "kgy": 2.19,
+        "iy1": 3.7,
+        "iyx": 2.24,
+        "iy2": 1.89
       },
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "27.12 21:51",
+      "son_gorulme": "27.12 22:29",
       "ko_iso": "2026-12-27T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -11713,5 +11713,5 @@
       "p_au": 0.0
     }
   },
-  "last_run": "2026-12-27 21:51"
+  "last_run": "2026-12-27 22:29"
 }
