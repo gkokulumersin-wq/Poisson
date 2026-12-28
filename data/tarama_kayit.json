@@ -16903,7 +16903,7 @@
     "Kapanis_MS": "– / – / –",
     "Kapanis_AÜ": "2,58 / 1,23",
     "Kapanis_Saat": "2026-12-28 23:19",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "0 | 0/0 | %0.0",
     "MS_AU_Kiyas": "–",
     "MS_n": 0,
@@ -16927,7 +16927,11 @@
     "Distance_21": "",
     "Distance_12": "",
     "Distance_21_Tarih": "",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414405": {
     "Tarih": "2026-12-29",
@@ -16940,8 +16944,8 @@
     "Acilis_MS": "1,62 / 3,54 / 3,30",
     "Kapanis_MS": "1,62 / 3,54 / 3,30",
     "Kapanis_AÜ": "2,66 / 1,21",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "212 | 8/7 | %7.1",
     "MS_AU_Kiyas": "4 | 0/1 | %25.0",
     "MS_n": 212,
@@ -16965,7 +16969,11 @@
     "Distance_21": 0,
     "Distance_12": 23,
     "Distance_21_Tarih": "21.12",
-    "Distance_12_Tarih": "15.11"
+    "Distance_12_Tarih": "15.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3418719": {
     "Tarih": "2026-12-29",
@@ -16978,8 +16986,8 @@
     "Acilis_MS": "5,71 / 3,98 / 1,22",
     "Kapanis_MS": "5,71 / 3,98 / 1,22",
     "Kapanis_AÜ": "1,84 / 1,42",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "69 | 2/4 | %8.7",
     "MS_AU_Kiyas": "30 | 2/4 | %20.0",
     "MS_n": 69,
@@ -17003,7 +17011,11 @@
     "Distance_21": 31,
     "Distance_12": 5,
     "Distance_21_Tarih": "25.07",
-    "Distance_12_Tarih": "13.12"
+    "Distance_12_Tarih": "13.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3485850": {
     "Tarih": "2026-12-29",
@@ -17016,8 +17028,8 @@
     "Acilis_MS": "1,45 / 2,93 / 4,60",
     "Kapanis_MS": "1,45 / 2,93 / 4,60",
     "Kapanis_AÜ": "1,35 / 1,99",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "82 | 5/0 | %6.1",
     "MS_AU_Kiyas": "28 | 3/0 | %10.7",
     "MS_n": 82,
@@ -17041,7 +17053,11 @@
     "Distance_21": 4,
     "Distance_12": "",
     "Distance_21_Tarih": "06.12",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414419": {
     "Tarih": "2026-12-29",
@@ -17054,8 +17070,8 @@
     "Acilis_MS": "1,28 / 3,97 / 4,72",
     "Kapanis_MS": "1,28 / 3,97 / 4,72",
     "Kapanis_AÜ": "2,23 / 1,25",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "205 | 6/5 | %5.4",
     "MS_AU_Kiyas": "18 | 1/1 | %11.1",
     "MS_n": 205,
@@ -17079,7 +17095,11 @@
     "Distance_21": 50,
     "Distance_12": 35,
     "Distance_21_Tarih": "07.11",
-    "Distance_12_Tarih": "20.11"
+    "Distance_12_Tarih": "20.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414423": {
     "Tarih": "2026-12-29",
@@ -17092,8 +17112,8 @@
     "Acilis_MS": "1,46 / 3,56 / 3,58",
     "Kapanis_MS": "1,46 / 3,56 / 3,58",
     "Kapanis_AÜ": "2,20 / 1,26",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "244 | 13/2 | %6.1",
     "MS_AU_Kiyas": "31 | 3/0 | %9.7",
     "MS_n": 244,
@@ -17117,7 +17137,11 @@
     "Distance_21": 9,
     "Distance_12": 83,
     "Distance_21_Tarih": "15.12",
-    "Distance_12_Tarih": "12.10"
+    "Distance_12_Tarih": "12.10",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414441": {
     "Tarih": "2026-12-29",
@@ -17130,8 +17154,8 @@
     "Acilis_MS": "2,02 / 3,06 / 2,34",
     "Kapanis_MS": "2,02 / 3,06 / 2,34",
     "Kapanis_AÜ": "1,93 / 1,37",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "476 | 14/19 | %6.9",
     "MS_AU_Kiyas": "173 | 7/7 | %8.1",
     "MS_n": 476,
@@ -17155,7 +17179,11 @@
     "Distance_21": 12,
     "Distance_12": 50,
     "Distance_21_Tarih": "19.12",
-    "Distance_12_Tarih": "04.12"
+    "Distance_12_Tarih": "04.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": 4,
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": "04.12"
   },
   "2026-12-29|3414339": {
     "Tarih": "2026-12-29",
@@ -17168,8 +17196,8 @@
     "Acilis_MS": "2,06 / 3,01 / 2,33",
     "Kapanis_MS": "2,01 / 3,04 / 2,38",
     "Kapanis_AÜ": "1,91 / 1,38",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "547 | 15/24 | %7.1",
     "MS_AU_Kiyas": "145 | 7/9 | %11.0",
     "MS_n": 547,
@@ -17193,7 +17221,11 @@
     "Distance_21": 8,
     "Distance_12": 6,
     "Distance_21_Tarih": "19.12",
-    "Distance_12_Tarih": "19.12"
+    "Distance_12_Tarih": "19.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414323": {
     "Tarih": "2026-12-29",
@@ -17206,8 +17238,8 @@
     "Acilis_MS": "1,23 / 4,03 / 5,21",
     "Kapanis_MS": "1,23 / 4,03 / 5,21",
     "Kapanis_AÜ": "2,26 / 1,24",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "171 | 11/2 | %7.6",
     "MS_AU_Kiyas": "15 | 1/0 | %6.7",
     "MS_n": 171,
@@ -17231,7 +17263,11 @@
     "Distance_21": 1,
     "Distance_12": 2,
     "Distance_21_Tarih": "26.12",
-    "Distance_12_Tarih": "23.12"
+    "Distance_12_Tarih": "23.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414443": {
     "Tarih": "2026-12-29",
@@ -17244,8 +17280,8 @@
     "Acilis_MS": "1,78 / 3,16 / 2,73",
     "Kapanis_MS": "1,78 / 3,16 / 2,73",
     "Kapanis_AÜ": "1,98 / 1,35",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "455 | 15/13 | %6.2",
     "MS_AU_Kiyas": "165 | 8/5 | %7.9",
     "MS_n": 455,
@@ -17269,7 +17305,11 @@
     "Distance_21": 6,
     "Distance_12": 0,
     "Distance_21_Tarih": "20.12",
-    "Distance_12_Tarih": "26.12"
+    "Distance_12_Tarih": "26.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": 0,
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": "26.12"
   },
   "2026-12-29|3414421": {
     "Tarih": "2026-12-29",
@@ -17282,8 +17322,8 @@
     "Acilis_MS": "3,07 / 3,15 / 1,65",
     "Kapanis_MS": "3,07 / 3,15 / 1,65",
     "Kapanis_AÜ": "2,00 / 1,34",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "249 | 5/13 | %7.2",
     "MS_AU_Kiyas": "59 | 1/3 | %6.8",
     "MS_n": 249,
@@ -17307,7 +17347,11 @@
     "Distance_21": 22,
     "Distance_12": 19,
     "Distance_21_Tarih": "06.12",
-    "Distance_12_Tarih": "08.12"
+    "Distance_12_Tarih": "08.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414403": {
     "Tarih": "2026-12-29",
@@ -17320,8 +17364,8 @@
     "Acilis_MS": "1,56 / 3,19 / 4,05",
     "Kapanis_MS": "1,56 / 3,19 / 4,05",
     "Kapanis_AÜ": "1,55 / 1,80",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "241 | 9/3 | %5.0",
     "MS_AU_Kiyas": "67 | 5/1 | %9.0",
     "MS_n": 241,
@@ -17345,7 +17389,11 @@
     "Distance_21": 19,
     "Distance_12": 17,
     "Distance_21_Tarih": "24.11",
-    "Distance_12_Tarih": "28.11"
+    "Distance_12_Tarih": "28.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414410": {
     "Tarih": "2026-12-29",
@@ -17358,8 +17406,8 @@
     "Acilis_MS": "1,98 / 3,09 / 2,39",
     "Kapanis_MS": "1,98 / 3,09 / 2,39",
     "Kapanis_AÜ": "1,88 / 1,40",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "446 | 10/18 | %6.3",
     "MS_AU_Kiyas": "131 | 4/6 | %7.6",
     "MS_n": 446,
@@ -17383,7 +17431,11 @@
     "Distance_21": 4,
     "Distance_12": 14,
     "Distance_21_Tarih": "19.12",
-    "Distance_12_Tarih": "15.12"
+    "Distance_12_Tarih": "15.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414400": {
     "Tarih": "2026-12-29",
@@ -17396,8 +17448,8 @@
     "Acilis_MS": "2,30 / 3,28 / 2,17",
     "Kapanis_MS": "2,30 / 3,28 / 2,17",
     "Kapanis_AÜ": "2,11 / 1,37",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "186 | 5/9 | %7.5",
     "MS_AU_Kiyas": "48 | 1/2 | %6.2",
     "MS_n": 186,
@@ -17421,7 +17473,11 @@
     "Distance_21": 12,
     "Distance_12": 6,
     "Distance_21_Tarih": "21.11",
-    "Distance_12_Tarih": "05.12"
+    "Distance_12_Tarih": "05.12",
+    "IYMS4_Distance_21": 9,
+    "IYMS4_Distance_12": 5,
+    "IYMS4_Distance_21_Tarih": "21.11",
+    "IYMS4_Distance_12_Tarih": "05.12"
   },
   "2026-12-29|3414433": {
     "Tarih": "2026-12-29",
@@ -17434,8 +17490,8 @@
     "Acilis_MS": "2,93 / 3,26 / 1,66",
     "Kapanis_MS": "2,93 / 3,26 / 1,66",
     "Kapanis_AÜ": "1,97 / 1,35",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "192 | 4/8 | %6.2",
     "MS_AU_Kiyas": "85 | 1/5 | %7.1",
     "MS_n": 192,
@@ -17459,7 +17515,11 @@
     "Distance_21": 11,
     "Distance_12": 9,
     "Distance_21_Tarih": "18.12",
-    "Distance_12_Tarih": "19.12"
+    "Distance_12_Tarih": "19.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3458903": {
     "Tarih": "2026-12-29",
@@ -17472,8 +17532,8 @@
     "Acilis_MS": "3,16 / 3,27 / 1,60",
     "Kapanis_MS": "3,16 / 3,27 / 1,60",
     "Kapanis_AÜ": "1,72 / 1,50",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "221 | 6/10 | %7.2",
     "MS_AU_Kiyas": "17 | 1/0 | %5.9",
     "MS_n": 221,
@@ -17497,7 +17557,11 @@
     "Distance_21": 7,
     "Distance_12": 18,
     "Distance_21_Tarih": "19.12",
-    "Distance_12_Tarih": "12.12"
+    "Distance_12_Tarih": "12.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414341": {
     "Tarih": "2026-12-29",
@@ -17510,8 +17574,8 @@
     "Acilis_MS": "1,13 / 4,72 / 6,62",
     "Kapanis_MS": "1,13 / 4,72 / 6,62",
     "Kapanis_AÜ": "2,23 / 1,25",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "101 | 3/0 | %3.0",
     "MS_AU_Kiyas": "14 | 1/0 | %7.1",
     "MS_n": 101,
@@ -17535,7 +17599,11 @@
     "Distance_21": 1,
     "Distance_12": "",
     "Distance_21_Tarih": "20.12",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414398": {
     "Tarih": "2026-12-29",
@@ -17548,8 +17616,8 @@
     "Acilis_MS": "1,92 / 3,14 / 2,76",
     "Kapanis_MS": "1,86 / 3,14 / 2,91",
     "Kapanis_AÜ": "1,89 / 1,49",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "359 | 9/8 | %4.7",
     "MS_AU_Kiyas": "108 | 2/5 | %6.5",
     "MS_n": 359,
@@ -17573,7 +17641,11 @@
     "Distance_21": 9,
     "Distance_12": 84,
     "Distance_21_Tarih": "17.12",
-    "Distance_12_Tarih": "24.10"
+    "Distance_12_Tarih": "24.10",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": 27,
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": "24.10"
   },
   "2026-12-29|3414434": {
     "Tarih": "2026-12-29",
@@ -17586,8 +17658,8 @@
     "Acilis_MS": "1,47 / 3,34 / 3,79",
     "Kapanis_MS": "1,47 / 3,34 / 3,79",
     "Kapanis_AÜ": "1,75 / 1,48",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "385 | 15/8 | %6.0",
     "MS_AU_Kiyas": "98 | 4/2 | %6.1",
     "MS_n": 385,
@@ -17611,7 +17683,11 @@
     "Distance_21": 4,
     "Distance_12": 60,
     "Distance_21_Tarih": "26.12",
-    "Distance_12_Tarih": "21.11"
+    "Distance_12_Tarih": "21.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414425": {
     "Tarih": "2026-12-29",
@@ -17624,8 +17700,8 @@
     "Acilis_MS": "4,36 / 3,76 / 1,41",
     "Kapanis_MS": "4,40 / 3,76 / 1,41",
     "Kapanis_AÜ": "2,08 / 1,39",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "107 | 2/3 | %4.7",
     "MS_AU_Kiyas": "33 | 0/2 | %6.1",
     "MS_n": 107,
@@ -17649,7 +17725,11 @@
     "Distance_21": 6,
     "Distance_12": 15,
     "Distance_21_Tarih": "25.11",
-    "Distance_12_Tarih": "05.11"
+    "Distance_12_Tarih": "05.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": 4,
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": "05.11"
   },
   "2026-12-29|3414414": {
     "Tarih": "2026-12-29",
@@ -17662,8 +17742,8 @@
     "Acilis_MS": "1,79 / 3,09 / 2,74",
     "Kapanis_MS": "1,79 / 3,09 / 2,74",
     "Kapanis_AÜ": "1,90 / 1,39",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "504 | 14/14 | %5.6",
     "MS_AU_Kiyas": "156 | 5/5 | %6.4",
     "MS_n": 504,
@@ -17687,7 +17767,11 @@
     "Distance_21": 11,
     "Distance_12": 2,
     "Distance_21_Tarih": "20.12",
-    "Distance_12_Tarih": "26.12"
+    "Distance_12_Tarih": "26.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": 0,
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": "26.12"
   },
   "2026-12-29|3414438": {
     "Tarih": "2026-12-29",
@@ -17700,8 +17784,8 @@
     "Acilis_MS": "2,11 / 3,04 / 2,25",
     "Kapanis_MS": "2,11 / 3,04 / 2,25",
     "Kapanis_AÜ": "1,74 / 1,48",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "503 | 18/11 | %5.8",
     "MS_AU_Kiyas": "97 | 3/3 | %6.2",
     "MS_n": 503,
@@ -17725,7 +17809,11 @@
     "Distance_21": 69,
     "Distance_12": 56,
     "Distance_21_Tarih": "28.11",
-    "Distance_12_Tarih": "05.12"
+    "Distance_12_Tarih": "05.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3485846": {
     "Tarih": "2026-12-29",
@@ -17738,8 +17826,8 @@
     "Acilis_MS": "1,44 / 2,95 / 4,70",
     "Kapanis_MS": "1,44 / 2,95 / 4,70",
     "Kapanis_AÜ": "1,33 / 2,02",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "84 | 4/0 | %4.8",
     "MS_AU_Kiyas": "28 | 2/0 | %7.1",
     "MS_n": 84,
@@ -17763,7 +17851,11 @@
     "Distance_21": 6,
     "Distance_12": "",
     "Distance_21_Tarih": "06.12",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414428": {
     "Tarih": "2026-12-29",
@@ -17776,8 +17868,8 @@
     "Acilis_MS": "2,19 / 2,91 / 2,24",
     "Kapanis_MS": "2,19 / 2,91 / 2,24",
     "Kapanis_AÜ": "1,55 / 1,66",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "479 | 12/11 | %4.8",
     "MS_AU_Kiyas": "100 | 3/4 | %7.0",
     "MS_n": 479,
@@ -17801,7 +17893,11 @@
     "Distance_21": 51,
     "Distance_12": 50,
     "Distance_21_Tarih": "05.12",
-    "Distance_12_Tarih": "05.12"
+    "Distance_12_Tarih": "05.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414411": {
     "Tarih": "2026-12-29",
@@ -17814,8 +17910,8 @@
     "Acilis_MS": "1,47 / 3,44 / 3,58",
     "Kapanis_MS": "1,45 / 3,48 / 3,70",
     "Kapanis_AÜ": "2,07 / 1,30",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "283 | 13/5 | %6.4",
     "MS_AU_Kiyas": "74 | 3/0 | %4.1",
     "MS_n": 283,
@@ -17839,7 +17935,11 @@
     "Distance_21": 13,
     "Distance_12": 41,
     "Distance_21_Tarih": "15.12",
-    "Distance_12_Tarih": "21.11"
+    "Distance_12_Tarih": "21.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414417": {
     "Tarih": "2026-12-29",
@@ -17852,8 +17952,8 @@
     "Acilis_MS": "3,76 / 3,33 / 1,47",
     "Kapanis_MS": "3,76 / 3,33 / 1,47",
     "Kapanis_AÜ": "1,79 / 1,45",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "174 | 2/6 | %4.6",
     "MS_AU_Kiyas": "57 | 1/3 | %7.0",
     "MS_n": 174,
@@ -17877,7 +17977,11 @@
     "Distance_21": 150,
     "Distance_12": 11,
     "Distance_21_Tarih": "05.04",
-    "Distance_12_Tarih": "13.12"
+    "Distance_12_Tarih": "13.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": 0,
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": "08.12"
   },
   "2026-12-29|3409917": {
     "Tarih": "2026-12-29",
@@ -17890,8 +17994,8 @@
     "Acilis_MS": "2,49 / 2,89 / 2,20",
     "Kapanis_MS": "2,49 / 2,89 / 2,20",
     "Kapanis_AÜ": "1,53 / 1,82",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "286 | 10/10 | %7.0",
     "MS_AU_Kiyas": "90 | 3/1 | %4.4",
     "MS_n": 286,
@@ -17915,7 +18019,11 @@
     "Distance_21": 48,
     "Distance_12": 19,
     "Distance_21_Tarih": "27.10",
-    "Distance_12_Tarih": "26.11"
+    "Distance_12_Tarih": "26.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3472045": {
     "Tarih": "2026-12-29",
@@ -17928,8 +18036,8 @@
     "Acilis_MS": "1,66 / 3,03 / 3,17",
     "Kapanis_MS": "1,66 / 3,03 / 3,17",
     "Kapanis_AÜ": "1,74 / 1,48",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "489 | 11/11 | %4.5",
     "MS_AU_Kiyas": "117 | 6/2 | %6.8",
     "MS_n": 489,
@@ -17953,7 +18061,11 @@
     "Distance_21": 9,
     "Distance_12": 16,
     "Distance_21_Tarih": "20.12",
-    "Distance_12_Tarih": "20.12"
+    "Distance_12_Tarih": "20.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3485858": {
     "Tarih": "2026-12-29",
@@ -17966,8 +18078,8 @@
     "Acilis_MS": "1,40 / 3,08 / 4,85",
     "Kapanis_MS": "1,40 / 3,08 / 4,85",
     "Kapanis_AÜ": "1,35 / 1,96",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "115 | 7/0 | %6.1",
     "MS_AU_Kiyas": "39 | 2/0 | %5.1",
     "MS_n": 115,
@@ -17991,7 +18103,11 @@
     "Distance_21": 13,
     "Distance_12": "",
     "Distance_21_Tarih": "06.12",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414418": {
     "Tarih": "2026-12-29",
@@ -18004,8 +18120,8 @@
     "Acilis_MS": "3,04 / 2,98 / 1,72",
     "Kapanis_MS": "3,04 / 2,98 / 1,72",
     "Kapanis_AÜ": "1,56 / 1,65",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "291 | 8/10 | %6.2",
     "MS_AU_Kiyas": "105 | 2/5 | %6.7",
     "MS_n": 291,
@@ -18029,7 +18145,11 @@
     "Distance_21": 56,
     "Distance_12": 18,
     "Distance_21_Tarih": "15.11",
-    "Distance_12_Tarih": "13.12"
+    "Distance_12_Tarih": "13.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": 0,
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": "13.12"
   },
   "2026-12-29|3414317": {
     "Tarih": "2026-12-29",
@@ -18042,8 +18162,8 @@
     "Acilis_MS": "2,06 / 3,10 / 2,55",
     "Kapanis_MS": "2,06 / 3,10 / 2,55",
     "Kapanis_AÜ": "1,78 / 1,57",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "429 | 15/9 | %5.6",
     "MS_AU_Kiyas": "128 | 4/3 | %5.5",
     "MS_n": 429,
@@ -18067,7 +18187,11 @@
     "Distance_21": 29,
     "Distance_12": 0,
     "Distance_21_Tarih": "26.11",
-    "Distance_12_Tarih": "26.12"
+    "Distance_12_Tarih": "26.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3507462": {
     "Tarih": "2026-12-29",
@@ -18080,8 +18204,8 @@
     "Acilis_MS": "1,71 / 3,16 / 2,89",
     "Kapanis_MS": "1,53 / 3,47 / 3,27",
     "Kapanis_AÜ": "2,01 / 1,34",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "261 | 9/7 | %6.1",
     "MS_AU_Kiyas": "73 | 5/1 | %8.2",
     "MS_n": 261,
@@ -18105,7 +18229,11 @@
     "Distance_21": 0,
     "Distance_12": 7,
     "Distance_21_Tarih": "27.12",
-    "Distance_12_Tarih": "12.12"
+    "Distance_12_Tarih": "12.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3409919": {
     "Tarih": "2026-12-29",
@@ -18118,8 +18246,8 @@
     "Acilis_MS": "1,90 / 2,80 / 2,75",
     "Kapanis_MS": "1,95 / 2,77 / 2,68",
     "Kapanis_AÜ": "1,52 / 1,70",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "534 | 17/9 | %4.9",
     "MS_AU_Kiyas": "159 | 4/3 | %4.4",
     "MS_n": 534,
@@ -18143,7 +18271,11 @@
     "Distance_21": 25,
     "Distance_12": 6,
     "Distance_21_Tarih": "13.12",
-    "Distance_12_Tarih": "20.12"
+    "Distance_12_Tarih": "20.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414435": {
     "Tarih": "2026-12-29",
@@ -18156,8 +18288,8 @@
     "Acilis_MS": "1,65 / 2,98 / 3,25",
     "Kapanis_MS": "1,65 / 2,98 / 3,25",
     "Kapanis_AÜ": "1,51 / 1,71",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "418 | 11/11 | %5.3",
     "MS_AU_Kiyas": "107 | 3/3 | %5.6",
     "MS_n": 418,
@@ -18181,7 +18313,11 @@
     "Distance_21": 7,
     "Distance_12": 15,
     "Distance_21_Tarih": "20.12",
-    "Distance_12_Tarih": "20.12"
+    "Distance_12_Tarih": "20.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3507464": {
     "Tarih": "2026-12-29",
@@ -18194,8 +18330,8 @@
     "Acilis_MS": "1,26 / 3,56 / 5,73",
     "Kapanis_MS": "1,26 / 3,56 / 5,73",
     "Kapanis_AÜ": "1,59 / 1,61",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "103 | 5/1 | %5.8",
     "MS_AU_Kiyas": "29 | 2/0 | %6.9",
     "MS_n": 103,
@@ -18219,7 +18355,11 @@
     "Distance_21": 2,
     "Distance_12": 16,
     "Distance_21_Tarih": "18.12",
-    "Distance_12_Tarih": "20.11"
+    "Distance_12_Tarih": "20.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414337": {
     "Tarih": "2026-12-29",
@@ -18232,8 +18372,8 @@
     "Acilis_MS": "1,76 / 3,04 / 2,85",
     "Kapanis_MS": "1,76 / 3,04 / 2,85",
     "Kapanis_AÜ": "1,75 / 1,47",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "567 | 24/7 | %5.5",
     "MS_AU_Kiyas": "154 | 8/1 | %5.8",
     "MS_n": 567,
@@ -18257,7 +18397,11 @@
     "Distance_21": 13,
     "Distance_12": 22,
     "Distance_21_Tarih": "20.12",
-    "Distance_12_Tarih": "19.12"
+    "Distance_12_Tarih": "19.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414413": {
     "Tarih": "2026-12-29",
@@ -18270,8 +18414,8 @@
     "Acilis_MS": "1,73 / 2,94 / 3,03",
     "Kapanis_MS": "1,78 / 2,89 / 2,96",
     "Kapanis_AÜ": "1,53 / 1,69",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "586 | 19/11 | %5.1",
     "MS_AU_Kiyas": "199 | 5/4 | %4.5",
     "MS_n": 586,
@@ -18295,7 +18439,11 @@
     "Distance_21": 9,
     "Distance_12": 24,
     "Distance_21_Tarih": "20.12",
-    "Distance_12_Tarih": "19.12"
+    "Distance_12_Tarih": "19.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414445": {
     "Tarih": "2026-12-29",
@@ -18308,8 +18456,8 @@
     "Acilis_MS": "1,91 / 2,80 / 2,71",
     "Kapanis_MS": "1,91 / 2,80 / 2,71",
     "Kapanis_AÜ": "1,46 / 1,78",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "529 | 20/8 | %5.3",
     "MS_AU_Kiyas": "175 | 5/4 | %5.1",
     "MS_n": 529,
@@ -18333,7 +18481,11 @@
     "Distance_21": 20,
     "Distance_12": 4,
     "Distance_21_Tarih": "13.12",
-    "Distance_12_Tarih": "20.12"
+    "Distance_12_Tarih": "20.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414426": {
     "Tarih": "2026-12-29",
@@ -18346,8 +18498,8 @@
     "Acilis_MS": "2,47 / 2,97 / 2,18",
     "Kapanis_MS": "2,48 / 2,93 / 2,19",
     "Kapanis_AÜ": "1,75 / 1,59",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "294 | 8/11 | %6.5",
     "MS_AU_Kiyas": "43 | 0/2 | %4.7",
     "MS_n": 294,
@@ -18371,7 +18523,11 @@
     "Distance_21": 57,
     "Distance_12": 21,
     "Distance_21_Tarih": "27.10",
-    "Distance_12_Tarih": "28.11"
+    "Distance_12_Tarih": "28.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414335": {
     "Tarih": "2026-12-29",
@@ -18384,8 +18540,8 @@
     "Acilis_MS": "2,22 / 2,80 / 2,26",
     "Kapanis_MS": "2,22 / 2,80 / 2,26",
     "Kapanis_AÜ": "1,56 / 1,65",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "435 | 7/14 | %4.8",
     "MS_AU_Kiyas": "157 | 4/4 | %5.1",
     "MS_n": 435,
@@ -18409,7 +18565,11 @@
     "Distance_21": 78,
     "Distance_12": 24,
     "Distance_21_Tarih": "22.11",
-    "Distance_12_Tarih": "15.12"
+    "Distance_12_Tarih": "15.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414420": {
     "Tarih": "2026-12-29",
@@ -18422,8 +18582,8 @@
     "Acilis_MS": "1,65 / 3,01 / 3,22",
     "Kapanis_MS": "1,65 / 3,01 / 3,22",
     "Kapanis_AÜ": "1,60 / 1,60",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "445 | 12/10 | %4.9",
     "MS_AU_Kiyas": "161 | 5/3 | %5.0",
     "MS_n": 445,
@@ -18447,7 +18607,11 @@
     "Distance_21": 10,
     "Distance_12": 19,
     "Distance_21_Tarih": "20.12",
-    "Distance_12_Tarih": "20.12"
+    "Distance_12_Tarih": "20.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414432": {
     "Tarih": "2026-12-29",
@@ -18460,8 +18624,8 @@
     "Acilis_MS": "1,72 / 2,95 / 3,05",
     "Kapanis_MS": "1,72 / 2,95 / 3,05",
     "Kapanis_AÜ": "1,62 / 1,59",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "558 | 16/12 | %5.0",
     "MS_AU_Kiyas": "207 | 4/6 | %4.8",
     "MS_n": 558,
@@ -18485,7 +18649,11 @@
     "Distance_21": 5,
     "Distance_12": 16,
     "Distance_21_Tarih": "20.12",
-    "Distance_12_Tarih": "20.12"
+    "Distance_12_Tarih": "20.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414431": {
     "Tarih": "2026-12-29",
@@ -18498,8 +18666,8 @@
     "Acilis_MS": "2,17 / 3,09 / 2,16",
     "Kapanis_MS": "2,17 / 3,09 / 2,16",
     "Kapanis_AÜ": "1,92 / 1,37",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "428 | 14/8 | %5.1",
     "MS_AU_Kiyas": "152 | 3/4 | %4.6",
     "MS_n": 428,
@@ -18523,7 +18691,11 @@
     "Distance_21": 47,
     "Distance_12": 79,
     "Distance_21_Tarih": "05.12",
-    "Distance_12_Tarih": "08.11"
+    "Distance_12_Tarih": "08.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414399": {
     "Tarih": "2026-12-29",
@@ -18536,8 +18708,8 @@
     "Acilis_MS": "1,32 / 3,98 / 5,15",
     "Kapanis_MS": "1,32 / 3,98 / 5,15",
     "Kapanis_AÜ": "2,12 / 1,37",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "237 | 7/6 | %5.5",
     "MS_AU_Kiyas": "47 | 1/1 | %4.3",
     "MS_n": 237,
@@ -18561,7 +18733,11 @@
     "Distance_21": 17,
     "Distance_12": 6,
     "Distance_21_Tarih": "28.11",
-    "Distance_12_Tarih": "06.12"
+    "Distance_12_Tarih": "06.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414424": {
     "Tarih": "2026-12-29",
@@ -18574,8 +18750,8 @@
     "Acilis_MS": "3,28 / 3,15 / 1,59",
     "Kapanis_MS": "3,28 / 3,15 / 1,59",
     "Kapanis_AÜ": "1,78 / 1,47",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "195 | 5/5 | %5.1",
     "MS_AU_Kiyas": "68 | 2/1 | %4.4",
     "MS_n": 195,
@@ -18599,7 +18775,11 @@
     "Distance_21": 6,
     "Distance_12": 138,
     "Distance_21_Tarih": "19.12",
-    "Distance_12_Tarih": "02.05"
+    "Distance_12_Tarih": "02.05",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414429": {
     "Tarih": "2026-12-29",
@@ -18612,8 +18792,8 @@
     "Acilis_MS": "1,78 / 2,99 / 2,86",
     "Kapanis_MS": "1,78 / 2,99 / 2,86",
     "Kapanis_AÜ": "1,69 / 1,53",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "539 | 18/8 | %4.8",
     "MS_AU_Kiyas": "191 | 6/3 | %4.7",
     "MS_n": 539,
@@ -18637,7 +18817,11 @@
     "Distance_21": 14,
     "Distance_12": 26,
     "Distance_21_Tarih": "20.12",
-    "Distance_12_Tarih": "19.12"
+    "Distance_12_Tarih": "19.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": 2,
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": "19.12"
   },
   "2026-12-29|3414436": {
     "Tarih": "2026-12-29",
@@ -18650,8 +18834,8 @@
     "Acilis_MS": "1,71 / 2,96 / 3,10",
     "Kapanis_MS": "1,71 / 2,96 / 3,10",
     "Kapanis_AÜ": "1,58 / 1,63",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "600 | 14/15 | %4.8",
     "MS_AU_Kiyas": "221 | 3/7 | %4.5",
     "MS_n": 600,
@@ -18675,7 +18859,11 @@
     "Distance_21": 14,
     "Distance_12": 13,
     "Distance_21_Tarih": "19.12",
-    "Distance_12_Tarih": "20.12"
+    "Distance_12_Tarih": "20.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": 6,
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": "29.11"
   },
   "2026-12-29|3414430": {
     "Tarih": "2026-12-29",
@@ -18688,8 +18876,8 @@
     "Acilis_MS": "1,56 / 3,16 / 3,41",
     "Kapanis_MS": "1,60 / 3,09 / 3,32",
     "Kapanis_AÜ": "1,66 / 1,54",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "414 | 15/5 | %4.8",
     "MS_AU_Kiyas": "137 | 2/2 | %2.9",
     "MS_n": 414,
@@ -18713,7 +18901,11 @@
     "Distance_21": 18,
     "Distance_12": 204,
     "Distance_21_Tarih": "16.12",
-    "Distance_12_Tarih": "08.08"
+    "Distance_12_Tarih": "08.08",
+    "IYMS4_Distance_21": 2,
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "02.12",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414442": {
     "Tarih": "2026-12-29",
@@ -18726,8 +18918,8 @@
     "Acilis_MS": "6,31 / 4,35 / 1,17",
     "Kapanis_MS": "6,31 / 4,35 / 1,17",
     "Kapanis_AÜ": "1,78 / 1,45",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "55 | 0/5 | %9.1",
     "MS_AU_Kiyas": "0 | 0/0 | %0.0",
     "MS_n": 55,
@@ -18751,7 +18943,11 @@
     "Distance_21": "",
     "Distance_12": 3,
     "Distance_21_Tarih": "",
-    "Distance_12_Tarih": "28.11"
+    "Distance_12_Tarih": "28.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414402": {
     "Tarih": "2026-12-29",
@@ -18764,8 +18960,8 @@
     "Acilis_MS": "1,80 / 2,96 / 3,24",
     "Kapanis_MS": "1,80 / 2,96 / 3,24",
     "Kapanis_AÜ": "1,52 / 1,84",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "371 | 9/8 | %4.6",
     "MS_AU_Kiyas": "111 | 4/1 | %4.5",
     "MS_n": 371,
@@ -18789,7 +18985,11 @@
     "Distance_21": 34,
     "Distance_12": 1,
     "Distance_21_Tarih": "17.11",
-    "Distance_12_Tarih": "20.12"
+    "Distance_12_Tarih": "20.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414412": {
     "Tarih": "2026-12-29",
@@ -18802,8 +19002,8 @@
     "Acilis_MS": "1,76 / 3,03 / 2,87",
     "Kapanis_MS": "1,76 / 3,03 / 2,87",
     "Kapanis_AÜ": "1,80 / 1,44",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "608 | 22/10 | %5.3",
     "MS_AU_Kiyas": "167 | 4/2 | %3.6",
     "MS_n": 608,
@@ -18827,7 +19027,11 @@
     "Distance_21": 12,
     "Distance_12": 22,
     "Distance_21_Tarih": "20.12",
-    "Distance_12_Tarih": "19.12"
+    "Distance_12_Tarih": "19.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": 15,
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": "24.10"
   },
   "2026-12-29|3414427": {
     "Tarih": "2026-12-29",
@@ -18840,8 +19044,8 @@
     "Acilis_MS": "3,76 / 3,07 / 1,64",
     "Kapanis_MS": "3,74 / 3,05 / 1,65",
     "Kapanis_AÜ": "1,53 / 1,83",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "61 | 1/3 | %6.6",
     "MS_AU_Kiyas": "21 | 1/1 | %9.5",
     "MS_n": 61,
@@ -18865,7 +19069,11 @@
     "Distance_21": 13,
     "Distance_12": 34,
     "Distance_21_Tarih": "24.10",
-    "Distance_12_Tarih": "05.09"
+    "Distance_12_Tarih": "05.09",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3485851": {
     "Tarih": "2026-12-29",
@@ -18878,8 +19086,8 @@
     "Acilis_MS": "1,54 / 2,82 / 4,10",
     "Kapanis_MS": "1,54 / 2,82 / 4,10",
     "Kapanis_AÜ": "1,34 / 2,00",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "142 | 4/2 | %4.2",
     "MS_AU_Kiyas": "46 | 0/2 | %4.3",
     "MS_n": 142,
@@ -18903,7 +19111,11 @@
     "Distance_21": 49,
     "Distance_12": 59,
     "Distance_21_Tarih": "20.09",
-    "Distance_12_Tarih": "22.07"
+    "Distance_12_Tarih": "22.07",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3445002": {
     "Tarih": "2026-12-29",
@@ -18916,8 +19128,8 @@
     "Acilis_MS": "1,48 / 2,83 / 4,51",
     "Kapanis_MS": "1,48 / 2,83 / 4,51",
     "Kapanis_AÜ": "– / –",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "70 | 4/2 | %8.6",
     "MS_AU_Kiyas": "–",
     "MS_n": 70,
@@ -18941,7 +19153,11 @@
     "Distance_21": 4,
     "Distance_12": 18,
     "Distance_21_Tarih": "03.12",
-    "Distance_12_Tarih": "04.10"
+    "Distance_12_Tarih": "04.10",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414407": {
     "Tarih": "2026-12-29",
@@ -18954,8 +19170,8 @@
     "Acilis_MS": "2,82 / 2,97 / 1,96",
     "Kapanis_MS": "2,82 / 2,97 / 1,96",
     "Kapanis_AÜ": "1,59 / 1,74",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "246 | 4/7 | %4.5",
     "MS_AU_Kiyas": "75 | 2/1 | %4.0",
     "MS_n": 246,
@@ -18979,7 +19195,11 @@
     "Distance_21": 2,
     "Distance_12": 7,
     "Distance_21_Tarih": "12.12",
-    "Distance_12_Tarih": "05.12"
+    "Distance_12_Tarih": "05.12",
+    "IYMS4_Distance_21": 0,
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "12.12",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3458909": {
     "Tarih": "2026-12-29",
@@ -18992,8 +19212,8 @@
     "Acilis_MS": "2,44 / 2,79 / 2,09",
     "Kapanis_MS": "2,44 / 2,79 / 2,09",
     "Kapanis_AÜ": "1,59 / 1,61",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "406 | 10/9 | %4.7",
     "MS_AU_Kiyas": "82 | 1/2 | %3.7",
     "MS_n": 406,
@@ -19017,7 +19237,11 @@
     "Distance_21": 52,
     "Distance_12": 27,
     "Distance_21_Tarih": "29.11",
-    "Distance_12_Tarih": "08.12"
+    "Distance_12_Tarih": "08.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414409": {
     "Tarih": "2026-12-29",
@@ -19030,8 +19254,8 @@
     "Acilis_MS": "4,83 / 3,83 / 1,36",
     "Kapanis_MS": "4,83 / 3,83 / 1,36",
     "Kapanis_AÜ": "1,96 / 1,45",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "80 | 1/1 | %2.5",
     "MS_AU_Kiyas": "18 | 0/1 | %5.6",
     "MS_n": 80,
@@ -19055,7 +19279,11 @@
     "Distance_21": 13,
     "Distance_12": 71,
     "Distance_21_Tarih": "07.11",
-    "Distance_12_Tarih": "05.04"
+    "Distance_12_Tarih": "05.04",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414404": {
     "Tarih": "2026-12-29",
@@ -19068,8 +19296,8 @@
     "Acilis_MS": "2,00 / 2,98 / 2,73",
     "Kapanis_MS": "2,00 / 2,98 / 2,73",
     "Kapanis_AÜ": "1,65 / 1,68",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "359 | 9/3 | %3.3",
     "MS_AU_Kiyas": "109 | 4/1 | %4.6",
     "MS_n": 359,
@@ -19093,7 +19321,11 @@
     "Distance_21": 11,
     "Distance_12": 15,
     "Distance_21_Tarih": "07.12",
-    "Distance_12_Tarih": "29.11"
+    "Distance_12_Tarih": "29.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414415": {
     "Tarih": "2026-12-29",
@@ -19106,8 +19338,8 @@
     "Acilis_MS": "2,56 / 2,86 / 1,97",
     "Kapanis_MS": "2,56 / 2,86 / 1,97",
     "Kapanis_AÜ": "1,49 / 1,73",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "406 | 8/11 | %4.7",
     "MS_AU_Kiyas": "68 | 0/2 | %2.9",
     "MS_n": 406,
@@ -19131,7 +19363,11 @@
     "Distance_21": 19,
     "Distance_12": 54,
     "Distance_21_Tarih": "19.12",
-    "Distance_12_Tarih": "05.12"
+    "Distance_12_Tarih": "05.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414625": {
     "Tarih": "2026-12-29",
@@ -19144,8 +19380,8 @@
     "Acilis_MS": "2,03 / 2,62 / 2,68",
     "Kapanis_MS": "2,03 / 2,62 / 2,68",
     "Kapanis_AÜ": "1,29 / 2,11",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "317 | 2/8 | %3.2",
     "MS_AU_Kiyas": "96 | 1/3 | %4.2",
     "MS_n": 317,
@@ -19169,7 +19405,11 @@
     "Distance_21": 235,
     "Distance_12": 27,
     "Distance_21_Tarih": "04.04",
-    "Distance_12_Tarih": "06.12"
+    "Distance_12_Tarih": "06.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3478581": {
     "Tarih": "2026-12-29",
@@ -19182,8 +19422,8 @@
     "Acilis_MS": "1,79 / 2,77 / 3,04",
     "Kapanis_MS": "1,79 / 2,77 / 3,04",
     "Kapanis_AÜ": "1,33 / 2,02",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "484 | 9/9 | %3.7",
     "MS_AU_Kiyas": "84 | 1/2 | %3.6",
     "MS_n": 484,
@@ -19207,7 +19447,11 @@
     "Distance_21": 2,
     "Distance_12": 13,
     "Distance_21_Tarih": "20.12",
-    "Distance_12_Tarih": "19.12"
+    "Distance_12_Tarih": "19.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414401": {
     "Tarih": "2026-12-29",
@@ -19220,8 +19464,8 @@
     "Acilis_MS": "2,68 / 2,94 / 2,05",
     "Kapanis_MS": "2,68 / 2,94 / 2,05",
     "Kapanis_AÜ": "1,53 / 1,82",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "251 | 4/10 | %5.6",
     "MS_AU_Kiyas": "63 | 0/1 | %1.6",
     "MS_n": 251,
@@ -19245,7 +19489,11 @@
     "Distance_21": 58,
     "Distance_12": 1,
     "Distance_21_Tarih": "25.10",
-    "Distance_12_Tarih": "19.12"
+    "Distance_12_Tarih": "19.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": 6,
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": "25.11"
   },
   "2026-12-29|3458921": {
     "Tarih": "2026-12-29",
@@ -19258,8 +19506,8 @@
     "Acilis_MS": "1,10 / 4,70 / 8,23",
     "Kapanis_MS": "1,10 / 4,70 / 8,23",
     "Kapanis_AÜ": "1,96 / 1,35",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "68 | 1/0 | %1.5",
     "MS_AU_Kiyas": "18 | 1/0 | %5.6",
     "MS_n": 68,
@@ -19283,7 +19531,11 @@
     "Distance_21": 42,
     "Distance_12": "",
     "Distance_21_Tarih": "09.06",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414437": {
     "Tarih": "2026-12-29",
@@ -19296,8 +19548,8 @@
     "Acilis_MS": "2,74 / 3,05 / 1,80",
     "Kapanis_MS": "2,83 / 3,07 / 1,76",
     "Kapanis_AÜ": "1,71 / 1,51",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "346 | 8/17 | %7.2",
     "MS_AU_Kiyas": "79 | 2/3 | %6.3",
     "MS_n": 346,
@@ -19321,7 +19573,11 @@
     "Distance_21": 143,
     "Distance_12": 9,
     "Distance_21_Tarih": "11.10",
-    "Distance_12_Tarih": "19.12"
+    "Distance_12_Tarih": "19.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3485844": {
     "Tarih": "2026-12-29",
@@ -19334,8 +19590,8 @@
     "Acilis_MS": "1,40 / 3,20 / 4,55",
     "Kapanis_MS": "1,40 / 3,20 / 4,55",
     "Kapanis_AÜ": "1,46 / 1,78",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "209 | 5/4 | %4.3",
     "MS_AU_Kiyas": "62 | 1/1 | %3.2",
     "MS_n": 209,
@@ -19359,7 +19615,11 @@
     "Distance_21": 46,
     "Distance_12": 65,
     "Distance_21_Tarih": "07.11",
-    "Distance_12_Tarih": "23.10"
+    "Distance_12_Tarih": "23.10",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414406": {
     "Tarih": "2026-12-29",
@@ -19372,8 +19632,8 @@
     "Acilis_MS": "1,21 / 4,73 / 6,22",
     "Kapanis_MS": "1,21 / 4,73 / 6,22",
     "Kapanis_AÜ": "2,45 / 1,26",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "80 | 2/0 | %2.5",
     "MS_AU_Kiyas": "25 | 1/0 | %4.0",
     "MS_n": 80,
@@ -19397,7 +19657,11 @@
     "Distance_21": 6,
     "Distance_12": "",
     "Distance_21_Tarih": "07.12",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414439": {
     "Tarih": "2026-12-29",
@@ -19410,8 +19674,8 @@
     "Acilis_MS": "1,53 / 3,08 / 3,71",
     "Kapanis_MS": "1,53 / 3,08 / 3,71",
     "Kapanis_AÜ": "1,51 / 1,71",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "357 | 7/4 | %3.1",
     "MS_AU_Kiyas": "130 | 3/1 | %3.1",
     "MS_n": 357,
@@ -19435,7 +19699,11 @@
     "Distance_21": 37,
     "Distance_12": 75,
     "Distance_21_Tarih": "04.12",
-    "Distance_12_Tarih": "09.11"
+    "Distance_12_Tarih": "09.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414422": {
     "Tarih": "2026-12-29",
@@ -19448,8 +19716,8 @@
     "Acilis_MS": "1,52 / 3,31 / 3,49",
     "Kapanis_MS": "1,52 / 3,31 / 3,49",
     "Kapanis_AÜ": "1,90 / 1,38",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "380 | 11/2 | %3.4",
     "MS_AU_Kiyas": "110 | 2/1 | %2.7",
     "MS_n": 380,
@@ -19473,7 +19741,11 @@
     "Distance_21": 29,
     "Distance_12": 119,
     "Distance_21_Tarih": "08.12",
-    "Distance_12_Tarih": "31.10"
+    "Distance_12_Tarih": "31.10",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": 0,
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": "21.12"
   },
   "2026-12-29|3414440": {
     "Tarih": "2026-12-29",
@@ -19486,8 +19758,8 @@
     "Acilis_MS": "1,53 / 2,78 / 4,20",
     "Kapanis_MS": "1,53 / 2,78 / 4,20",
     "Kapanis_AÜ": "1,40 / 1,88",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "98 | 3/3 | %6.1",
     "MS_AU_Kiyas": "12 | 0/0 | %0.0",
     "MS_n": 98,
@@ -19511,7 +19783,11 @@
     "Distance_21": 66,
     "Distance_12": 54,
     "Distance_21_Tarih": "13.04",
-    "Distance_12_Tarih": "29.04"
+    "Distance_12_Tarih": "29.04",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3409915": {
     "Tarih": "2026-12-29",
@@ -19524,8 +19800,8 @@
     "Acilis_MS": "1,44 / 3,68 / 4,23",
     "Kapanis_MS": "1,44 / 3,68 / 4,23",
     "Kapanis_AÜ": "2,21 / 1,34",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "225 | 9/4 | %5.8",
     "MS_AU_Kiyas": "25 | 0/0 | %0.0",
     "MS_n": 225,
@@ -19549,7 +19825,11 @@
     "Distance_21": 22,
     "Distance_12": 53,
     "Distance_21_Tarih": "14.11",
-    "Distance_12_Tarih": "11.10"
+    "Distance_12_Tarih": "11.10",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414444": {
     "Tarih": "2026-12-29",
@@ -19562,8 +19842,8 @@
     "Acilis_MS": "1,49 / 3,23 / 3,74",
     "Kapanis_MS": "1,49 / 3,23 / 3,74",
     "Kapanis_AÜ": "1,67 / 1,53",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "285 | 8/5 | %4.6",
     "MS_AU_Kiyas": "86 | 1/0 | %1.2",
     "MS_n": 285,
@@ -19587,7 +19867,11 @@
     "Distance_21": 5,
     "Distance_12": 103,
     "Distance_21_Tarih": "26.12",
-    "Distance_12_Tarih": "24.10"
+    "Distance_12_Tarih": "24.10",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414408": {
     "Tarih": "2026-12-29",
@@ -19600,8 +19884,8 @@
     "Acilis_MS": "1,23 / 4,19 / 6,47",
     "Kapanis_MS": "1,23 / 4,19 / 6,47",
     "Kapanis_AÜ": "1,77 / 1,58",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "93 | 4/1 | %5.4",
     "MS_AU_Kiyas": "9 | 0/0 | %0.0",
     "MS_n": 93,
@@ -19625,7 +19909,11 @@
     "Distance_21": 16,
     "Distance_12": 0,
     "Distance_21_Tarih": "26.10",
-    "Distance_12_Tarih": "14.12"
+    "Distance_12_Tarih": "14.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414331": {
     "Tarih": "2026-12-29",
@@ -19638,8 +19926,8 @@
     "Acilis_MS": "2,44 / 2,77 / 2,09",
     "Kapanis_MS": "2,44 / 2,77 / 2,09",
     "Kapanis_AÜ": "1,42 / 1,84",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "368 | 8/8 | %4.3",
     "MS_AU_Kiyas": "99 | 0/1 | %1.0",
     "MS_n": 368,
@@ -19663,7 +19951,11 @@
     "Distance_21": 54,
     "Distance_12": 29,
     "Distance_21_Tarih": "29.11",
-    "Distance_12_Tarih": "08.12"
+    "Distance_12_Tarih": "08.12",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3507953": {
     "Tarih": "2026-12-29",
@@ -19676,8 +19968,8 @@
     "Acilis_MS": "1,71 / 2,83 / 3,23",
     "Kapanis_MS": "1,71 / 2,83 / 3,23",
     "Kapanis_AÜ": "– / –",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "436 | 8/10 | %4.1",
     "MS_AU_Kiyas": "–",
     "MS_n": 436,
@@ -19701,7 +19993,11 @@
     "Distance_21": 2,
     "Distance_12": 98,
     "Distance_21_Tarih": "20.12",
-    "Distance_12_Tarih": "08.11"
+    "Distance_12_Tarih": "08.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3409868": {
     "Tarih": "2026-12-29",
@@ -19714,8 +20010,8 @@
     "Acilis_MS": "2,84 / 2,53 / 2,00",
     "Kapanis_MS": "2,89 / 2,58 / 1,95",
     "Kapanis_AÜ": "1,27 / 2,18",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "132 | 3/4 | %5.3",
     "MS_AU_Kiyas": "48 | 2/1 | %6.2",
     "MS_n": 132,
@@ -19739,7 +20035,11 @@
     "Distance_21": 23,
     "Distance_12": 69,
     "Distance_21_Tarih": "25.11",
-    "Distance_12_Tarih": "09.05"
+    "Distance_12_Tarih": "09.05",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3485856": {
     "Tarih": "2026-12-29",
@@ -19752,8 +20052,8 @@
     "Acilis_MS": "2,44 / 2,67 / 2,16",
     "Kapanis_MS": "2,44 / 2,67 / 2,16",
     "Kapanis_AÜ": "1,29 / 2,12",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "294 | 3/3 | %2.0",
     "MS_AU_Kiyas": "56 | 1/0 | %1.8",
     "MS_n": 294,
@@ -19777,7 +20077,11 @@
     "Distance_21": 87,
     "Distance_12": 41,
     "Distance_21_Tarih": "24.10",
-    "Distance_12_Tarih": "29.11"
+    "Distance_12_Tarih": "29.11",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3472036": {
     "Tarih": "2026-12-29",
@@ -19791,7 +20095,7 @@
     "Kapanis_MS": "1,18 / 4,18 / 6,05",
     "Kapanis_AÜ": "– / –",
     "Kapanis_Saat": "2026-12-29 00:37",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "137 | 5/0 | %3.6",
     "MS_AU_Kiyas": "–",
     "MS_n": 137,
@@ -19815,7 +20119,11 @@
     "Distance_21": 38,
     "Distance_12": "",
     "Distance_21_Tarih": "26.10",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414416": {
     "Tarih": "2026-12-29",
@@ -19828,8 +20136,8 @@
     "Acilis_MS": "4,65 / 3,75 / 1,30",
     "Kapanis_MS": "4,65 / 3,75 / 1,30",
     "Kapanis_AÜ": "1,91 / 1,38",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "111 | 1/2 | %2.7",
     "MS_AU_Kiyas": "46 | 0/0 | %0.0",
     "MS_n": 111,
@@ -19853,7 +20161,11 @@
     "Distance_21": 32,
     "Distance_12": 44,
     "Distance_21_Tarih": "07.11",
-    "Distance_12_Tarih": "25.10"
+    "Distance_12_Tarih": "25.10",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414319": {
     "Tarih": "2026-12-29",
@@ -19866,8 +20178,8 @@
     "Acilis_MS": "1,38 / 3,05 / 5,14",
     "Kapanis_MS": "1,40 / 3,03 / 4,96",
     "Kapanis_AÜ": "1,35 / 1,98",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "79 | 2/0 | %2.5",
     "MS_AU_Kiyas": "31 | 1/0 | %3.2",
     "MS_n": 79,
@@ -19891,7 +20203,11 @@
     "Distance_21": 14,
     "Distance_12": "",
     "Distance_21_Tarih": "07.11",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3411892": {
     "Tarih": "2026-12-29",
@@ -19904,8 +20220,8 @@
     "Acilis_MS": "1,90 / 2,37 / 3,35",
     "Kapanis_MS": "1,92 / 2,39 / 3,24",
     "Kapanis_AÜ": "1,15 / 2,63",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "87 | 0/0 | %0.0",
     "MS_AU_Kiyas": "8 | 0/0 | %0.0",
     "MS_n": 87,
@@ -19929,7 +20245,11 @@
     "Distance_21": "",
     "Distance_12": "",
     "Distance_21_Tarih": "",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414320": {
     "Tarih": "2026-12-29",
@@ -19942,8 +20262,8 @@
     "Acilis_MS": "3,07 / 2,58 / 1,87",
     "Kapanis_MS": "3,07 / 2,58 / 1,87",
     "Kapanis_AÜ": "1,24 / 2,24",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "99 | 1/0 | %1.0",
     "MS_AU_Kiyas": "17 | 0/0 | %0.0",
     "MS_n": 99,
@@ -19967,7 +20287,11 @@
     "Distance_21": 24,
     "Distance_12": "",
     "Distance_21_Tarih": "22.11",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3485859": {
     "Tarih": "2026-12-29",
@@ -19980,8 +20304,8 @@
     "Acilis_MS": "3,80 / 2,85 / 1,58",
     "Kapanis_MS": "3,80 / 2,85 / 1,58",
     "Kapanis_AÜ": "– / –",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "64 | 0/0 | %0.0",
     "MS_AU_Kiyas": "–",
     "MS_n": 64,
@@ -20005,7 +20329,11 @@
     "Distance_21": "",
     "Distance_12": "",
     "Distance_21_Tarih": "",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3485853": {
     "Tarih": "2026-12-29",
@@ -20018,8 +20346,8 @@
     "Acilis_MS": "1,43 / 2,87 / 4,93",
     "Kapanis_MS": "1,43 / 2,87 / 4,93",
     "Kapanis_AÜ": "– / –",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "58 | 0/0 | %0.0",
     "MS_AU_Kiyas": "–",
     "MS_n": 58,
@@ -20043,7 +20371,11 @@
     "Distance_21": "",
     "Distance_12": "",
     "Distance_21_Tarih": "",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414325": {
     "Tarih": "2026-12-29",
@@ -20056,8 +20388,8 @@
     "Acilis_MS": "3,99 / 2,68 / 1,60",
     "Kapanis_MS": "3,99 / 2,68 / 1,60",
     "Kapanis_AÜ": "1,28 / 2,15",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "27 | 0/0 | %0.0",
     "MS_AU_Kiyas": "15 | 0/0 | %0.0",
     "MS_n": 27,
@@ -20081,7 +20413,11 @@
     "Distance_21": "",
     "Distance_12": "",
     "Distance_21_Tarih": "",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3458899": {
     "Tarih": "2026-12-29",
@@ -20094,8 +20430,8 @@
     "Acilis_MS": "1,23 / 3,33 / 7,39",
     "Kapanis_MS": "1,23 / 3,37 / 7,07",
     "Kapanis_AÜ": "1,29 / 2,10",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "21 | 0/0 | %0.0",
     "MS_AU_Kiyas": "9 | 0/0 | %0.0",
     "MS_n": 21,
@@ -20119,7 +20455,11 @@
     "Distance_21": "",
     "Distance_12": "",
     "Distance_21_Tarih": "",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3458898": {
     "Tarih": "2026-12-29",
@@ -20132,8 +20472,8 @@
     "Acilis_MS": "3,87 / 2,50 / 1,70",
     "Kapanis_MS": "3,63 / 2,56 / 1,72",
     "Kapanis_AÜ": "1,28 / 2,14",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "23 | 0/1 | %4.3",
     "MS_AU_Kiyas": "6 | 0/0 | %0.0",
     "MS_n": 23,
@@ -20157,7 +20497,11 @@
     "Distance_21": "",
     "Distance_12": 12,
     "Distance_21_Tarih": "",
-    "Distance_12_Tarih": "21.04"
+    "Distance_12_Tarih": "21.04",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3485845": {
     "Tarih": "2026-12-29",
@@ -20170,8 +20514,8 @@
     "Acilis_MS": "1,17 / 3,46 / 9,22",
     "Kapanis_MS": "1,17 / 3,46 / 9,22",
     "Kapanis_AÜ": "1,32 / 2,03",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "1 | 0/0 | %0.0",
     "MS_AU_Kiyas": "1 | 0/0 | %0.0",
     "MS_n": 1,
@@ -20195,7 +20539,11 @@
     "Distance_21": "",
     "Distance_12": "",
     "Distance_21_Tarih": "",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3414326": {
     "Tarih": "2026-12-29",
@@ -20208,8 +20556,8 @@
     "Acilis_MS": "– / – / –",
     "Kapanis_MS": "– / – / –",
     "Kapanis_AÜ": "1,60 / 1,60",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "0 | 0/0 | %0.0",
     "MS_AU_Kiyas": "–",
     "MS_n": 0,
@@ -20233,7 +20581,11 @@
     "Distance_21": "",
     "Distance_12": "",
     "Distance_21_Tarih": "",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   },
   "2026-12-29|3505007": {
     "Tarih": "2026-12-29",
@@ -20246,8 +20598,8 @@
     "Acilis_MS": "– / – / –",
     "Kapanis_MS": "– / – / –",
     "Kapanis_AÜ": "– / –",
-    "Kapanis_Saat": "2026-12-29 01:59",
-    "Son_Tarama": "2026-12-29 01:59",
+    "Kapanis_Saat": "2026-12-29 02:03",
+    "Son_Tarama": "2026-12-29 02:03",
     "MS_Kiyas": "0 | 0/0 | %0.0",
     "MS_AU_Kiyas": "–",
     "MS_n": 0,
@@ -20271,6 +20623,10 @@
     "Distance_21": "",
     "Distance_12": "",
     "Distance_21_Tarih": "",
-    "Distance_12_Tarih": ""
+    "Distance_12_Tarih": "",
+    "IYMS4_Distance_21": "",
+    "IYMS4_Distance_12": "",
+    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_12_Tarih": ""
   }
 }
