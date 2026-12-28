@@ -895,7 +895,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "28.12 21:06",
+      "son_gorulme": "28.12 21:34",
       "ko_iso": "2026-12-28T21:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3433,7 +3433,7 @@
       ],
       "ms_ready": false,
       "kaynak": "Nesine",
-      "son_gorulme": "28.12 21:06",
+      "son_gorulme": "28.12 21:34",
       "ko_iso": "2026-12-28T23:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -5871,5 +5871,5 @@
       "p_au": 14.7
     }
   },
-  "last_run": "2026-12-28 21:05"
+  "last_run": "2026-12-28 21:33"
 }
