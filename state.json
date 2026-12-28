@@ -1,45 +1,5 @@
 {
   "cache": {
-    "3409853": {
-      "code": "3409853",
-      "home": "Melbourne City",
-      "away": "Auckland",
-      "title": "Melbourne City - Auckland",
-      "home_n": "melbourne city",
-      "away_n": "auckland",
-      "date": "2026-12-27",
-      "time": "10:00",
-      "lig": "Avustralya A-Ligi",
-      "odds": {
-        "ms1": 1.6,
-        "msx": 3.31,
-        "ms2": 3.61,
-        "a25": 1.77,
-        "u25": 1.58,
-        "kgv": 1.53,
-        "kgy": 1.83,
-        "iy1": 2.13,
-        "iyx": 2.05,
-        "iy2": 4.1
-      },
-      "odds9": [
-        2.42,
-        13.55,
-        34.5,
-        4.43,
-        5.08,
-        8.21,
-        22.7,
-        14.65,
-        6.24
-      ],
-      "ms_ready": true,
-      "kaynak": "Nesine",
-      "son_gorulme": "27.12 09:24",
-      "ko_iso": "2026-12-27T10:00:00+03:00",
-      "flags_h": [],
-      "flags_a": []
-    },
     "3409854": {
       "code": "3409854",
       "home": "Adelaide Utd",
@@ -3433,7 +3393,7 @@
       ],
       "ms_ready": false,
       "kaynak": "Nesine",
-      "son_gorulme": "28.12 21:53",
+      "son_gorulme": "28.12 22:40",
       "ko_iso": "2026-12-28T23:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -5871,5 +5831,5 @@
       "p_au": 14.7
     }
   },
-  "last_run": "2026-12-28 21:53"
+  "last_run": "2026-12-28 22:40"
 }
