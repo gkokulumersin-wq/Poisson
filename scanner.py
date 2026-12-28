@@ -1447,7 +1447,7 @@ tr:hover td{filter:brightness(.98)}
 .mcell{font-weight:700;white-space:normal;min-width:190px}
 .badge{display:inline-block;background:var(--warn);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-right:5px;vertical-align:middle}
 .dist-sep{color:#8b8983;margin:0 2px}
-.dist-red{display:inline-block;background:#fee2e2;color:#991b1b;padding:0 4px;border-radius:5px;font-weight:800;white-space:nowrap}
+.dist-red{display:inline-block;background:#fee2e2;color:#991b1b;padding:0 4px;border-radius:5px;font-weight:400;white-space:nowrap}
 .dist-wrap{display:inline-flex;gap:4px;align-items:center;white-space:nowrap;font-size:11.5px}
 .cards{display:none;flex-direction:column;gap:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
