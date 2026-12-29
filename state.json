@@ -2355,7 +2355,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T23:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -2585,7 +2585,7 @@
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -2835,7 +2835,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -2875,7 +2875,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -2915,7 +2915,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T23:15:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -2955,7 +2955,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -2995,7 +2995,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3075,7 +3075,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3115,7 +3115,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3155,7 +3155,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3171,31 +3171,31 @@
       "time": "22:45",
       "lig": "İngiltere Championship",
       "odds": {
-        "ms1": 2.58,
-        "msx": 3.04,
-        "ms2": 2.06,
+        "ms1": 2.66,
+        "msx": 3.0,
+        "ms2": 2.03,
         "a25": 1.72,
         "u25": 1.61,
-        "kgv": 1.48,
+        "kgv": 1.47,
         "kgy": 1.9,
-        "iy1": 3.16,
+        "iy1": 3.22,
         "iyx": 1.98,
-        "iy2": 2.63
+        "iy2": 2.59
       },
       "odds9": [
-        4.28,
-        13.05,
+        4.4,
+        12.85,
         25.5,
-        6.26,
-        4.72,
-        5.27,
-        30.0,
-        12.75,
-        3.27
+        6.42,
+        4.66,
+        5.25,
+        30.5,
+        12.5,
+        3.21
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3235,7 +3235,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [
         "WOMEN"
@@ -3277,7 +3277,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3317,7 +3317,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3357,7 +3357,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3376,28 +3376,28 @@
         "ms1": 1.8,
         "msx": 3.02,
         "ms2": 2.78,
-        "a25": 1.79,
-        "u25": 1.45,
-        "kgv": 1.37,
-        "kgy": 1.93,
-        "iy1": 2.28,
-        "iyx": 2.0,
-        "iy2": 3.24
+        "a25": 1.76,
+        "u25": 1.47,
+        "kgv": 1.39,
+        "kgy": 1.9,
+        "iy1": 2.29,
+        "iyx": 1.98,
+        "iy2": 3.26
       },
       "odds9": [
-        2.84,
-        12.3,
-        30.5,
-        5.0,
-        5.0,
-        6.98,
+        2.85,
+        12.45,
+        31.0,
+        4.96,
+        4.96,
+        6.93,
         23.15,
-        12.9,
-        4.77
+        13.05,
+        4.78
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3437,7 +3437,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3477,7 +3477,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3496,28 +3496,28 @@
         "ms1": 2.62,
         "msx": 2.74,
         "ms2": 1.99,
-        "a25": 1.41,
-        "u25": 1.85,
-        "kgv": 1.63,
-        "kgy": 1.58,
-        "iy1": 3.3,
-        "iyx": 1.77,
-        "iy2": 2.63
+        "a25": 1.39,
+        "u25": 1.89,
+        "kgv": 1.65,
+        "kgy": 1.55,
+        "iy1": 3.33,
+        "iyx": 1.76,
+        "iy2": 2.65
       },
       "odds9": [
-        4.62,
-        13.8,
-        29.0,
-        6.09,
-        4.06,
-        4.91,
+        4.64,
+        14.0,
+        29.5,
+        6.04,
+        4.03,
+        4.87,
         34.5,
-        13.4,
-        3.33
+        13.6,
+        3.34
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3557,7 +3557,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3597,7 +3597,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3637,7 +3637,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3653,31 +3653,31 @@
       "time": "23:00",
       "lig": "",
       "odds": {
-        "ms1": 1.29,
-        "msx": 3.76,
-        "ms2": 4.75,
+        "ms1": 1.31,
+        "msx": 3.78,
+        "ms2": 4.56,
         "a25": 2.04,
         "u25": 1.32,
-        "kgv": 1.42,
+        "kgv": 1.41,
         "kgy": 1.84,
-        "iy1": 1.69,
-        "iyx": 2.25,
-        "iy2": 4.78
+        "iy1": 1.71,
+        "iyx": 2.23,
+        "iy2": 4.66
       },
       "odds9": [
-        1.85,
-        14.6,
+        1.89,
+        14.75,
         34.5,
-        4.16,
-        6.32,
-        11.45,
-        19.85,
-        16.45,
-        8.66
+        4.15,
+        6.37,
+        11.0,
+        19.65,
+        16.4,
+        8.28
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3717,7 +3717,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3757,7 +3757,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3797,7 +3797,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3877,7 +3877,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -3917,7 +3917,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T23:15:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4037,7 +4037,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4077,7 +4077,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4117,7 +4117,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4133,31 +4133,31 @@
       "time": "22:45",
       "lig": "",
       "odds": {
-        "ms1": 2.47,
+        "ms1": 2.54,
         "msx": 3.18,
-        "ms2": 1.9,
+        "ms2": 1.85,
         "a25": 2.1,
         "u25": 1.29,
-        "kgv": 1.25,
+        "kgv": 1.26,
         "kgy": 2.21,
-        "iy1": 2.88,
+        "iy1": 2.94,
         "iyx": 2.12,
-        "iy2": 2.33
+        "iy2": 2.29
       },
       "odds9": [
-        4.08,
-        12.45,
-        21.85,
-        6.65,
+        4.22,
+        12.5,
+        21.45,
+        6.8,
         5.63,
-        5.42,
-        25.5,
-        12.15,
-        2.98
+        5.34,
+        26.0,
+        12.1,
+        2.9
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4197,7 +4197,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4237,7 +4237,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4277,7 +4277,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4317,7 +4317,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4357,7 +4357,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4397,7 +4397,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4437,7 +4437,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4477,7 +4477,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4547,7 +4547,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4587,7 +4587,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4603,31 +4603,31 @@
       "time": "22:45",
       "lig": "",
       "odds": {
-        "ms1": 1.75,
-        "msx": 3.12,
-        "ms2": 2.8,
+        "ms1": 1.81,
+        "msx": 3.1,
+        "ms2": 2.69,
         "a25": 1.91,
         "u25": 1.38,
-        "kgv": 1.33,
-        "kgy": 2.02,
-        "iy1": 2.21,
-        "iyx": 2.06,
-        "iy2": 3.23
+        "kgv": 1.32,
+        "kgy": 2.03,
+        "iy1": 2.27,
+        "iyx": 2.05,
+        "iy2": 3.13
       },
       "odds9": [
-        2.73,
-        12.35,
-        29.5,
-        4.98,
-        5.31,
-        7.17,
-        21.85,
-        12.95,
-        4.79
+        2.83,
+        12.2,
+        28.5,
+        5.1,
+        5.27,
+        6.95,
+        22.3,
+        12.75,
+        4.58
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4667,7 +4667,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -4707,7 +4707,7 @@
       ],
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -5367,7 +5367,7 @@
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "29.12 22:32",
+      "son_gorulme": "29.12 22:36",
       "ko_iso": "2026-12-29T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -6233,10 +6233,10 @@
       "p_au": 10.0
     },
     "2026-12-29|3414405": {
-      "ts": "2026-12-29 21:53",
+      "ts": "2026-12-29 22:36",
       "title": "Birmingham - Cardiff City",
       "p_ms": 10.8,
-      "p_au": 0.0
+      "p_au": 8.3
     },
     "2026-12-29|3414407": {
       "ts": "2026-12-29 22:32",
@@ -6245,7 +6245,7 @@
       "p_au": 10.8
     }
   },
-  "last_run": "2026-12-29 22:32",
+  "last_run": "2026-12-29 22:36",
   "profile_catalog": {
     "cutoff": "2026-12-28",
     "archive_n": 3290,
