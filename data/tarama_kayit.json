@@ -26660,26 +26660,26 @@
     "Alarm": 1,
     "Acilis_MS": "2,20 / 3,35 / 2,23",
     "Kapanis_MS": "2,18 / 3,34 / 2,26",
-    "Kapanis_AÜ": "2,56 / 1,23",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_AÜ": "2,54 / 1,24",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "157 | 4/10 | %8.9",
-    "MS_AU_Kiyas": "8 | 0/0 | %0.0",
+    "MS_AU_Kiyas": "12 | 0/1 | %8.3",
     "MS_n": 157,
     "MS_Pct": 8.9,
-    "MS_AU_n": 8,
-    "MS_AU_Pct": 0.0,
-    "MS_AU_KG_IY_Kiyas": "1 | 0/0 | %0.0",
-    "MS_AU_KG_IY_n": 1,
+    "MS_AU_n": 12,
+    "MS_AU_Pct": 8.3,
+    "MS_AU_KG_IY_Kiyas": "3 | 0/0 | %0.0",
+    "MS_AU_KG_IY_n": 3,
     "MS_AU_KG_IY_Pct": 0.0,
     "IYMS_2_Kiyas": "1 | 0/0 | %0.0",
     "IYMS_2_n": 1,
     "IYMS_2_Pct": 0.0,
-    "IYMS_4_Kiyas": "2 | 0/0 | %0.0",
-    "IYMS_4_n": 2,
+    "IYMS_4_Kiyas": "3 | 0/0 | %0.0",
+    "IYMS_4_n": 3,
     "IYMS_4_Pct": 0.0,
-    "Kiyas_Pct": "%8.9 vs %0.0 vs %0.0 (tam-MS -8.9p)",
-    "MS_AU_Toplam": 8.9,
+    "Kiyas_Pct": "%8.9 vs %8.3 vs %0.0 (tam-MS -8.9p)",
+    "MS_AU_Toplam": 17.3,
     "2/1": "4 (%2.5) | @22,30 (%3.4, -0.8p)",
     "1/2": "10 (%6.4) | @22,70 (%3.3, +3.1p)",
     "2/1+1/2 %": 8.9,
@@ -26693,31 +26693,31 @@
     "IYMS4_Distance_12_Tarih": "",
     "MS_AU_Distance_21": "",
     "MS_AU_Distance_21_Tarih": "",
-    "MS_AU_Distance_12": "",
-    "MS_AU_Distance_12_Tarih": "",
+    "MS_AU_Distance_12": 5,
+    "MS_AU_Distance_12_Tarih": "05.09",
     "MS_AU_KG_IY_Distance_21": "",
     "MS_AU_KG_IY_Distance_21_Tarih": "",
     "MS_AU_KG_IY_Distance_12": "",
     "MS_AU_KG_IY_Distance_12_Tarih": "",
     "Consensus": {
-      "text": "1/2 · 1/4 · 3 nötr",
+      "text": "1/2 · 2/4 · 2 nötr",
       "direction": "1/2",
-      "count": 1,
+      "count": 2,
       "c21": 0,
-      "c12": 1,
-      "neutral": 3,
+      "c12": 2,
+      "neutral": 2,
       "missing": 0,
       "unanimous": false,
       "votes": {
         "MS": "1/2",
-        "MS+AÜ": "nötr",
+        "MS+AÜ": "1/2",
         "MS+AÜ+KG+İY": "nötr",
         "İY/MS %4": "nötr"
       }
     },
     "Consensus_Yon": "1/2",
-    "Consensus_Adet": 1,
-    "Consensus_Metin": "1/2 · 1/4 · 3 nötr",
+    "Consensus_Adet": 2,
+    "Consensus_Metin": "1/2 · 2/4 · 2 nötr",
     "Profil": {
       "status": "no_match",
       "version": "v1:2026-12-28:15:20:3:10:851a88007d76",
@@ -26733,16 +26733,16 @@
     "Profil_5_Eslesme": false,
     "Profil_Odds9": [
       3.34,
-      11.75,
-      22.7,
-      6.21,
-      6.03,
-      6.36,
-      22.3,
       11.8,
-      3.47
+      22.7,
+      6.19,
+      6.01,
+      6.35,
+      22.3,
+      11.85,
+      3.48
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3416314": {
     "Tarih": "2026-12-30",
@@ -26755,8 +26755,8 @@
     "Acilis_MS": "4,93 / 4,42 / 1,29",
     "Kapanis_MS": "4,95 / 4,45 / 1,29",
     "Kapanis_AÜ": "2,78 / 1,19",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "31 | 1/1 | %6.5",
     "MS_AU_Kiyas": "6 | 0/1 | %16.7",
     "MS_n": 31,
@@ -26836,7 +26836,7 @@
       15.05,
       1.78
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3416317": {
     "Tarih": "2026-12-30",
@@ -26849,8 +26849,8 @@
     "Acilis_MS": "4,53 / 3,94 / 1,38",
     "Kapanis_MS": "4,10 / 3,85 / 1,43",
     "Kapanis_AÜ": "2,30 / 1,30",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "70 | 1/5 | %8.6",
     "MS_AU_Kiyas": "19 | 1/0 | %5.3",
     "MS_n": 70,
@@ -26930,7 +26930,7 @@
       13.85,
       2.05
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3416293": {
     "Tarih": "2026-12-30",
@@ -27111,8 +27111,8 @@
     "Acilis_MS": "6,49 / 4,37 / 1,16",
     "Kapanis_MS": "5,32 / 4,16 / 1,22",
     "Kapanis_AÜ": "– / –",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "72 | 0/4 | %5.6",
     "MS_AU_Kiyas": "–",
     "MS_n": 72,
@@ -27182,7 +27182,7 @@
     "Profil_4_Eslesme": false,
     "Profil_5_Eslesme": false,
     "Profil_Odds9": null,
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3416312": {
     "Tarih": "2026-12-30",
@@ -27195,8 +27195,8 @@
     "Acilis_MS": "1,50 / 3,52 / 4,00",
     "Kapanis_MS": "1,55 / 3,41 / 3,80",
     "Kapanis_AÜ": "1,93 / 1,47",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "288 | 8/4 | %4.2",
     "MS_AU_Kiyas": "77 | 3/2 | %6.5",
     "MS_n": 288,
@@ -27276,7 +27276,7 @@
       14.4,
       6.52
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3416315": {
     "Tarih": "2026-12-30",
@@ -27289,8 +27289,8 @@
     "Acilis_MS": "1,88 / 3,26 / 2,76",
     "Kapanis_MS": "1,88 / 3,26 / 2,76",
     "Kapanis_AÜ": "2,02 / 1,41",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "323 | 12/11 | %7.1",
     "MS_AU_Kiyas": "126 | 4/6 | %7.9",
     "MS_n": 323,
@@ -27459,7 +27459,7 @@
       12.85,
       4.53
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3416407": {
     "Tarih": "2026-12-30",
@@ -27470,65 +27470,65 @@
     "Tolerans": "%4",
     "Alarm": 0,
     "Acilis_MS": "1,84 / 3,10 / 2,98",
-    "Kapanis_MS": "1,70 / 3,22 / 3,30",
+    "Kapanis_MS": "1,69 / 3,24 / 3,34",
     "Kapanis_AÜ": "1,86 / 1,51",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
-    "MS_Kiyas": "308 | 14/3 | %5.5",
-    "MS_AU_Kiyas": "95 | 3/0 | %3.2",
-    "MS_n": 308,
-    "MS_Pct": 5.5,
-    "MS_AU_n": 95,
-    "MS_AU_Pct": 3.2,
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
+    "MS_Kiyas": "288 | 13/3 | %5.6",
+    "MS_AU_Kiyas": "86 | 3/1 | %4.7",
+    "MS_n": 288,
+    "MS_Pct": 5.6,
+    "MS_AU_n": 86,
+    "MS_AU_Pct": 4.7,
     "MS_AU_KG_IY_Kiyas": "16 | 0/0 | %0.0",
     "MS_AU_KG_IY_n": 16,
     "MS_AU_KG_IY_Pct": 0.0,
-    "IYMS_2_Kiyas": "–",
-    "IYMS_2_n": 0,
-    "IYMS_2_Pct": "",
-    "IYMS_4_Kiyas": "20 | 0/0 | %0.0",
-    "IYMS_4_n": 20,
-    "IYMS_4_Pct": 0.0,
-    "Kiyas_Pct": "%5.5 vs %3.2 vs %0.0 (tam-MS -5.5p)",
-    "MS_AU_Toplam": 8.7,
-    "2/1": "14 (%4.5) | @22,70 (%3.3, +1.2p)",
-    "1/2": "3 (%1.0) | @34,50 (%2.2, -1.2p)",
-    "2/1+1/2 %": 5.5,
-    "Distance_21": 15,
-    "Distance_12": 172,
+    "IYMS_2_Kiyas": "2 | 0/0 | %0.0",
+    "IYMS_2_n": 2,
+    "IYMS_2_Pct": 0.0,
+    "IYMS_4_Kiyas": "17 | 1/0 | %5.9",
+    "IYMS_4_n": 17,
+    "IYMS_4_Pct": 5.9,
+    "Kiyas_Pct": "%5.6 vs %4.7 vs %0.0 (tam-MS -5.6p)",
+    "MS_AU_Toplam": 10.2,
+    "2/1": "13 (%4.5) | @22,30 (%3.4, +1.1p)",
+    "1/2": "3 (%1.0) | @34,50 (%2.2, -1.1p)",
+    "2/1+1/2 %": 5.6,
+    "Distance_21": 18,
+    "Distance_12": 81,
     "Distance_21_Tarih": "02.12",
-    "Distance_12_Tarih": "29.08",
-    "IYMS4_Distance_21": "",
+    "Distance_12_Tarih": "10.10",
+    "IYMS4_Distance_21": 9,
     "IYMS4_Distance_12": "",
-    "IYMS4_Distance_21_Tarih": "",
+    "IYMS4_Distance_21_Tarih": "02.12",
     "IYMS4_Distance_12_Tarih": "",
-    "MS_AU_Distance_21": 64,
-    "MS_AU_Distance_21_Tarih": "07.08",
-    "MS_AU_Distance_12": "",
-    "MS_AU_Distance_12_Tarih": "",
+    "MS_AU_Distance_21": 60,
+    "MS_AU_Distance_21_Tarih": "08.08",
+    "MS_AU_Distance_12": 22,
+    "MS_AU_Distance_12_Tarih": "10.10",
     "MS_AU_KG_IY_Distance_21": "",
     "MS_AU_KG_IY_Distance_21_Tarih": "",
     "MS_AU_KG_IY_Distance_12": "",
     "MS_AU_KG_IY_Distance_12_Tarih": "",
     "Consensus": {
-      "text": "2/1 · 2/4 · 2 nötr",
+      "text": "2/1 · 3/4 · 1 nötr",
       "direction": "2/1",
-      "count": 2,
-      "c21": 2,
+      "count": 3,
+      "c21": 3,
       "c12": 0,
-      "neutral": 2,
+      "neutral": 1,
       "missing": 0,
       "unanimous": false,
       "votes": {
         "MS": "2/1",
         "MS+AÜ": "2/1",
         "MS+AÜ+KG+İY": "nötr",
-        "İY/MS %4": "nötr"
+        "İY/MS %4": "2/1"
       }
     },
     "Consensus_Yon": "2/1",
-    "Consensus_Adet": 2,
-    "Consensus_Metin": "2/1 · 2/4 · 2 nötr",
+    "Consensus_Adet": 3,
+    "Consensus_Metin": "2/1 · 3/4 · 1 nötr",
     "Profil": {
       "status": "no_match",
       "version": "v1:2026-12-28:15:20:3:10:851a88007d76",
@@ -27543,17 +27543,17 @@
     "Profil_4_Eslesme": false,
     "Profil_5_Eslesme": false,
     "Profil_Odds9": [
-      2.56,
-      12.7,
+      2.54,
+      12.8,
       34.5,
-      4.73,
-      5.11,
-      7.83,
-      22.7,
-      13.6,
-      5.59
+      4.71,
+      5.13,
+      7.87,
+      22.3,
+      13.7,
+      5.65
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3314699": {
     "Tarih": "2026-12-30",
@@ -27650,8 +27650,8 @@
     "Acilis_MS": "2,26 / 2,98 / 2,36",
     "Kapanis_MS": "2,37 / 2,99 / 2,25",
     "Kapanis_AÜ": "1,68 / 1,65",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "308 | 12/12 | %7.8",
     "MS_AU_Kiyas": "99 | 2/4 | %6.1",
     "MS_n": 308,
@@ -27731,7 +27731,7 @@
       12.75,
       3.64
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3416414": {
     "Tarih": "2026-12-30",
@@ -27828,8 +27828,8 @@
     "Acilis_MS": "1,95 / 3,21 / 2,66",
     "Kapanis_MS": "1,96 / 3,11 / 2,69",
     "Kapanis_AÜ": "1,71 / 1,62",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "461 | 18/9 | %5.9",
     "MS_AU_Kiyas": "81 | 1/0 | %1.2",
     "MS_n": 461,
@@ -27909,7 +27909,7 @@
       13.5,
       4.5
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3416288": {
     "Tarih": "2026-12-30",
@@ -28184,8 +28184,8 @@
     "Acilis_MS": "1,96 / 2,88 / 2,57",
     "Kapanis_MS": "1,96 / 2,86 / 2,59",
     "Kapanis_AÜ": "1,65 / 1,56",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "581 | 17/9 | %4.5",
     "MS_AU_Kiyas": "173 | 5/1 | %3.5",
     "MS_n": 581,
@@ -28255,7 +28255,7 @@
     "Profil_4_Eslesme": false,
     "Profil_5_Eslesme": false,
     "Profil_Odds9": null,
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3478567": {
     "Tarih": "2026-12-30",
@@ -28352,8 +28352,8 @@
     "Acilis_MS": "1,39 / 3,78 / 4,60",
     "Kapanis_MS": "1,31 / 3,94 / 5,38",
     "Kapanis_AÜ": "1,88 / 1,49",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "212 | 10/3 | %6.1",
     "MS_AU_Kiyas": "55 | 2/0 | %3.6",
     "MS_n": 212,
@@ -28433,7 +28433,7 @@
       17.9,
       9.56
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3409924": {
     "Tarih": "2026-12-30",
@@ -28447,7 +28447,7 @@
     "Kapanis_MS": "2,01 / 3,03 / 2,38",
     "Kapanis_AÜ": "1,85 / 1,41",
     "Kapanis_Saat": "2026-12-30 20:56",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "539 | 17/24 | %7.6",
     "MS_AU_Kiyas": "133 | 1/9 | %7.5",
     "MS_n": 539,
@@ -29370,8 +29370,8 @@
     "Acilis_MS": "1,50 / 2,93 / 4,18",
     "Kapanis_MS": "1,64 / 2,62 / 3,94",
     "Kapanis_AÜ": "1,22 / 2,34",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "109 | 0/1 | %0.9",
     "MS_AU_Kiyas": "14 | 0/0 | %0.0",
     "MS_n": 109,
@@ -29441,7 +29441,7 @@
     "Profil_4_Eslesme": false,
     "Profil_5_Eslesme": false,
     "Profil_Odds9": null,
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3458904": {
     "Tarih": "2026-12-30",
@@ -29454,8 +29454,8 @@
     "Acilis_MS": "1,26 / 3,29 / 6,62",
     "Kapanis_MS": "1,27 / 3,37 / 6,08",
     "Kapanis_AÜ": "1,35 / 1,98",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "54 | 1/0 | %1.9",
     "MS_AU_Kiyas": "18 | 0/0 | %0.0",
     "MS_n": 54,
@@ -29525,7 +29525,7 @@
     "Profil_4_Eslesme": false,
     "Profil_5_Eslesme": false,
     "Profil_Odds9": null,
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3416415": {
     "Tarih": "2026-12-30",
@@ -29538,8 +29538,8 @@
     "Acilis_MS": "2,37 / 3,10 / 1,99",
     "Kapanis_MS": "2,35 / 3,02 / 2,04",
     "Kapanis_AÜ": "1,82 / 1,43",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "498 | 12/13 | %5.0",
     "MS_AU_Kiyas": "139 | 6/4 | %7.2",
     "MS_n": 498,
@@ -29619,7 +29619,7 @@
       12.35,
       3.3
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3438683": {
     "Tarih": "2026-12-30",
@@ -29801,7 +29801,7 @@
     "Kapanis_MS": "3,49 / 2,72 / 1,69",
     "Kapanis_AÜ": "1,39 / 1,90",
     "Kapanis_Saat": "2026-12-30 20:56",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "62 | 0/0 | %0.0",
     "MS_AU_Kiyas": "15 | 0/0 | %0.0",
     "MS_n": 62,
@@ -29966,16 +29966,16 @@
     "Tolerans": "%4",
     "Alarm": 0,
     "Acilis_MS": "3,76 / 3,55 / 1,53",
-    "Kapanis_MS": "3,77 / 3,52 / 1,53",
+    "Kapanis_MS": "3,74 / 3,47 / 1,55",
     "Kapanis_AÜ": "2,02 / 1,41",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
-    "MS_Kiyas": "137 | 2/4 | %4.4",
-    "MS_AU_Kiyas": "51 | 0/1 | %2.0",
-    "MS_n": 137,
-    "MS_Pct": 4.4,
-    "MS_AU_n": 51,
-    "MS_AU_Pct": 2.0,
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
+    "MS_Kiyas": "105 | 2/6 | %7.6",
+    "MS_AU_Kiyas": "38 | 0/1 | %2.6",
+    "MS_n": 105,
+    "MS_Pct": 7.6,
+    "MS_AU_n": 38,
+    "MS_AU_Pct": 2.6,
     "MS_AU_KG_IY_Kiyas": "4 | 0/0 | %0.0",
     "MS_AU_KG_IY_n": 4,
     "MS_AU_KG_IY_Pct": 0.0,
@@ -29985,13 +29985,13 @@
     "IYMS_4_Kiyas": "2 | 0/0 | %0.0",
     "IYMS_4_n": 2,
     "IYMS_4_Pct": 0.0,
-    "Kiyas_Pct": "%4.4 vs %2.0 vs %0.0 (tam-MS -4.4p)",
-    "MS_AU_Toplam": 6.3,
-    "2/1": "2 (%1.5) | @34,50 (%2.2, -0.7p)",
-    "1/2": "4 (%2.9) | @20,85 (%3.6, -0.7p)",
-    "2/1+1/2 %": 4.4,
-    "Distance_21": 50,
-    "Distance_12": 8,
+    "Kiyas_Pct": "%7.6 vs %2.6 vs %0.0 (tam-MS -7.6p)",
+    "MS_AU_Toplam": 10.3,
+    "2/1": "2 (%1.9) | @34,50 (%2.2, -0.3p)",
+    "1/2": "6 (%5.7) | @20,95 (%3.6, +2.1p)",
+    "2/1+1/2 %": 7.6,
+    "Distance_21": 35,
+    "Distance_12": 7,
     "Distance_21_Tarih": "20.09",
     "Distance_12_Tarih": "26.11",
     "IYMS4_Distance_21": "",
@@ -30000,7 +30000,7 @@
     "IYMS4_Distance_12_Tarih": "",
     "MS_AU_Distance_21": "",
     "MS_AU_Distance_21_Tarih": "",
-    "MS_AU_Distance_12": 40,
+    "MS_AU_Distance_12": 32,
     "MS_AU_Distance_12_Tarih": "02.08",
     "MS_AU_KG_IY_Distance_21": "",
     "MS_AU_KG_IY_Distance_21_Tarih": "",
@@ -30039,17 +30039,17 @@
     "Profil_4_Eslesme": false,
     "Profil_5_Eslesme": false,
     "Profil_Odds9": [
-      6.43,
-      14.6,
-      20.85,
-      8.88,
-      5.68,
-      4.48,
+      6.36,
+      14.3,
+      20.95,
+      8.83,
+      5.62,
+      4.53,
       34.5,
-      13.4,
-      2.26
+      13.15,
+      2.27
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3478583": {
     "Tarih": "2026-12-30",
@@ -30146,8 +30146,8 @@
     "Acilis_MS": "4,24 / 3,73 / 1,43",
     "Kapanis_MS": "4,37 / 3,49 / 1,46",
     "Kapanis_AÜ": "1,78 / 1,57",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "71 | 1/2 | %4.2",
     "MS_AU_Kiyas": "30 | 0/0 | %0.0",
     "MS_n": 71,
@@ -30227,7 +30227,7 @@
       14.25,
       2.14
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3416412": {
     "Tarih": "2026-12-30",
@@ -30240,8 +30240,8 @@
     "Acilis_MS": "3,14 / 3,28 / 1,73",
     "Kapanis_MS": "3,04 / 3,15 / 1,80",
     "Kapanis_AÜ": "1,84 / 1,52",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "233 | 8/5 | %5.6",
     "MS_AU_Kiyas": "68 | 3/1 | %5.9",
     "MS_n": 233,
@@ -30321,7 +30321,7 @@
       12.5,
       2.75
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3485849": {
     "Tarih": "2026-12-30",
@@ -30670,8 +30670,8 @@
     "Acilis_MS": "1,31 / 3,48 / 5,02",
     "Kapanis_MS": "1,28 / 3,78 / 5,03",
     "Kapanis_AÜ": "1,87 / 1,41",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "279 | 11/6 | %6.1",
     "MS_AU_Kiyas": "104 | 5/3 | %7.7",
     "MS_n": 279,
@@ -30741,7 +30741,7 @@
     "Profil_4_Eslesme": false,
     "Profil_5_Eslesme": false,
     "Profil_Odds9": null,
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3478568": {
     "Tarih": "2026-12-30",
@@ -31007,7 +31007,7 @@
     "Kapanis_MS": "2,62 / 2,38 / 2,25",
     "Kapanis_AÜ": "1,18 / 2,49",
     "Kapanis_Saat": "2026-12-30 20:56",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "109 | 1/4 | %4.6",
     "MS_AU_Kiyas": "16 | 0/0 | %0.0",
     "MS_n": 109,
@@ -31342,8 +31342,8 @@
     "Acilis_MS": "3,09 / 2,53 / 1,90",
     "Kapanis_MS": "3,10 / 2,47 / 1,92",
     "Kapanis_AÜ": "1,19 / 2,45",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "54 | 1/0 | %1.9",
     "MS_AU_Kiyas": "2 | 0/0 | %0.0",
     "MS_n": 54,
@@ -31413,7 +31413,7 @@
     "Profil_4_Eslesme": false,
     "Profil_5_Eslesme": false,
     "Profil_Odds9": null,
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3416409": {
     "Tarih": "2026-12-30",
@@ -31426,8 +31426,8 @@
     "Acilis_MS": "5,36 / 3,87 / 1,32",
     "Kapanis_MS": "5,27 / 3,66 / 1,35",
     "Kapanis_AÜ": "1,64 / 1,69",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "36 | 0/2 | %5.6",
     "MS_AU_Kiyas": "10 | 0/0 | %0.0",
     "MS_n": 36,
@@ -31507,7 +31507,7 @@
       16.15,
       1.96
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3416413": {
     "Tarih": "2026-12-30",
@@ -32108,8 +32108,8 @@
     "Acilis_MS": "– / – / –",
     "Kapanis_MS": "– / – / –",
     "Kapanis_AÜ": "2,84 / 1,17",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "0 | 0/0 | %0.0",
     "MS_AU_Kiyas": "–",
     "MS_n": 0,
@@ -32189,7 +32189,7 @@
       34.5,
       34.5
     ],
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3505013": {
     "Tarih": "2026-12-30",
@@ -32202,8 +32202,8 @@
     "Acilis_MS": "– / – / –",
     "Kapanis_MS": "– / – / –",
     "Kapanis_AÜ": "– / –",
-    "Kapanis_Saat": "2026-12-30 21:40",
-    "Son_Tarama": "2026-12-30 21:40",
+    "Kapanis_Saat": "2026-12-30 21:41",
+    "Son_Tarama": "2026-12-30 21:41",
     "MS_Kiyas": "0 | 0/0 | %0.0",
     "MS_AU_Kiyas": "–",
     "MS_n": 0,
@@ -32273,7 +32273,7 @@
     "Profil_4_Eslesme": false,
     "Profil_5_Eslesme": false,
     "Profil_Odds9": null,
-    "Profil_Tarama_Saat": "2026-12-30 21:40"
+    "Profil_Tarama_Saat": "2026-12-30 21:41"
   },
   "2026-12-30|3514177": {
     "Tarih": "2026-12-30",
