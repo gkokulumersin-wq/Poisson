@@ -2243,7 +2243,7 @@
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "31.12 19:22",
+      "son_gorulme": "31.12 19:46",
       "ko_iso": "2026-12-31T20:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -2829,21 +2829,21 @@
       "time": "23:00",
       "lig": "",
       "odds": {
-        "ms1": 1.62,
-        "msx": 2.99,
-        "ms2": 3.38,
+        "ms1": 1.6,
+        "msx": 3.09,
+        "ms2": 3.33,
         "a25": 1.74,
         "u25": 1.48,
-        "kgv": 1.42,
-        "kgy": 1.84,
-        "iy1": 2.07,
-        "iyx": 2.01,
+        "kgv": 1.43,
+        "kgy": 1.82,
+        "iy1": 2.08,
+        "iyx": 2.0,
         "iy2": 3.76
       },
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "31.12 19:22",
+      "son_gorulme": "31.12 19:46",
       "ko_iso": "2026-12-31T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -2859,21 +2859,21 @@
       "time": "23:00",
       "lig": "",
       "odds": {
-        "ms1": 3.48,
-        "msx": 3.02,
+        "ms1": 3.32,
+        "msx": 3.14,
         "ms2": 1.59,
         "a25": 1.84,
         "u25": 1.42,
-        "kgv": 1.38,
-        "kgy": 1.91,
-        "iy1": 3.78,
-        "iyx": 2.06,
-        "iy2": 2.01
+        "kgv": 1.39,
+        "kgy": 1.9,
+        "iy1": 3.7,
+        "iyx": 2.05,
+        "iy2": 2.04
       },
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "31.12 19:22",
+      "son_gorulme": "31.12 19:46",
       "ko_iso": "2026-12-31T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -2903,7 +2903,7 @@
       "odds9": null,
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "31.12 19:22",
+      "son_gorulme": "31.12 19:46",
       "ko_iso": "2026-12-31T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -15841,7 +15841,7 @@
       "p_au": null
     }
   },
-  "last_run": "2026-12-31 19:22",
+  "last_run": "2026-12-31 19:46",
   "profile_catalog": {
     "cutoff": "2026-12-28",
     "archive_n": 3290,
