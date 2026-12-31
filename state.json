@@ -1844,40 +1844,6 @@
       "flags_h": [],
       "flags_a": []
     },
-    "3502278": {
-      "code": "3502278",
-      "home": "Ürdün U20",
-      "away": "Lübnan U20",
-      "title": "Ürdün U20 - Lübnan U20",
-      "home_n": "urdun u20",
-      "away_n": "lubnan u20",
-      "date": "2026-12-30",
-      "time": "11:30",
-      "lig": "",
-      "odds": {
-        "ms1": 1.43,
-        "msx": 3.22,
-        "ms2": 4.18,
-        "a25": 1.53,
-        "u25": 1.69,
-        "kgv": 1.68,
-        "kgy": 1.53,
-        "iy1": null,
-        "iyx": null,
-        "iy2": null
-      },
-      "odds9": null,
-      "ms_ready": true,
-      "kaynak": "Nesine",
-      "son_gorulme": "30.12 11:15",
-      "ko_iso": "2026-12-30T11:30:00+03:00",
-      "flags_h": [
-        "YOUTH"
-      ],
-      "flags_a": [
-        "YOUTH"
-      ]
-    },
     "3504359": {
       "code": "3504359",
       "home": "Green Buffaloes",
@@ -15811,7 +15777,7 @@
       "p_au": null
     }
   },
-  "last_run": "2026-12-31 22:56",
+  "last_run": "2026-12-31 23:30",
   "profile_catalog": {
     "cutoff": "2026-12-28",
     "archive_n": 3290,

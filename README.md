@@ -1,7 +1,7 @@
 # ⚽ İY/MS 2/1 & 1/2 — Canlı Oran Analiz Raporu
 
-> **Son Güncelleme:** `31.12.2026 22:56 TR`  
-> **Kaynak:** Nesine + state önbellek + GitHub  
+> **Son Güncelleme:** `31.12.2026 23:30 TR`  
+> **Kaynak:** GitHub yedek (strouch/Oran-analiz) + state önbellek  
 > **Arşiv:** `50,525` maç (2026-01-30 – 2026-12-31)  
 > **Filtre:** Tarih `BUGUN` · Tolerans `±%4` · Min `30` maç · Alarm `MS %4 ≥ %8.0` · Sıralama `MS_AU_TOPLAM`  
 > **Özet:** Taranan `3` maç · Gösterilen `3` maç · Alarm koşulu `0` maç · Yeni TG mesajı `0`
@@ -16,11 +16,11 @@ _Bu taramada koşulu sağlayan maç yok (min 30 benzer maç)._
 
 | Sıra | Tarih/Saat | Durum | Kaynak | Son Oran | Kod | Maç | MS | 2,5 A/Ü | KG V/Y | İY 1/X/2 | n | MS %4 (n\|2/1/1/2\|%) | MS+AÜ %4 (n\|2/1/1/2\|%) | MS+AÜ+KG+İY %4 (n\|2/1/1/2\|%) | İY/MS %2 (n\|2/1/1/2\|%) | İY/MS %4 (n\|2/1/1/2\|%) | Consensus | İY/MS Profil | MS+AÜ Top | 2/1 (Tuttu \| Oran) | 1/2 (Tuttu \| Oran) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | 12-31 23:00 | ⏳ 4 dk sonra | Nesine | 31.12 22:56 | 3485864 | Tivoli Gardens - Tru Juice | 3,40 / 3,15 / 1,57 | 1,84 / 1,42 | 1,39 / 1,89 | 3,76 / 2,05 / 2,02 | 208 | 208 \| 3/12 \| %7.2 \| D 2/1: 131 \| D 1/2: 35 | 55 \| 1/4 \| %9.1 \| D 2/1: 53 \| D 1/2: 39 | 9 \| 0/0 \| %0.0 | – | – | 1/2 · 2/4 · 1 nötr · 1 eksik<br>Korunma Nötr | 9 oran eksik | 16.3 | 3 (%1.4) | 12 (%5.8) |
-| 2 | 12-31 23:00 | ⏳ 4 dk sonra | Nesine | 31.12 22:56 | 3485862 | Portmore Utd - Arnett Gardens | 1,66 / 2,98 / 3,22 | 1,65 / 1,56 | 1,47 / 1,76 | 2,15 / 1,95 / 3,70 | 433 | 433 \| 10/10 \| %4.6 \| D 2/1: 10 \| D 1/2: 18 | 152 \| 1/4 \| %3.3 \| D 2/1: 57 \| D 1/2: 5 | 34 \| 0/4 \| %11.8 | – | – | 1/2 · 2/4 · 1 nötr · 1 eksik<br>Korunma 1/2 · 2/3 | 9 oran eksik | 7.9 | 10 (%2.3) | 10 (%2.3) |
-| 3 | 12-31 23:00 | ⏳ 4 dk sonra | Nesine | 31.12 22:56 | 3485865 | Cavalier - Mount Pleasant | 5,08 / 3,98 / 1,25 | 1,93 / 1,37 | 1,43 / 1,82 | 5,02 / 2,30 / 1,63 | 81 | 81 \| 0/3 \| %3.7 \| D 2/1: – \| D 1/2: 36 | 26 \| 0/1 \| %3.8 \| D 2/1: – \| D 1/2: 25 | 0 \| 0/0 \| %0.0 | – | – | 1/2 · 2/4 · 2 eksik | 9 oran eksik | 7.5 | 0 (%0.0) | 3 (%3.7) |
+| 1 | 12-31 23:00 | 🔴 1Y (+30 dk) | Nesine | 31.12 22:56 | 3485864 | Tivoli Gardens - Tru Juice | 3,40 / 3,15 / 1,57 | 1,84 / 1,42 | 1,39 / 1,89 | 3,76 / 2,05 / 2,02 | 208 | 208 \| 3/12 \| %7.2 \| D 2/1: 131 \| D 1/2: 35 | 55 \| 1/4 \| %9.1 \| D 2/1: 53 \| D 1/2: 39 | 9 \| 0/0 \| %0.0 | – | – | 1/2 · 2/4 · 1 nötr · 1 eksik<br>Korunma Nötr | 9 oran eksik | 16.3 | 3 (%1.4) | 12 (%5.8) |
+| 2 | 12-31 23:00 | 🔴 1Y (+30 dk) | Nesine | 31.12 22:56 | 3485862 | Portmore Utd - Arnett Gardens | 1,66 / 2,98 / 3,22 | 1,65 / 1,56 | 1,47 / 1,76 | 2,15 / 1,95 / 3,70 | 433 | 433 \| 10/10 \| %4.6 \| D 2/1: 10 \| D 1/2: 18 | 152 \| 1/4 \| %3.3 \| D 2/1: 57 \| D 1/2: 5 | 34 \| 0/4 \| %11.8 | – | – | 1/2 · 2/4 · 1 nötr · 1 eksik<br>Korunma 1/2 · 2/3 | 9 oran eksik | 7.9 | 10 (%2.3) | 10 (%2.3) |
+| 3 | 12-31 23:00 | 🔴 1Y (+30 dk) | Nesine | 31.12 22:56 | 3485865 | Cavalier - Mount Pleasant | 5,08 / 3,98 / 1,25 | 1,93 / 1,37 | 1,43 / 1,82 | 5,02 / 2,30 / 1,63 | 81 | 81 \| 0/3 \| %3.7 \| D 2/1: – \| D 1/2: 36 | 26 \| 0/1 \| %3.8 \| D 2/1: – \| D 1/2: 25 | 0 \| 0/0 \| %0.0 | – | – | 1/2 · 2/4 · 2 eksik | 9 oran eksik | 7.5 | 0 (%0.0) | 3 (%3.7) |
 
-## 🔍 Detay Kartı — #1 Tivoli Gardens - Tru Juice (12-31 23:00) · ⏳ 4 dk sonra
+## 🔍 Detay Kartı — #1 Tivoli Gardens - Tru Juice (12-31 23:00) · 🔴 1Y (+30 dk)
 
 - **Consensus:** 1/2 · 2/4 · 1 nötr · 1 eksik<br>Korunma Nötr
 - **Profil:** 9 oran eksik
