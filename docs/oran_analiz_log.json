@@ -80279,6 +80279,14 @@
     "Full_Consensus_Dual_Profile_Yon": null,
     "Full_Consensus_Dual_Profile_Isabet": null,
     "Full_Consensus_Dual_Profile_Oran": null,
+    "IY": "0-2",
+    "MS_Skor": "4-2",
+    "IY_MS_Sonuc": "2/1",
+    "Geldi_21": 1,
+    "Geldi_12": 0,
+    "Geldi_21_12": 1,
+    "Sonuc_Kaynak": "veri/2027-01-01.json",
+    "Sonuc_Saat": "2027-01-01 23:32",
     "MS_AU_Distance_21": 56,
     "MS_AU_Distance_21_Tarih": "01.08",
     "MS_AU_Distance_12": 16,
@@ -80481,15 +80489,7 @@
       "di12": 0.5161290322580645,
       "odd21": 30.0,
       "match744": false
-    },
-    "IY": "0-2",
-    "MS_Skor": "4-2",
-    "IY_MS_Sonuc": "2/1",
-    "Geldi_21": 1,
-    "Geldi_12": 0,
-    "Geldi_21_12": 1,
-    "Sonuc_Kaynak": "veri/2027-01-01.json",
-    "Sonuc_Saat": "2027-01-01 23:32"
+    }
   },
   "2027-01-03|3425695": {
     "Tarih": "2027-01-03",
