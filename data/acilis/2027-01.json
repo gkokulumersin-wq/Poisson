@@ -19,6 +19,26 @@
   ],
   "time": "16:00"
  },
+ "3402724": {
+  "away": "CS Constantine",
+  "code": "3402724",
+  "day": "2027-01-04",
+  "home": "JS Kabylie",
+  "league": "Cezayir 1. Lig",
+  "odds": [
+   1.41,
+   2.95,
+   4.96,
+   1.27,
+   2.16,
+   2.12,
+   1.29,
+   1.98,
+   1.76,
+   5.73
+  ],
+  "time": "21:00"
+ },
  "3402725": {
   "away": "Ben Aknoun",
   "code": "3402725",
@@ -555,7 +575,9 @@
   "away": "Brisbane Roar",
   "code": "3423025",
   "day": "2027-01-02",
+  "ft": "1-1",
   "home": "Sydney",
+  "ht": "0-1",
   "league": "Avustralya A-Ligi",
   "odds": [
    1.57,
